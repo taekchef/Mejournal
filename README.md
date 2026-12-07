@@ -68,7 +68,7 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 `tools/snap-all.sh` 离屏渲染出每个界面的图，`tools/measure.py` 量启动时间和内存，都不需要打开窗口。
 
-官网在 `docs/`：一页 HTML 和一份 CSS，没有脚本，由 GitHub Pages 从这个文件夹发布。
+官网由 GitHub Pages 从 `docs/` 发布，`site.js` 控制首页图标收进玻璃栏的动效。
 
 ## 它有多轻
 
@@ -80,4 +80,4 @@ MyJournal 是 linzifeng 用 Tauri 做的日记应用。Mejournal 沿着它的想
 
 ## 许可
 
-MIT
+项目代码使用 MIT 许可。官网题字采用仓耳周珂正大榜书，六字子集按[仓耳字库的授权声明](docs/fonts/tsanger-license.pdf)分发。
