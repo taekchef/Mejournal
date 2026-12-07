@@ -112,15 +112,14 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   width: var(--dock-icon);
   height: var(--dock-icon);
 }
-/* The inscription uses the six characters from Zhou Ke's Zhengda Bangshu. */
+/* The inscription uses a six-character subset of Ma Shan Zheng. */
 .thanks {
   position: absolute;
   top: 50%;
   left: 50%;
   width: max-content;
-  font-family: "仓耳周珂正大榜书", "Kaiti SC", "KaiTi", serif;
+  font-family: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
   font-size: clamp(38px, 4.1vw, 48px);
-  letter-spacing: 0.035em;
   line-height: 1;
   white-space: nowrap;
   transform: translate(-50%, -50%)
@@ -144,8 +143,8 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   min-height: 36px;
 }
 @font-face {
-  font-family: "仓耳周珂正大榜书";
-  src: url("fonts/zhengda-bangshu.woff2") format("woff2");
+  font-family: "Ma Shan Zheng";
+  src: url("fonts/thanks.woff2") format("woff2");
   font-display: swap;
 }
 
