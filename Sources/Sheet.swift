@@ -146,8 +146,9 @@ final class SheetView: NSView {
     /// The narrowest the page can be and still hold everything in its first line: the date with
     /// its steps, the search box, and the way back to today.
     static let leastWidth: CGFloat = 480
-    /// What a day with nothing on it says. It is shown, and never stored.
-    static let idleWords = "今日无事。"
+    /// What a day with nothing on it says: today in its own words, any other day in its.
+    /// It is shown, and never stored.
+    static func idleWords(for day: Day, today: Day) -> String { day == today ? "今日无事。" : "这一天无事。" }
 
     let dayHeader = DayHeader()
     var dateButton: DateButton { dayHeader.dateButton }

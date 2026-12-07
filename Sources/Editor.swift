@@ -29,16 +29,21 @@ final class InkLayoutManager: NSLayoutManager {
 /// The words an empty page shows. It is a separate view that only paints: the words are never in
 /// the editor, so they can never be typed over, selected or saved.
 final class PlaceholderView: TextBlock {
-    /// The one on an empty page, in the page's own voice but quieter.
-    static var page: PlaceholderView {
+    /// The one on an empty page, in the page's own voice but quieter: a grey that is plainly
+    /// not ink, so that it is never taken for something that was written.
+    static var page: PlaceholderView { PlaceholderView() }
+
+    override init() { super.init() }
+
+    private static var voice: [NSAttributedString.Key: Any] {
         var attributes = RichText.attributes(InlineStyle(), paragraph: Paragraph.body())
-        attributes[.foregroundColor] = Theme.muted
-        return PlaceholderView(text: SheetView.idleWords, attributes: attributes)
+        attributes[.foregroundColor] = Theme.faint
+        return attributes
     }
 
-    init(text: String, attributes: [NSAttributedString.Key: Any]) {
-        super.init()
-        self.text = NSAttributedString(string: text, attributes: attributes)
+    /// Says what the day has to say for itself.
+    func say(_ words: String) {
+        text = NSAttributedString(string: words, attributes: PlaceholderView.voice)
     }
 
     required init?(coder: NSCoder) { fatalError() }

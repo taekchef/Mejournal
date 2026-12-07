@@ -19,6 +19,8 @@ enum Theme {
     static let sheet = color(0xFAF8F2, 0x2A2D27)
     static let ink = color(0x34352F, 0xE5E2D7)
     static let muted = color(0x817F76, 0xA9AA9E)
+    /// For words that stand in for the reader's own: a grey that is plainly not ink.
+    static let faint = color(0xABAAA4, 0x787A75)
     static let line = color(0xDCD7CB, 0x41453D)
     static let accent = color(0x667166, 0xAEB9A8)
     static let wash = color(0xE6E7DF, 0x3C443A)

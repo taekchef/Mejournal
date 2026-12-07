@@ -168,7 +168,7 @@ extension Journal: NSTextFieldDelegate {
         let caption = Draw.text("\(name)  \(day.weekdayName)", size: 11, color: tint, kern: Face.kern(0.09, of: 11))
         guard let document = documents.first(where: { $0.day == day }) else {
             return ResultsList.Row(target: .day(day), caption: caption,
-                                   detail: day > today ? NSAttributedString(string: "") : Draw.text(SheetView.idleWords, size: 14, color: Theme.muted))
+                                   detail: day > today ? NSAttributedString(string: "") : Draw.text(SheetView.idleWords(for: day, today: today), size: 14, color: Theme.faint))
         }
         let (text, hit) = Search.excerpt(of: document, hit: matches.first { $0.day == day }?.ranges.first)
         let detail = NSMutableAttributedString(string: text, attributes: [.font: Face.regular(14), .foregroundColor: Theme.ink])

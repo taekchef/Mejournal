@@ -145,6 +145,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         // day. A past day that was written is only for reading.
         let editable = !isBackfill || loaded == nil || loaded?.written == today.iso
 
+        sheet.placeholder.say(SheetView.idleWords(for: newDay, today: today))
         editor.isEditable = editable
         // Whether the empty page shows its idle words depends on this, so lay it out again.
         sheet.needsLayout = true

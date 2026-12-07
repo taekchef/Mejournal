@@ -270,6 +270,8 @@ enum SelfTest {
         _ = overlaps()
         check(sheet.returnButton.isHidden && sheet.dateButton.toolTip == nil, "today's page carries no way back, and nothing to tell")
         check(!sheet.placeholder.isHidden && sheet.placeholder.text.string == "今日无事。", "a day with nothing on it says so")
+        check(sheet.placeholder.text.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor === Theme.faint,
+              "and says it in a grey that is plainly not ink")
         check(sheet.previousDay.isEnabled && !sheet.nextDay.isEnabled, "the page can step a day back, and there is no day after today")
         check(!sheet.dayHeader.isResting && sheet.previousDay.alphaValue == 0 && sheet.nextDay.alphaValue == 0, "the steps wait out of sight for the pointer")
         sheet.dayHeader.isResting = true
@@ -302,6 +304,7 @@ enum SelfTest {
         journal.show(missed)
         _ = overlaps()
         check(editor.isEditable && !sheet.placeholder.isHidden, "a day that went by unwritten is open for writing straight away")
+        check(sheet.placeholder.text.string == "这一天无事。", "and speaks of the day, not of today")
         check((try? store.read(missed)) == nil, "and leaves no file until something is said")
         type("补上的")
         check((try? store.read(missed))?.written == today.iso, "a late page records the day it was really written")
@@ -338,7 +341,7 @@ enum SelfTest {
         let late = Day(year: 2026, month: 11, day: 30)
         check(journal.day == late && sheet.mode == .page && !editor.isHidden, "choosing a day brings its page back")
         _ = overlaps()
-        check(editor.isEditable && !sheet.placeholder.isHidden, "a day that was never written opens for writing")
+        check(editor.isEditable && !sheet.placeholder.isHidden && sheet.placeholder.text.string == "这一天无事。", "a day that was never written opens for writing, saying so in its own words")
 
         // "今天" comes back from wherever the calendar has wandered.
         journal.openCalendar()
@@ -396,7 +399,7 @@ enum SelfTest {
         check(list.rows.last?.detail.string == "跑步五公里。", "a day that was written comes with its words")
         query("2")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 2)), .day(Day(year: 2026, month: 12, day: 2))]
-              && list.rows.last?.detail.string == "今日无事。",
+              && list.rows.last?.detail.string == "这一天无事。",
               "“2” lists February and the 2nd, written or not  got \(list.rows.map(\.target))")
         query("12")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 12)), .day(Day(year: 2026, month: 11, day: 12))], "“12” lists December and the 12th")
