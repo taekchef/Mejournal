@@ -15,8 +15,8 @@
   /* The hero's logo, and what the top bar is made of once the page moves under it. */
   --icon: clamp(96px, 14vw, 144px);
   --bar-top: max(18px, calc(env(safe-area-inset-top, 0px) + 8px));
-  --glass: rgba(245, 242, 235, 0.72);
-  --glass-line: rgba(52, 53, 47, 0.14);
+  --glass: rgba(255, 253, 247, 0.16);
+  --author-ink: #a43e2d;
   color-scheme: light dark;
 }
 
@@ -28,8 +28,8 @@
     --accent: #aeb9a8;
     --wash: #2c2f29;
     --shadow: 0, 0, 0;
-    --glass: rgba(37, 40, 35, 0.7);
-    --glass-line: rgba(229, 226, 215, 0.16);
+    --glass: rgba(210, 216, 201, 0.08);
+    --author-ink: #f2a28b;
   }
 }
 
@@ -95,15 +95,21 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   pointer-events: none;
 }
 .morph-active .bar { position: sticky; top: var(--bar-top); }
+.bar[data-over-night] {
+  --paper: #252823;
+  --accent: #aeb9a8;
+  --glass: rgba(210, 216, 201, 0.08);
+  --author-ink: #f2a28b;
+  color: #e5e2d7;
+}
 .bar::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--glass);
-  -webkit-backdrop-filter: blur(20px) saturate(1.5);
-  backdrop-filter: blur(20px) saturate(1.5);
-  border: 1px solid var(--glass-line);
-  box-shadow: 0 5px 18px -8px rgba(var(--shadow), 0.32);
+  -webkit-backdrop-filter: blur(6px) saturate(1.12);
+  backdrop-filter: blur(6px) saturate(1.12);
+  box-shadow: 0 5px 16px -6px rgba(var(--shadow), 0.18);
   opacity: var(--morph-t);
   transform: scale(calc(0.88 + 0.12 * var(--morph-t)), calc(0.8 + 0.2 * var(--morph-t)));
 }
@@ -112,23 +118,57 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   width: var(--dock-icon);
   height: var(--dock-icon);
 }
-/* The inscription uses a six-character subset of Liu Jian Mao Cao. */
 .thanks {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: max-content;
-  font-family: "Liu Jian Mao Cao", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
+  display: flex;
+  width: 6em;
+  height: 1em;
   font-size: clamp(38px, 4.1vw, 48px);
-  letter-spacing: -0.09em;
   line-height: 1;
-  white-space: nowrap;
   transform: translate(-50%, -50%)
     translate(calc(var(--credit-x) * var(--morph-t)), calc(var(--credit-y) * var(--morph-t)))
     scale(calc(1 - var(--credit-shrink) * var(--morph-t)));
 }
+.thanks > * {
+  position: relative;
+  flex: 1;
+  white-space: nowrap;
+}
+.thanks a { --pair: center; color: inherit; pointer-events: auto; }
+.thanks a:is(:hover, :focus-visible, :active) { color: var(--author-ink); }
+.thanks a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.thanks a::after { content: ""; position: absolute; inset: -4px -3%; }
+.thanks > :last-child { --pair: bottom; }
+/* Soften the paper immediately behind the words when the glass crosses dense writing. */
+.thanks::before, .bar__right::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -3px;
+  background: var(--paper);
+  filter: blur(4px);
+  opacity: var(--morph-t);
+  pointer-events: none;
+}
+.bar__right::before { inset: 5px -2px; }
+/* Each row has room for the strokes that sweep outside a pair's advance width. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  .thanks > * { font-size: 0; }
+  .thanks > *::before {
+    content: "";
+    position: absolute;
+    inset: 0 -25%;
+    pointer-events: none;
+    background: currentColor;
+    -webkit-mask: url("thanks-jinglong.png") var(--pair, top) / 100% 300% no-repeat;
+    mask: url("thanks-jinglong.png") var(--pair, top) / 100% 300% no-repeat;
+  }
+}
 .bar__right {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: clamp(9px, 1.5vw, 16px);
@@ -142,12 +182,9 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   display: inline-flex;
   align-items: center;
   min-height: 36px;
+  color: inherit;
 }
-@font-face {
-  font-family: "Liu Jian Mao Cao";
-  src: url("fonts/liu-jian-mao-cao.woff2") format("woff2");
-  font-display: swap;
-}
+.bar__right a:hover { color: var(--accent); }
 
 /* The first screen. The logo sits in a seat of its own size, so the page does not move when the
    script lifts the logo out of it to travel. */
