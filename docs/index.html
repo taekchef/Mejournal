@@ -21,15 +21,20 @@
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/thanks.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body id="top">
 
-<header class="top">
-  <div class="col">
-    <a class="quiet brand" href="./">Mejournal</a>
-    <nav>
+<header class="bar">
+  <div class="col bar__inner">
+    <div class="bar__left">
+      <span class="bar__seat" data-morph-to="logo" aria-hidden="true"></span>
+    </div>
+    <p class="thanks">感谢林圣开源</p>
+    <nav class="bar__right" aria-label="站点">
       <a class="quiet" href="#download">下载 ↓</a>
       <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>
+      <a class="brand" href="#top">Mejournal</a>
     </nav>
   </div>
 </header>
@@ -38,10 +43,14 @@
 
   <section class="hero">
     <div class="col intro">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png">
-        <img class="icon" src="icon.png" width="512" height="512" alt="Mejournal 的图标：一张纸，写着今日无事，盖着一个红色的印章">
-      </picture>
+      <div class="hero__seat" data-morph-from="logo">
+        <a class="icon" data-morph-el="logo" href="#top" aria-label="Mejournal，回到页首">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png">
+            <img src="icon.png" width="512" height="512" alt="">
+          </picture>
+        </a>
+      </div>
       <div>
         <h1>一张纸的日记。</h1>
         <p class="lead">给 macOS。没有账号，不联网，一天一页。</p>
@@ -66,7 +75,7 @@
 
       <article class="feature">
         <h3>一天一页。</h3>
-        <p>页头只有日期。鼠标停到这一行，日期后面出现两个箭头，翻前一天、后一天；点日期，日历打开。没写的一天，页面上只用灰字写着一句「今日无事。」，直接打字就能写。</p>
+        <p>鼠标停在日期上，点左右箭头翻一天，点日期打开日历。今天的空白页写着灰字「今日无事。」，过去的写着「这一天无事。」，都可以直接打字。</p>
       </article>
       <div class="col shot">
         <figure class="window">
@@ -202,5 +211,6 @@
   </div>
 </footer>
 
+<script src="site.js" defer></script>
 </body>
 </html>

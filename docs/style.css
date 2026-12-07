@@ -1,6 +1,7 @@
 /* Mejournal's site. The same paper, ink and one accent as the app, and the same rule: no
    frames and no underlines. A link is known by where it is, and by changing colour under the
-   pointer. There is no script on this page. */
+   pointer. One small script, site.js, moves the hero's logo into the top bar as the page
+   scrolls; nothing else here needs one. */
 
 :root {
   --paper: #f5f2eb;
@@ -11,6 +12,10 @@
   --shadow: 52, 53, 47;
   --serif: "Songti SC", "STSong", "Songti TC", "Source Han Serif SC", "Noto Serif CJK SC", "Source Han Serif CN", "SimSun", serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* The hero's logo, and what the top bar is made of once the page moves under it. */
+  --icon: clamp(96px, 14vw, 144px);
+  --glass: rgba(245, 242, 235, 0.72);
+  --glass-line: rgba(52, 53, 47, 0.07);
   color-scheme: light dark;
 }
 
@@ -22,6 +27,8 @@
     --accent: #aeb9a8;
     --wash: #2c2f29;
     --shadow: 0, 0, 0;
+    --glass: rgba(37, 40, 35, 0.7);
+    --glass-line: rgba(229, 226, 215, 0.08);
   }
 }
 
@@ -66,15 +73,76 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   margin-inline: auto;
 }
 
-/* The top line: the name on the left, the two ways out on the right. */
-.top { padding: 30px 0 0; }
-.top .col { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; }
-.top nav { display: flex; gap: 26px; }
+/* The top bar, there from the first pixel: the thank-you in the middle, the two ways out and
+   the name on the right, and on the left a seat kept for the hero's logo. Until the page moves
+   the bar is only paper; once anything passes under it, it is glass. */
+.bar {
+  --morph-t: 0;
+  --glass-t: 0;
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+.morph-active .bar { position: sticky; top: 0; }
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: inset 0 -1px 0 var(--glass-line);
+  opacity: var(--glass-t);
+  pointer-events: none;
+}
+.bar__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.bar__left { justify-self: start; display: flex; align-items: center; }
+.bar__seat { display: block; width: 28px; height: 28px; }
+/* The thank-you, written with a brush: Ma Shan Zheng, cut down to these six characters. */
+.thanks {
+  justify-self: center;
+  font-family: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
+  font-size: 26px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: scale(calc(1 - var(--morph-t) * 0.16));
+}
+.bar__right { justify-self: end; display: flex; align-items: baseline; gap: 26px; font-size: 16px; }
+.brand { color: var(--ink); }
+.brand:hover { color: var(--accent); }
 
-/* The first screen. */
-.hero { padding-top: 84px; }
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("fonts/thanks.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* The first screen. The logo sits in a seat of its own size, so the page does not move when the
+   script lifts the logo out of it to travel. */
+.hero { padding-top: 128px; }
 .intro { display: grid; grid-template-columns: auto 1fr; column-gap: 46px; align-items: center; }
-.icon { display: block; width: clamp(96px, 14vw, 144px); height: auto; }
+.hero__seat { width: var(--icon); height: var(--icon); }
+.icon { display: block; width: var(--icon); height: var(--icon); }
+.icon img { display: block; width: 100%; height: 100%; }
+/* While the page is scrolled the logo is not in the page: it is a layer of its own, moved only
+   by the script, from its place in the hero to its seat in the bar. */
+body.morph-active .icon {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  margin: 0;
+  transform-origin: center;
+  will-change: transform;
+}
 h1 {
   margin: 0;
   text-wrap: balance;
@@ -184,13 +252,22 @@ footer {
   color: var(--muted);
 }
 
+/* Narrower than this, the bar keeps only the name on the right, so the thank-you stays in the
+   middle of it. The way down is in the hero and GitHub is at the foot of the page. */
+@media (max-width: 719px) {
+  .bar__right .quiet { display: none; }
+}
+
 @media (max-width: 560px) {
+  :root { --icon: 96px; }
   body { font-size: 17px; }
   .col { width: min(100% - 40px, 880px); }
-  .top .col { font-size: 15px; }
-  .top nav { gap: 20px; }
+  .bar { height: 48px; }
+  .bar__seat { width: 22px; height: 22px; }
+  .bar__right { font-size: 15px; }
+  .thanks { font-size: 19px; }
   .intro { grid-template-columns: 1fr; row-gap: 30px; justify-items: start; }
-  .hero { padding-top: 52px; }
+  .hero { padding-top: 64px; }
   .hero .shot { margin-top: 44px; }
   .uses { padding-top: 104px; }
   .feature, .shot + .feature { padding-top: 60px; }
@@ -206,4 +283,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   a { transition: none; }
+  .thanks { transform: none; }
 }
