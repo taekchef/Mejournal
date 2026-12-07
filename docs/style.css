@@ -14,8 +14,9 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* The hero's logo, and what the top bar is made of once the page moves under it. */
   --icon: clamp(96px, 14vw, 144px);
+  --bar-top: max(18px, calc(env(safe-area-inset-top, 0px) + 8px));
   --glass: rgba(245, 242, 235, 0.72);
-  --glass-line: rgba(52, 53, 47, 0.07);
+  --glass-line: rgba(52, 53, 47, 0.14);
   color-scheme: light dark;
 }
 
@@ -28,7 +29,7 @@
     --wash: #2c2f29;
     --shadow: 0, 0, 0;
     --glass: rgba(37, 40, 35, 0.7);
-    --glass-line: rgba(229, 226, 215, 0.08);
+    --glass-line: rgba(229, 226, 215, 0.16);
   }
 }
 
@@ -41,6 +42,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--bar-top);
   color: var(--ink);
   font: 400 18px/1.9 var(--serif);
   letter-spacing: 0.01em;
@@ -73,19 +75,26 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   margin-inline: auto;
 }
 
-/* The top bar, there from the first pixel: the thank-you in the middle, the two ways out and
-   the name on the right, and on the left a seat kept for the hero's logo. Until the page moves
-   the bar is only paper; once anything passes under it, it is glass. */
+/* At the top only the inscription is visible. The glass and its links appear as the logo arrives. */
 .bar {
   --morph-t: 0;
-  --glass-t: 0;
+  --links-t: 0;
+  --dock-icon: 64px;
+  --credit-shrink: 0.5;
+  --credit-x: calc((var(--dock-icon) - var(--nav-width, 0px)) / 2);
+  --credit-y: 0px;
   position: relative;
   z-index: 40;
   display: flex;
   align-items: center;
-  height: 56px;
+  justify-content: space-between;
+  width: min(600px, calc(100% - clamp(32px, 12vw, 112px)));
+  height: 84px;
+  margin-inline: auto;
+  padding-inline: 18px;
+  pointer-events: none;
 }
-.morph-active .bar { position: sticky; top: 0; }
+.morph-active .bar { position: sticky; top: var(--bar-top); }
 .bar::before {
   content: "";
   position: absolute;
@@ -93,29 +102,46 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   background: var(--glass);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
-  box-shadow: inset 0 -1px 0 var(--glass-line);
-  opacity: var(--glass-t);
-  pointer-events: none;
+  border: 1px solid var(--glass-line);
+  box-shadow: 0 5px 18px -8px rgba(var(--shadow), 0.32);
+  opacity: var(--morph-t);
+  transform: scale(calc(0.88 + 0.12 * var(--morph-t)), calc(0.8 + 0.2 * var(--morph-t)));
 }
-.bar__inner {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 12px;
+.bar__seat {
+  flex: none;
+  width: var(--dock-icon);
+  height: var(--dock-icon);
 }
-.bar__left { justify-self: start; display: flex; align-items: center; }
-.bar__seat { display: block; width: 28px; height: 28px; }
 /* The thank-you, written with a brush: Ma Shan Zheng, cut down to these six characters. */
 .thanks {
-  justify-self: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
   font-family: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
-  font-size: 26px;
+  font-size: clamp(48px, 5.3vw, 64px);
   line-height: 1;
   white-space: nowrap;
-  transform: scale(calc(1 - var(--morph-t) * 0.16));
+  transform: translate(-50%, -50%)
+    translate(calc(var(--credit-x) * var(--morph-t)), calc(var(--credit-y) * var(--morph-t)))
+    scale(calc(1 - var(--credit-shrink) * var(--morph-t)));
 }
-.bar__right { justify-self: end; display: flex; align-items: baseline; gap: 26px; font-size: 16px; }
+.bar__right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.5vw, 16px);
+  font-size: 15px;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: var(--links-t);
+}
+.bar[data-links] .bar__right { visibility: visible; pointer-events: auto; }
+.bar__right a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
 .brand { color: var(--ink); }
 .brand:hover { color: var(--accent); }
 
@@ -127,7 +153,7 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
 
 /* The first screen. The logo sits in a seat of its own size, so the page does not move when the
    script lifts the logo out of it to travel. */
-.hero { padding-top: 128px; }
+.hero { padding-top: 90px; }
 .intro { display: grid; grid-template-columns: auto 1fr; column-gap: 46px; align-items: center; }
 .hero__seat { width: var(--icon); height: var(--icon); }
 .icon { display: block; width: var(--icon); height: var(--icon); }
@@ -252,22 +278,35 @@ footer {
   color: var(--muted);
 }
 
-/* Narrower than this, the bar keeps only the name on the right, so the thank-you stays in the
-   middle of it. The way down is in the hero and GitHub is at the foot of the page. */
-@media (max-width: 719px) {
-  .bar__right .quiet { display: none; }
+/* On narrow screens the links share a second line beside the icon. */
+@media (max-width: 650px) {
+  :root { --bar-top: max(12px, calc(env(safe-area-inset-top, 0px) + 6px)); }
+  .bar {
+    --dock-icon: 48px;
+    --credit-shrink: 0.40;
+    --credit-x: calc((var(--dock-icon) + 10px) / 2);
+    --credit-y: -20px;
+    display: grid;
+    grid-template-columns: var(--dock-icon) 1fr;
+    column-gap: 10px;
+    height: 84px;
+    padding-inline: 12px;
+  }
+  .thanks { font-size: clamp(36px, 11vw, 48px); }
+  .bar__right {
+    justify-self: center;
+    gap: clamp(8px, 3vw, 16px);
+    font-size: 14px;
+    transform: translateY(20px);
+  }
 }
 
 @media (max-width: 560px) {
   :root { --icon: 96px; }
   body { font-size: 17px; }
   .col { width: min(100% - 40px, 880px); }
-  .bar { height: 48px; }
-  .bar__seat { width: 22px; height: 22px; }
-  .bar__right { font-size: 15px; }
-  .thanks { font-size: 19px; }
   .intro { grid-template-columns: 1fr; row-gap: 30px; justify-items: start; }
-  .hero { padding-top: 64px; }
+  .hero { padding-top: 44px; }
   .hero .shot { margin-top: 44px; }
   .uses { padding-top: 104px; }
   .feature, .shot + .feature { padding-top: 60px; }
@@ -283,5 +322,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   a { transition: none; }
-  .thanks { transform: none; }
+  .bar::before { transform: none; }
 }

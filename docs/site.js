@@ -4,7 +4,8 @@
   const from = document.querySelector('[data-morph-from="logo"]');
   const to = document.querySelector('[data-morph-to="logo"]');
   const bar = document.querySelector('.bar');
-  if (!logo || !from || !to || !bar) return;
+  const nav = bar?.querySelector('nav');
+  if (!logo || !from || !to || !nav) return;
 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   // Angular frequency of the critically damped spring, in radians per second.
@@ -16,15 +17,14 @@
   let speed = 0;
   let frame = 0;
   let last = 0;
-  let glass = -1;
 
   function measure() {
     const a = from.getBoundingClientRect();
     const b = to.getBoundingClientRect();
-    const top = bar.getBoundingClientRect().top;
     const y = window.scrollY;
     start = { x: a.left + a.width / 2, y: a.top + y + a.height / 2, size: a.height };
-    end = { x: b.left + b.width / 2, y: b.top - top + b.height / 2, size: b.height };
+    end = { x: b.left + b.width / 2, y: b.top + b.height / 2, size: b.height };
+    bar.style.setProperty('--nav-width', `${nav.offsetWidth}px`);
     trip = Math.max(1, start.y - end.y);
   }
 
@@ -33,13 +33,7 @@
   }
 
   function readScroll() {
-    const y = Math.max(0, window.scrollY);
-    const opacity = Math.min(y / 24, 1);
-    if (glass !== opacity) {
-      glass = opacity;
-      bar.style.setProperty('--glass-t', glass.toFixed(3));
-    }
-    return Math.min(y / trip, 1);
+    return Math.min(Math.max(0, window.scrollY) / trip, 1);
   }
 
   function draw() {
@@ -52,6 +46,9 @@
       `translate3d(${(x - start.size / 2).toFixed(2)}px, ${(y - start.size / 2).toFixed(2)}px, 0)` +
       ` scale(${lerp(1, end.size / start.size, t).toFixed(4)})`;
     bar.style.setProperty('--morph-t', t.toFixed(4));
+    const links = Math.max(0, 4 * t - 3);
+    bar.style.setProperty('--links-t', links.toFixed(4));
+    bar.toggleAttribute('data-links', links > 0);
   }
 
   function tick(now) {
