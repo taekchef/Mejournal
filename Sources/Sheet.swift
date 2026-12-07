@@ -46,13 +46,96 @@ final class DateButton: HoverView {
     }
 }
 
+/// The first line of a page: its date, and the steps to the days beside it. The steps are not
+/// seen until the pointer rests on this line, and the date never moves to make room for them.
+final class DayHeader: NSView {
+    let previous = IconButton(.chevronLeft)
+    let dateButton = DateButton()
+    let next = IconButton(.chevronRight)
+    /// Asked for the day `step` days from the one on screen.
+    var onDay: ((Int) -> Void)?
+    /// Whether the pointer is resting on the line. That, and only that, shows the steps.
+    var isResting = false {
+        didSet {
+            guard isResting != oldValue else { return }
+            for arrow in [previous, next] { arrow.alphaValue = isResting ? 1 : 0 }
+        }
+    }
+    private var area: NSTrackingArea?
+
+    override var isFlipped: Bool { true }
+
+    /// No word of the pointer comes while the line is away, so the steps go with it, and on its
+    /// return the pointer is asked for: it may be resting there already.
+    override var isHidden: Bool {
+        didSet {
+            guard isHidden != oldValue else { return }
+            isResting = isHidden ? false : underPointer
+        }
+    }
+
+    /// The line, with a little room above and below so that the pointer is not let go between the
+    /// date and its taller steps.
+    private var restingRect: NSRect { NSRect(x: 0, y: -4, width: bounds.width, height: bounds.height + 8) }
+
+    private var underPointer: Bool {
+        guard let window = window, !isHiddenOrHasHiddenAncestor else { return false }
+        return NSMouseInRect(window.mouseLocationOutsideOfEventStream, convert(restingRect, to: nil), false)
+    }
+
+    init() {
+        super.init(frame: .zero)
+        for view in [dateButton, previous, next] as [NSView] { addSubview(view) }
+        previous.label = "前一天"
+        next.label = "后一天"
+        previous.action = { [weak self] in self?.onDay?(-1) }
+        next.action = { [weak self] in self?.onDay?(1) }
+        previous.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
+        next.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
+        previous.alphaValue = 0
+        next.alphaValue = 0
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    /// How wide the line is: the date, a little room, then the two steps.
+    var fittingWidth: CGFloat { ceil(dateButton.intrinsicContentSize.width) + 10 + 22 + 2 + 22 }
+
+    override func layout() {
+        super.layout()
+        // The date stands still where the words begin and the steps follow it. They are taller
+        // than the line, so they reach a little above and below it rather than making it taller.
+        dateButton.frame = NSRect(x: 0, y: 0, width: ceil(dateButton.intrinsicContentSize.width), height: bounds.height)
+        previous.frame.origin = NSPoint(x: ceil(dateButton.frame.maxX) + 10, y: (bounds.height - 22) / 2)
+        next.frame.origin = NSPoint(x: previous.frame.maxX + 2, y: previous.frame.minY)
+    }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        if let area = area { removeTrackingArea(area) }
+        let fresh = NSTrackingArea(rect: restingRect, options: [.mouseEnteredAndExited, .activeAlways], owner: self, userInfo: nil)
+        addTrackingArea(fresh)
+        area = fresh
+    }
+
+    override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        updateTrackingAreas()
+    }
+
+    override func mouseEntered(with event: NSEvent) { isResting = true }
+    override func mouseExited(with event: NSEvent) { isResting = false }
+}
+
 /// One page of paper: the date, the words, and nothing else. Every control on it lines up with
-/// the left or the right edge of the text column. The calendar never floats over the page: while
-/// it is open it takes the page's place, and so do the results of a search. A page carries no
-/// mark of any kind: what can be known about it is told to the pointer, or by what happens.
+/// the left or the right edge of the text column, and none of it has a box around it. The
+/// calendar never floats over the page: while it is open it takes the page's place, and so do
+/// the results of a search. The first line is shaped the same either way, title then steps, so
+/// the title stands still when the calendar opens. On the page the steps go a day at a time and
+/// wait for the pointer; in the calendar a month at a time, always in view.
 ///
-/// The first line is shaped the same either way, ‹ title ›, so the title stands still when the
-/// calendar opens. On the page the steps go a day at a time; in the calendar a month at a time.
+/// A page carries no mark of any kind. What can be known about it is told by its own words, to
+/// the pointer, or by what happens.
 final class SheetView: NSView {
     enum Mode { case page, calendar }
 
@@ -60,18 +143,22 @@ final class SheetView: NSView {
     static let topInset: CGFloat = 84
     static let afterDate: CGFloat = 37
     static let bottomInset: CGFloat = 126
-    /// The narrowest the page can be and still hold everything in its first line.
-    static let leastWidth: CGFloat = 460
+    /// The narrowest the page can be and still hold everything in its first line: the date with
+    /// its steps, the search box, and the way back to today.
+    static let leastWidth: CGFloat = 480
+    /// What a day with nothing on it says. It is shown, and never stored.
+    static let idleWords = "今日无事。"
 
-    /// Step to the day before and the day after.
-    let previousDay = IconButton(.chevronLeft)
-    let nextDay = IconButton(.chevronRight)
-    let dateButton = DateButton()
-    let todayButton = TextButton("今天")
+    let dayHeader = DayHeader()
+    var dateButton: DateButton { dayHeader.dateButton }
+    var previousDay: IconButton { dayHeader.previous }
+    var nextDay: IconButton { dayHeader.next }
+    /// Brings today back, from another day or from another month.
+    let returnButton = IconButton(.returnArrow)
     let search = SearchControl()
     let almanac = Almanac()
-    /// Offers to write a day that went by unwritten.
-    let writeLate = TextButton("补写这一天")
+    /// What an empty page shows while it is open for writing. It only paints.
+    let placeholder = PlaceholderView.page
     let editor = Editor(width: SheetView.textWidth)
     let results = NSScrollView()
     let resultsList = ResultsList()
@@ -99,13 +186,6 @@ final class SheetView: NSView {
             layoutNow()
         }
     }
-    /// Whether the day on screen is one that went by unwritten, so that writing it is offered.
-    var offersLateWrite = false {
-        didSet {
-            guard offersLateWrite != oldValue else { return }
-            needsLayout = true
-        }
-    }
 
     /// Where the words start, under the date.
     var textTop: CGFloat {
@@ -119,10 +199,9 @@ final class SheetView: NSView {
 
     init() {
         super.init(frame: NSRect(x: 0, y: 0, width: 660, height: 600))
-        // In order, so that what comes later lies over what came before: the offer to write
-        // stands on the paper itself.
-        for view in [previousDay, nextDay, dateButton, todayButton, search, almanac.grid, almanac.title, almanac.previous, almanac.next,
-                     editor, writeLate, results] as [NSView] {
+        // In order, so that what comes later lies over what came before.
+        for view in [dayHeader, returnButton, search, almanac.grid, almanac.title, almanac.previous, almanac.next,
+                     editor, placeholder, results] as [NSView] {
             addSubview(view)
             view.autoresizingMask = []
         }
@@ -134,29 +213,17 @@ final class SheetView: NSView {
         results.scrollerStyle = .overlay
         results.documentView = resultsList
 
-        for button in [todayButton, writeLate] as [TextButton] {
-            button.size = 11
-            button.paddingX = 9
-            button.color = Theme.muted
-            button.hoverColor = Theme.ink
-        }
-        for arrow in [almanac.previous, almanac.next, previousDay, nextDay] {
-            arrow.frame.size = NSSize(width: 22, height: 22)
-            arrow.isBordered = true
-        }
-        previousDay.label = "前一天"
-        nextDay.label = "后一天"
-        previousDay.action = { [weak self] in self?.onDay?(-1) }
-        nextDay.action = { [weak self] in self?.onDay?(1) }
-        todayButton.action = { [weak self] in self?.onToday?() }
-        writeLate.action = { [weak self] in self?.onWriteLate?() }
+        returnButton.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
+        returnButton.inset = 0.14
+        returnButton.label = "回到今天"
+        returnButton.action = { [weak self] in self?.onToday?() }
+        dayHeader.onDay = { [weak self] step in self?.onDay?(step) }
         showMode()
     }
 
     required init?(coder: NSCoder) { fatalError() }
 
     var onToday: (() -> Void)?
-    var onWriteLate: (() -> Void)?
     /// Asked for the day `step` days from the one on screen.
     var onDay: ((Int) -> Void)?
     /// A click on the paper itself, in the page's coordinates.
@@ -166,9 +233,7 @@ final class SheetView: NSView {
 
     private func showMode() {
         let calendar = mode == .calendar
-        dateButton.isHidden = calendar
-        previousDay.isHidden = calendar
-        nextDay.isHidden = calendar
+        dayHeader.isHidden = calendar
         almanac.show(calendar)
         // The results stand where the grid was; the grid itself must be gone from under them.
         almanac.showGrid(calendar && !showsResults)
@@ -176,7 +241,8 @@ final class SheetView: NSView {
         // The search box belongs to the calendar, and stays on the page only while it is in use.
         search.isHidden = !(calendar || isSearching)
         editor.isHidden = calendar
-        writeLate.isHidden = true
+        // Whether the empty page's words show is decided again with every layout.
+        placeholder.isHidden = true
     }
 
     private var scale: CGFloat { window?.backingScaleFactor ?? 2 }
@@ -213,37 +279,28 @@ final class SheetView: NSView {
         let dateSize = dateButton.intrinsicContentSize
         // Everything in the first line hangs from the middle of where the date is.
         let middle = SheetView.topInset + ceil(dateSize.height) / 2
-        func put(_ control: NSView, at x: CGFloat, width: CGFloat? = nil) {
+        func put(_ control: NSView, at x: CGFloat) {
             let size = control.intrinsicContentSize
-            let wide = ceil(width ?? size.width)
-            control.frame = NSRect(x: aligned(x), y: aligned(middle - ceil(size.height) / 2), width: wide, height: ceil(size.height))
+            control.frame = NSRect(x: aligned(x), y: aligned(middle - ceil(size.height) / 2), width: ceil(size.width), height: ceil(size.height))
         }
 
-        // On the left: the date or the calendar's title, each between its steps. The steps stand
-        // where the words begin, so the left edge is one straight line down the page.
-        let steppingBack = mode == .page ? previousDay : almanac.previous
-        let heading = mode == .page ? dateButton : almanac.title
-        let steppingOn = mode == .page ? nextDay : almanac.next
-        put(steppingBack, at: left)
-        put(heading, at: left + steppingBack.frame.width + 8)
-        put(steppingOn, at: heading.frame.maxX + 8)
-        let leftEnd = steppingOn.frame.maxX
+        // On the left: the date or the calendar's title, where the words begin, with the steps
+        // after it. The left edge is one straight line down the page.
+        if mode == .page {
+            dayHeader.frame = NSRect(x: left, y: aligned(SheetView.topInset), width: ceil(dayHeader.fittingWidth), height: ceil(dateSize.height))
+        } else {
+            put(almanac.title, at: left)
+            put(almanac.previous, at: almanac.title.frame.maxX + 10)
+            put(almanac.next, at: almanac.previous.frame.maxX + 2)
+        }
 
-        // On the right, from the edge inwards: the search box, then "今天". In a window too narrow
-        // for both ends, the box gives up width before anything meets anything.
-        let parked = ([search, todayButton] as [NSView]).filter { !$0.isHidden }
-        let wanted = parked.map { ceil($0.intrinsicContentSize.width) }
-        let gap: CGFloat = 12
-        let needed = wanted.reduce(0, +) + gap * CGFloat(parked.count - 1)
-        var shortage = max(0, needed - (right - leftEnd - gap))
+        // On the right, from the edge inwards: the search box, then the way back to today. The
+        // window is never allowed to get narrower than both ends need.
         var parkX = right
-        for (control, full) in zip(parked, wanted) {
-            // The box keeps enough for its glass, its words and its way out.
-            let width = control === search ? max(SearchControl.leastWidth, full - shortage) : full
-            shortage -= full - width
-            parkX -= width
-            put(control, at: parkX, width: width)
-            parkX -= gap
+        for control in [search, returnButton] as [NSView] where !control.isHidden {
+            parkX -= ceil(control.intrinsicContentSize.width)
+            put(control, at: parkX)
+            parkX -= 12
         }
 
         let top = textTop
@@ -262,34 +319,46 @@ final class SheetView: NSView {
             let height = max(fitting, bounds.height - top)
             let frame = NSRect(x: left, y: top, width: column, height: height)
             if editor.frame != frame { editor.frame = frame }
-            // A day that went by unwritten waits to be asked.
-            writeLate.isHidden = editor.isEditable || !offersLateWrite
-            if !writeLate.isHidden {
-                let size = writeLate.intrinsicContentSize
-                writeLate.frame = NSRect(x: left, y: aligned(top + (Face.lineHeight - size.height) / 2), width: ceil(size.width), height: ceil(size.height))
-            }
+            // A day with nothing on it says so, for as long as it can be written on.
+            placeholder.frame = NSRect(x: left, y: top, width: column, height: Face.lineHeight)
+            placeholder.isHidden = !editor.isEditable || !RichText.isEmpty(editor.attributedString())
         }
         onLayout?()
     }
 
     /// The things on the page that are laid over one another, named in pairs. There should be none.
     func overlaps() -> [String] {
-        let parts: [(String, NSView)] = [("day‹", previousDay), ("date", dateButton), ("day›", nextDay), ("today", todayButton), ("search", search),
-                                         ("‹", almanac.previous), ("title", almanac.title), ("›", almanac.next), ("grid", almanac.grid),
-                                         ("results", results), ("editor", editor), ("write-late", writeLate)]
+        let parts: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("return", returnButton),
+                                         ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next),
+                                         ("grid", almanac.grid), ("results", results), ("editor", editor), ("idle words", placeholder)]
         let shown = parts.filter { !$0.1.isHiddenOrHasHiddenAncestor }
         var pairs: [String] = []
         for a in shown.indices {
             for b in shown.indices where b > a {
                 let first = shown[a].1.convert(shown[a].1.bounds, to: self)
                 let second = shown[b].1.convert(shown[b].1.bounds, to: self)
-                // A view that has never been placed is not on the page yet. The offer to write
-                // is meant to stand on the paper, which is empty under it.
-                let meant = [shown[a].0, shown[b].0].sorted().joined(separator: "/") == "editor/write-late"
+                // A view that has never been placed is not on the page yet. The idle words are
+                // meant to stand on the paper, which is empty under them.
+                let meant = [shown[a].0, shown[b].0].sorted().joined(separator: "/") == "editor/idle words"
                 if !meant, !first.isEmpty, !second.isEmpty, first.intersects(second) { pairs.append("\(shown[a].0) over \(shown[b].0)") }
             }
         }
         return pairs
+    }
+
+    /// Controls of the first line that do not lie between the two edges of the text column.
+    /// A control pushed past the right edge overlaps nothing, so `overlaps()` would not see it.
+    func strays() -> [String] {
+        let inset = max(17, (bounds.width - SheetView.textWidth) / 2)
+        let line: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("return", returnButton),
+                                        ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next)]
+        return line.compactMap { name, view in
+            guard !view.isHiddenOrHasHiddenAncestor, !view.frame.isEmpty else { return nil }
+            let frame = view.convert(view.bounds, to: self)
+            // The steps by the date reach a little above and below the line, never past its ends.
+            let inside = frame.minX >= inset - 0.5 && frame.maxX <= aligned(bounds.width - inset) + 0.5
+            return inside ? nil : name
+        }
     }
 
     override func mouseDown(with event: NSEvent) {

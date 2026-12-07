@@ -1,7 +1,8 @@
 import AppKit
 
 /// The calendar does not drop down over the page: it takes the page's place. The date line
-/// becomes its title, the words give way to the grid, and choosing a day brings the words back.
+/// becomes its title with its steps after it, the words give way to the grid, and choosing a day
+/// brings the words back.
 /// One surface, three levels: days, months, years. Clicking the title steps down a level;
 /// choosing something steps back up.
 final class Almanac {
@@ -46,6 +47,8 @@ final class Almanac {
         title.kern = Face.kern(0.09, of: 12)
         title.color = Theme.muted
         title.hoverColor = Theme.ink
+        previous.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
+        next.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
         previous.action = { [weak self] in self?.step(-1) }
         next.action = { [weak self] in self?.step(1) }
         title.action = { [weak self] in self?.stepDown() }

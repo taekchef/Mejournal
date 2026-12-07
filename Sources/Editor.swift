@@ -26,6 +26,26 @@ final class InkLayoutManager: NSLayoutManager {
     }
 }
 
+/// The words an empty page shows. It is a separate view that only paints: the words are never in
+/// the editor, so they can never be typed over, selected or saved.
+final class PlaceholderView: TextBlock {
+    /// The one on an empty page, in the page's own voice but quieter.
+    static var page: PlaceholderView {
+        var attributes = RichText.attributes(InlineStyle(), paragraph: Paragraph.body())
+        attributes[.foregroundColor] = Theme.muted
+        return PlaceholderView(text: SheetView.idleWords, attributes: attributes)
+    }
+
+    init(text: String, attributes: [NSAttributedString.Key: Any]) {
+        super.init()
+        self.text = NSAttributedString(string: text, attributes: attributes)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+}
+
 /// The page's text view. It only ever holds the styles RichText knows how to store.
 final class Editor: NSTextView {
     var onContentChange: (() -> Void)?

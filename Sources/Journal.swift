@@ -100,7 +100,6 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         sheet.dateButton.action = { [weak self] in self?.toggleCalendar() }
         sheet.onToday = { [weak self] in self?.goToday() }
         sheet.onDay = { [weak self] step in self?.stepDay(step) }
-        sheet.onWriteLate = { [weak self] in self?.startLateWrite() }
         sheet.onClick = { [weak self] point in self?.tappedPaper(point) }
         sheet.resultsList.onChanged = { [weak self] in self?.page.needsLayout = true }
         sheet.resultsList.onOpen = { [weak self] target in self?.open(target) }
@@ -141,12 +140,14 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         }
         entry = loaded
         notes = loaded?.notes ?? []
-        // Today is always open for writing. A past day is open only while a late start on it,
-        // made today, is being written; one that went by unwritten waits to be asked.
-        let editable = !isBackfill || loaded?.written == today.iso
-        sheet.offersLateWrite = isBackfill && loaded == nil
+        // Today is always open for writing. A past day with nothing on it is open too, so it can
+        // be written late then and there, and one started today stays open for the rest of the
+        // day. A past day that was written is only for reading.
+        let editable = !isBackfill || loaded == nil || loaded?.written == today.iso
 
         editor.isEditable = editable
+        // Whether the empty page shows its idle words depends on this, so lay it out again.
+        sheet.needsLayout = true
         editor.typingAttributes = RichText.attributes(InlineStyle(), paragraph: Paragraph.body())
         let content = NSMutableAttributedString(attributedString: RichText.attributed(loaded?.body ?? "") { [unowned self] path in self.loadImage(path) })
         if content.string.hasSuffix(RichText.objectReplacement) {
@@ -189,19 +190,6 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         show(day.adding(days: step))
     }
 
-    /// A day that went by unwritten is opened for writing only when asked.
-    func startLateWrite() {
-        guard !editor.isEditable, entry == nil, isBackfill else { return }
-        editor.isEditable = true
-        updateHeader()
-        updateMargin()
-        // The offer goes with the page's next layout; make that now, so the two never show at once.
-        sheet.needsLayout = true
-        page.layoutNow()
-        window.makeFirstResponder(editor)
-        editor.caretAtEnd()
-    }
-
     func scroll(toTop: Bool) {
         let clip = page.scroll.contentView
         clip.setBoundsOrigin(NSPoint(x: 0, y: toTop ? 0 : max(0, clip.bounds.origin.y)))
@@ -211,9 +199,9 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
     func updateHeader() {
         sheet.dateButton.date = day
-        // On the page, "今天" shows whenever the page is another day. In the calendar it shows
-        // whenever today is out of view, so there is always a way back.
-        sheet.todayButton.isHidden = isCalendarOpen ? almanac.showsToday : day == today
+        // On the page, the way back to today shows whenever the page is another day. In the
+        // calendar it shows whenever today is out of view.
+        sheet.returnButton.isHidden = isCalendarOpen ? almanac.showsToday : day == today
         // From today there is no day after to go to.
         sheet.nextDay.isEnabled = day < today
         // A page written for a day that had gone by looks like any other. Only the pointer is
@@ -276,7 +264,6 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
                     written.remove(day)
                     index.update(nil, for: day)
                     almanac.written = written
-                    sheet.offersLateWrite = isBackfill
                 }
                 return
             }

@@ -19,8 +19,6 @@ final class ResultsList: NSView {
         let detail: NSAttributedString
         /// A month or a year leads to the calendar, and says so with a mark instead of words.
         var isScope = false
-        /// A day with nothing on it that can still be written shows a plus instead of words.
-        var offersWriting = false
 
         var height: CGFloat { isScope ? ResultsList.scopeHeight : ResultsList.rowHeight }
     }
@@ -141,11 +139,8 @@ final class ResultsList: NSView {
                 Symbol.calendar.stroke(in: NSRect(x: bounds.width - 15, y: top + 17, width: 14, height: 14), color: Theme.muted, width: 1.2)
             } else {
                 Draw.draw(row.caption, leftAlignedAt: 0, centerY: top + 14)
-                if row.offersWriting {
-                    Symbol.plus.stroke(in: NSRect(x: 2, y: top + 35, width: 12, height: 12), color: Theme.muted, width: 1.3)
-                }
                 if row.detail.length > 0 {
-                    Draw.draw(Draw.truncated(row.detail, to: bounds.width - (row.offersWriting ? 22 : 0)), leftAlignedAt: row.offersWriting ? 22 : 0, centerY: top + 41)
+                    Draw.draw(Draw.truncated(row.detail, to: bounds.width), leftAlignedAt: 0, centerY: top + 41)
                 }
             }
         }

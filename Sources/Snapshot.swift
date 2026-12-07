@@ -54,13 +54,14 @@ enum Snapshot {
         view.window?.displayIfNeeded()
         if arguments.contains("--debug") {
             print("mode", journal.sheet.mode, "page", view.frame, "sheet", journal.sheet.frame,
-                  "date", journal.sheet.dateButton.frame, "heading", journal.almanac.title.frame,
+                  "date", journal.sheet.dateButton.frame, "return", journal.sheet.returnButton.frame, "heading", journal.almanac.title.frame,
                   "editor", journal.editor.frame, "grid", journal.almanac.grid.frame, "search", journal.search.frame,
-                  "today", journal.sheet.todayButton.frame, "chars", journal.editor.string.count,
+                  "chars", journal.editor.string.count,
                   "rows", journal.sheet.resultsList.rows.count,
                   "notes", journal.noteAnchors, journal.page.notes.cards.map(\.frame))
-            // Nothing may be laid over anything else. A list of pairs here is a bug.
-            print("overlaps", journal.sheet.overlaps())
+            // Nothing may be laid over anything else, or pushed past an edge of the column. A list
+            // of names here is a bug.
+            print("overlaps", journal.sheet.overlaps(), "past an edge", journal.sheet.strays())
         }
         let width = view.bounds.width, height = view.bounds.height
         let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(width * options.scale), pixelsHigh: Int(height * options.scale),
@@ -174,6 +175,9 @@ enum Snapshot {
         switch state {
         case "today", "first":
             break
+        // The pointer resting on the date line, the only time the steps beside the date are seen.
+        case "hover":
+            journal.sheet.dayHeader.isResting = true
         case "format":
             editor.setSelectedRange(NSRange(location: 3, length: 9))
             journal.selectionChanged()

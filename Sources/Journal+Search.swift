@@ -160,14 +160,15 @@ extension Journal: NSTextFieldDelegate {
         ResultsList.Row(target: target, caption: NSAttributedString(string: ""), detail: Draw.text(name, size: 15, color: Theme.ink), isScope: true)
     }
 
-    /// A day, and the words on it around the first hit. A day with nothing on it shows a plus if
-    /// it can still be written, and nothing at all if it has not come yet.
+    /// A day, and the words on it around the first hit. A day with nothing on it yet says what an
+    /// empty page says; a day that has not come yet says nothing at all.
     private func dayRow(_ day: Day, in documents: [Document]) -> ResultsList.Row {
         let name = day.year == today.year ? "\(day.month)月\(day.day)日" : "\(day.year)年\(day.month)月\(day.day)日"
         let tint = day > today ? Theme.muted.withAlphaComponent(0.55) : Theme.muted
         let caption = Draw.text("\(name)  \(day.weekdayName)", size: 11, color: tint, kern: Face.kern(0.09, of: 11))
         guard let document = documents.first(where: { $0.day == day }) else {
-            return ResultsList.Row(target: .day(day), caption: caption, detail: NSAttributedString(string: ""), offersWriting: day <= today)
+            return ResultsList.Row(target: .day(day), caption: caption,
+                                   detail: day > today ? NSAttributedString(string: "") : Draw.text(SheetView.idleWords, size: 14, color: Theme.muted))
         }
         let (text, hit) = Search.excerpt(of: document, hit: matches.first { $0.day == day }?.ranges.first)
         let detail = NSMutableAttributedString(string: text, attributes: [.font: Face.regular(14), .foregroundColor: Theme.ink])

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 mkdir -p build/shots
 swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 Sources/*.swift -o build/Mejournal 2>&1 | grep -E "error" -A4 && { echo "build failed"; exit 1; } || true
 [ -x build/Mejournal ] || { echo "build failed"; exit 1; }
-states="${STATES:-first first-calendar first-late first-1 first-124 first-none today late calendar calendar-back months years search hit date1 date12 date124 none notes compose format image}"
+states="${STATES:-first first-calendar first-late first-1 first-124 first-none today hover late calendar calendar-back months years search hit date1 date12 date124 none notes compose format image}"
 for state in $states; do
   build/Mejournal --snapshot --state "$state" --out "build/shots/$state.png" --now "2026-12-07T15:00:00+08:00" "$@" || echo "snapshot $state failed"
 done

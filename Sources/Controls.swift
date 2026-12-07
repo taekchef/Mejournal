@@ -100,7 +100,8 @@ class HoverView: NSView {
     override func mouseExited(with event: NSEvent) { isHovering = false }
 }
 
-/// A label that acts as a button: no chrome until the pointer rests on it.
+/// A label that acts as a button. It carries no chrome at all: the only sign that it can be
+/// clicked is that it changes colour under the pointer.
 final class TextButton: HoverView {
     var text: String {
         didSet { rendered = nil; invalidateIntrinsicContentSize() }
@@ -111,7 +112,7 @@ final class TextButton: HoverView {
     var hoverColor: NSColor = Theme.accent
     var isEnabled = true { didSet { needsDisplay = true } }
     var action: (() -> Void)?
-    /// Draws the label inside a thin box, with this much room on each side of it.
+    /// This much room on each side of the label.
     var paddingX: CGFloat = 0
     private var rendered: NSAttributedString?
 
@@ -131,17 +132,11 @@ final class TextButton: HoverView {
 
     override var intrinsicContentSize: NSSize {
         let size = string.size()
-        return NSSize(width: ceil(size.width) + 2 * paddingX, height: ceil(size.height) + (paddingX > 0 ? 8 : 0))
+        return NSSize(width: ceil(size.width) + 2 * paddingX, height: ceil(size.height))
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        // Inside a thin box it reads as a button, and resting the pointer on it lights it up.
-        if paddingX > 0 {
-            (isHovering && isEnabled ? Theme.wash : Theme.sheet).setFill()
-            bounds.fill()
-            Draw.frame(bounds, color: Theme.line, scale: window?.backingScaleFactor ?? 2)
-        }
-        string.draw(at: NSPoint(x: paddingX, y: paddingX > 0 ? 4 : 0))
+        string.draw(at: NSPoint(x: paddingX, y: 0))
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -160,7 +155,7 @@ final class TextButton: HoverView {
 
 /// The few glyphs the interface needs, each drawn as strokes so they take the ink of the moment.
 enum Symbol {
-    case chevronLeft, chevronRight, magnifier, close, plus, calendar
+    case chevronLeft, chevronRight, magnifier, close, returnArrow, calendar
 
     /// The strokes, described from the top left of `bounds`.
     func path(in bounds: NSRect) -> NSBezierPath {
@@ -178,9 +173,15 @@ enum Symbol {
         case .close:
             path.move(to: point(0.26, 0.26)); path.line(to: point(0.74, 0.74))
             path.move(to: point(0.74, 0.26)); path.line(to: point(0.26, 0.74))
-        case .plus:
-            path.move(to: point(0.5, 0.14)); path.line(to: point(0.5, 0.86))
-            path.move(to: point(0.14, 0.5)); path.line(to: point(0.86, 0.5))
+        // The return arrow: it comes back along the line, and hooks down at its right end.
+        case .returnArrow:
+            path.move(to: point(0.86, 0.9))
+            path.line(to: point(0.86, 0.62))
+            path.curve(to: point(0.58, 0.4), controlPoint1: point(0.86, 0.49), controlPoint2: point(0.73, 0.4))
+            path.line(to: point(0.16, 0.4))
+            path.move(to: point(0.38, 0.17))
+            path.line(to: point(0.15, 0.4))
+            path.line(to: point(0.38, 0.63))
         case .calendar:
             path.appendRect(NSRect(x: bounds.minX + 0.12 * w, y: bounds.minY + 0.22 * h, width: 0.76 * w, height: 0.66 * h))
             path.move(to: point(0.12, 0.46)); path.line(to: point(0.88, 0.46))
@@ -208,10 +209,12 @@ final class IconButton: HoverView {
     var hoverColor: NSColor = Theme.ink
     var isEnabled = true { didSet { needsDisplay = true } }
     var action: (() -> Void)?
-    /// What it says to VoiceOver.
-    var label = ""
-    /// Draws inside a thin box, so it reads as a button.
-    var isBordered = false { didSet { needsDisplay = true } }
+    /// What it says to VoiceOver, and to a pointer that rests on it.
+    var label = "" {
+        didSet { toolTip = label }
+    }
+    /// The share of its box the glyph leaves free on every side.
+    var inset: CGFloat = 0.24 { didSet { needsDisplay = true } }
 
     override var intrinsicContentSize: NSSize { frame.size }
 
@@ -223,13 +226,8 @@ final class IconButton: HoverView {
     required init?(coder: NSCoder) { fatalError() }
 
     override func draw(_ dirtyRect: NSRect) {
-        if isBordered {
-            (isHovering && isEnabled ? Theme.wash : Theme.sheet).setFill()
-            bounds.fill()
-            Draw.frame(bounds, color: Theme.line, scale: window?.backingScaleFactor ?? 2)
-        }
         let tint = isEnabled ? (isHovering ? hoverColor : color) : color.withAlphaComponent(0.28)
-        symbol.stroke(in: bounds.insetBy(dx: bounds.width * 0.24, dy: bounds.height * 0.24), color: tint, width: 1.5)
+        symbol.stroke(in: bounds.insetBy(dx: bounds.width * inset, dy: bounds.height * inset), color: tint, width: 1.5)
     }
 
     override func mouseDown(with event: NSEvent) {

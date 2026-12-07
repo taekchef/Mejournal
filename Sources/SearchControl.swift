@@ -5,8 +5,6 @@ import AppKit
 /// magnifying glass, the words, how many hits, the steps from hit to hit, and the way to clear it.
 final class SearchControl: NSView {
     static let size = NSSize(width: 232, height: 30)
-    /// What the page may narrow the box to before it would rather run out of room.
-    static let leastWidth: CGFloat = 184
 
     let field = NSTextField()
     private let previous = IconButton(.chevronLeft)
@@ -80,19 +78,13 @@ final class SearchControl: NSView {
     /// Called once the words in the box are not what they were.
     func queryChanged() { placeParts() }
 
-    override func setFrameSize(_ newSize: NSSize) {
-        super.setFrameSize(newSize)
-        // A narrower box keeps its parts, and gives the difference to the words.
-        placeParts()
-    }
-
     /// Makes room from the right edge inwards: the way to clear the words, the steps, the count.
     /// What is left belongs to the words.
     private func placeParts() {
         clearButton.isHidden = query.isEmpty
         previous.isHidden = !next.isEnabled
         next.isHidden = !next.isEnabled
-        var edge = bounds.width - 5
+        var edge = SearchControl.size.width - 5
         for control in [clearButton, next, previous] as [NSView] where !control.isHidden {
             control.frame.origin.x = edge - control.frame.width
             edge = control.frame.minX - 1

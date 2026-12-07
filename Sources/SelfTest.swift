@@ -255,10 +255,11 @@ enum SelfTest {
             editor.insertText(words, replacementRange: editor.selectedRange())
             journal.flush()
         }
-        /// Anything laid over anything else, once the page has laid itself out as it would on screen.
+        /// Anything laid over anything else, or pushed past an edge of the text column, once the
+        /// page has laid itself out as it would on screen.
         func overlaps() -> [String] {
             journal.page.layoutNow()
-            return sheet.overlaps()
+            return sheet.overlaps() + sheet.strays().map { "past an edge: \($0)" }
         }
 
         // Today, with nothing on it yet.
@@ -266,14 +267,22 @@ enum SelfTest {
         journal.flush()
         check(store.days() == [december1st, yesterday], "a page nothing was written on leaves no file")
         check(editor.isEditable, "today is open for writing")
-        check(sheet.writeLate.isHidden && sheet.todayButton.isHidden && sheet.dateButton.toolTip == nil, "today's blank page carries nothing but its date")
-        check(!sheet.previousDay.isHidden && sheet.previousDay.isEnabled && !sheet.nextDay.isHidden && !sheet.nextDay.isEnabled, "the page is stepped by a day on each side, and there is no day after today")
-        check(sheet.previousDay.frame.minX == sheet.editor.frame.minX, "the steps stand where the words begin")
+        _ = overlaps()
+        check(sheet.returnButton.isHidden && sheet.dateButton.toolTip == nil, "today's page carries no way back, and nothing to tell")
+        check(!sheet.placeholder.isHidden && sheet.placeholder.text.string == "今日无事。", "a day with nothing on it says so")
+        check(sheet.previousDay.isEnabled && !sheet.nextDay.isEnabled, "the page can step a day back, and there is no day after today")
+        check(!sheet.dayHeader.isResting && sheet.previousDay.alphaValue == 0 && sheet.nextDay.alphaValue == 0, "the steps wait out of sight for the pointer")
+        sheet.dayHeader.isResting = true
+        check(sheet.previousDay.alphaValue == 1 && sheet.nextDay.alphaValue == 1, "resting on the line shows them")
+        sheet.dayHeader.isResting = false
+        check(sheet.dayHeader.convert(sheet.dateButton.frame, to: sheet).minX == sheet.editor.frame.minX, "the date stands where the words begin, steps or no steps")
         check(overlaps().isEmpty, "nothing on a blank page lies over anything else  \(overlaps())")
-        
+
         // Writing, then emptying.
         type("写了一点")
         check((try? store.read(today))?.body == "<p>写了一点</p>", "words on the page reach the day's file")
+        journal.page.layoutNow()
+        check(sheet.placeholder.isHidden, "the idle words step aside once something is written")
         editor.selectAll(nil)
         editor.delete(nil)
         journal.flush()
@@ -285,35 +294,42 @@ enum SelfTest {
         check(!journal.page.notes.isHidden, "a page being read has a margin for notes")
         check(journal.page.notes.scroll.documentView?.subviews.contains { $0 is TextBlock } == true, "the margin carries its title")
         check(sheet.dateButton.toolTip == nil, "a page written on its own day has nothing to tell")
-        check(!sheet.todayButton.isHidden && sheet.nextDay.isEnabled, "another day's page offers the way back to today and the step to it")
+        _ = overlaps()
+        check(!sheet.returnButton.isHidden && sheet.nextDay.isEnabled && sheet.placeholder.isHidden, "another day's page offers the way back to today and the step to it")
         check(overlaps().isEmpty, "nothing on a page being read lies over anything else  \(overlaps())")
 
-        // A day that went by unwritten waits to be asked.
+        // A day that went by unwritten says so, and is open for writing then and there.
         journal.show(missed)
-        check(!editor.isEditable && !sheet.writeLate.isHidden, "a day that went by unwritten offers to be written")
-        type("直接写")
-        check((try? store.read(missed)) == nil, "nothing reaches the day until it is asked for")
-        journal.startLateWrite()
-        check(editor.isEditable && sheet.writeLate.isHidden, "asking opens the day")
+        _ = overlaps()
+        check(editor.isEditable && !sheet.placeholder.isHidden, "a day that went by unwritten is open for writing straight away")
+        check((try? store.read(missed)) == nil, "and leaves no file until something is said")
         type("补上的")
         check((try? store.read(missed))?.written == today.iso, "a late page records the day it was really written")
+        editor.selectAll(nil)
+        editor.delete(nil)
+        journal.flush()
+        check((try? store.read(missed)) == nil, "emptied again, it leaves no file behind")
 
-        // A page that was written late before looks like any other; only the pointer is told when.
+        // A page written late today stays open for the rest of the day.
+        type("再写一次")
         journal.show(missed)
         check(editor.isEditable && sheet.dateButton.toolTip == nil, "a page written late today stays open for the rest of the day")
         journal.show(december1st)
         check(!editor.isEditable && sheet.dateButton.toolTip == "写于12月6日", "a page written late before tells the pointer when")
 
-        // The calendar takes the page's place, with its search box.
+        // The calendar takes the page's place, with its search box. Opening it from the date line
+        // takes the steps with it: nothing says the pointer left, and they must not stay out.
+        sheet.dayHeader.isResting = true
         journal.openCalendar()
+        check(!sheet.dayHeader.isResting && sheet.previousDay.alphaValue == 0, "opened from the date line, the calendar takes the steps with it")
         check(sheet.mode == .calendar && editor.isHidden, "the calendar takes the page's place")
         check(journal.page.notes.isHidden, "the margin steps aside for the calendar")
         check(!sheet.search.isHidden && journal.search.query.isEmpty && journal.search.field.placeholderString == nil, "the search box is there, empty and unlabelled")
-        check(sheet.todayButton.isHidden, "no way back is offered while today is in view")
+        check(sheet.returnButton.isHidden, "no way back is offered while today is in view")
         check(almanac.title.text == "2026年12月", "the date line became the calendar's title")
         check(overlaps().isEmpty, "nothing in the calendar lies over anything else  \(overlaps())")
         almanac.step(-1)
-        check(!sheet.todayButton.isHidden, "a month without today in it offers the way back")
+        check(!sheet.returnButton.isHidden, "a month without today in it offers the way back")
         almanac.stepDown()
         check(almanac.level == .months, "the title steps down to the months")
         almanac.choose(10)
@@ -321,7 +337,8 @@ enum SelfTest {
         almanac.choose(almanac.month.leadingGaps + 30 - 1)
         let late = Day(year: 2026, month: 11, day: 30)
         check(journal.day == late && sheet.mode == .page && !editor.isHidden, "choosing a day brings its page back")
-        check(!editor.isEditable && !sheet.writeLate.isHidden, "a day that was never written waits to be asked")
+        _ = overlaps()
+        check(editor.isEditable && !sheet.placeholder.isHidden, "a day that was never written opens for writing")
 
         // "今天" comes back from wherever the calendar has wandered.
         journal.openCalendar()
@@ -379,7 +396,7 @@ enum SelfTest {
         check(list.rows.last?.detail.string == "跑步五公里。", "a day that was written comes with its words")
         query("2")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 2)), .day(Day(year: 2026, month: 12, day: 2))]
-              && list.rows.last?.offersWriting == true && list.rows.last?.detail.length == 0,
+              && list.rows.last?.detail.string == "今日无事。",
               "“2” lists February and the 2nd, written or not  got \(list.rows.map(\.target))")
         query("12")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 12)), .day(Day(year: 2026, month: 11, day: 12))], "“12” lists December and the 12th")
@@ -448,8 +465,8 @@ enum SelfTest {
         click(sheet.dateButton)
         almanac.grid.keyDown(with: key(123))
         check(almanac.month == Month(year: 2026, ordinal: 11), "the left arrow steps back a month")
-        click(sheet.todayButton)
-        check(almanac.month == Month(today), "clicking “今天” brings today's month back")
+        click(sheet.returnButton)
+        check(almanac.month == Month(today), "clicking the return arrow brings today's month back")
         almanac.grid.keyDown(with: key(53))
         check(sheet.mode == .page, "Escape, pressed on the calendar, puts it away")
 
@@ -471,12 +488,14 @@ enum SelfTest {
         check(journal.day == yesterday && journal.currentHit == 0, "clicking a row opens its day")
         journal.closeSearch()
 
-        // So is the offer to write a day that went by.
+        // On the page too, the return arrow brings today back.
         journal.show(missed)
-        click(sheet.writeLate)
-        check(editor.isEditable && window.firstResponder === editor, "clicking “补写这一天” opens the day for writing")
+        _ = overlaps()
+        click(sheet.returnButton)
+        check(journal.day == today && sheet.mode == .page, "on the page too, the return arrow brings today back")
 
-        // The steps by the date go a day at a time.
+        // The steps by the date go a day at a time. They are out of sight, but where they show
+        // is where they are clicked.
         journal.show(today)
         click(sheet.previousDay)
         check(journal.day == yesterday && sheet.mode == .page, "‹ on the page goes to the day before")
@@ -491,13 +510,13 @@ enum SelfTest {
         check(overlaps().isEmpty, "a narrow page lies nothing over anything  \(overlaps())")
         journal.openSearch()
         almanac.step(-1)
-        check(!sheet.todayButton.isHidden && overlaps().isEmpty, "a narrow calendar with every control out lies nothing over anything  \(overlaps())")
+        check(!sheet.returnButton.isHidden && overlaps().isEmpty, "a narrow calendar with every control out lies nothing over anything  \(overlaps())")
         query("海边")
         check(overlaps().isEmpty, "a narrow list lies nothing over anything  \(overlaps())")
         command(#selector(NSResponder.insertNewline(_:)))
         check(sheet.mode == .page && journal.isSearching, "the box is on the narrow page")
-        check(sheet.search.frame.width < SearchControl.size.width && sheet.search.field.frame.width >= 40,
-              "in a window too narrow for everything, the box alone gets shorter  box \(sheet.search.frame.width) words \(sheet.search.field.frame.width)")
+        check(sheet.search.frame.width == SearchControl.size.width && sheet.dayHeader.frame.maxX + 12 <= sheet.returnButton.frame.minX,
+              "at the narrowest window allowed, both ends of the first line keep a gap between them")
         check(overlaps().isEmpty, "a narrow page with the search box lies nothing over anything  \(overlaps())")
         journal.closeSearch()
 
