@@ -1,0 +1,209 @@
+/* Mejournal's site. The same paper, ink and one accent as the app, and the same rule: no
+   frames and no underlines. A link is known by where it is, and by changing colour under the
+   pointer. There is no script on this page. */
+
+:root {
+  --paper: #f5f2eb;
+  --ink: #34352f;
+  --muted: #817f76;
+  --accent: #667166;
+  --wash: #ece9e1;
+  --shadow: 52, 53, 47;
+  --serif: "Songti SC", "STSong", "Songti TC", "Source Han Serif SC", "Noto Serif CJK SC", "Source Han Serif CN", "SimSun", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #252823;
+    --ink: #e5e2d7;
+    --muted: #a9aa9e;
+    --accent: #aeb9a8;
+    --wash: #2c2f29;
+    --shadow: 0, 0, 0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 18px/1.9 var(--serif);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; transition: color 0.15s ease; }
+/* The app's own two kinds: what is only a way out rests in the muted grey and darkens under the
+   pointer; what is to be done rests in ink and takes the accent. */
+a.quiet { color: var(--muted); }
+a.quiet:hover { color: var(--ink); }
+a.download { color: var(--ink); }
+a.download:hover { color: var(--accent); }
+
+p { margin: 0; text-wrap: balance; }
+p + p { margin-top: 14px; }
+
+.facts, p.facts {
+  text-wrap: balance;
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
+
+.col {
+  width: min(100% - 48px, 880px);
+  margin-inline: auto;
+}
+
+/* The top line: the name on the left, the two ways out on the right. */
+.top { padding: 30px 0 0; }
+.top .col { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; }
+.top nav { display: flex; gap: 26px; }
+
+/* The first screen. */
+.hero { padding-top: 84px; }
+.intro { display: grid; grid-template-columns: auto 1fr; column-gap: 46px; align-items: center; }
+.icon { display: block; width: clamp(96px, 14vw, 144px); height: auto; }
+h1 {
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(38px, 6.4vw, 62px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+.lead { margin-top: 12px; font-size: clamp(19px, 2.6vw, 23px); line-height: 1.7; }
+.get { margin-top: 30px; }
+.download { font-size: 21px; }
+.get + .facts { margin-top: 8px; }
+.facts a { color: var(--muted); }
+.facts a:hover { color: var(--accent); }
+.hero .shot { margin-top: 64px; }
+
+/* Every screenshot is the app's own window: the paper, the three buttons, and nothing else. */
+.shot { container-type: inline-size; }
+.window {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  box-shadow:
+    0 28px 56px -28px rgba(var(--shadow), 0.55),
+    0 3px 10px rgba(var(--shadow), 0.1);
+}
+.window img { display: block; width: 100%; height: auto; }
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #ff5f57 0 59%, transparent 63%) 10px 8px / 12px 12px no-repeat,
+    radial-gradient(circle, #febc2e 0 59%, transparent 63%) 33px 8px / 12px 12px no-repeat,
+    radial-gradient(circle, #28c840 0 59%, transparent 63%) 56px 8px / 12px 12px no-repeat;
+}
+
+/* The buttons keep their place on the window at any size. */
+@supports (width: 1cqw) {
+  .window { border-radius: 1.2cqw; }
+  .lights {
+    background:
+      radial-gradient(circle, #ff5f57 0 59%, transparent 63%) 1.087cqw 0.87cqw / 1.304cqw 1.304cqw no-repeat,
+      radial-gradient(circle, #febc2e 0 59%, transparent 63%) 3.587cqw 0.87cqw / 1.304cqw 1.304cqw no-repeat,
+      radial-gradient(circle, #28c840 0 59%, transparent 63%) 6.087cqw 0.87cqw / 1.304cqw 1.304cqw no-repeat;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .window {
+    box-shadow:
+      0 28px 56px -24px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(229, 226, 215, 0.09);
+  }
+  .lights { opacity: 0.88; }
+}
+
+/* What it is like to use. */
+.uses { padding-top: 150px; }
+h2 { margin: 0 0 22px; font-size: 28px; font-weight: 400; line-height: 1.4; letter-spacing: 0.02em; }
+h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.5; }
+.feature { padding-top: 84px; }
+.uses h2 + .feature { padding-top: 0; }
+.feature p { max-width: 640px; margin-top: 10px; }
+.feature + .shot { margin-top: 28px; }
+.shot + .feature { padding-top: 76px; }
+
+/* The rest, one subject at a time. */
+.part { padding-top: 150px; }
+.part .download { font-size: 19px; }
+.part .facts { margin-top: 8px; }
+.part p + .facts { margin-top: 8px; }
+
+.steps { margin: 26px 0 0; padding-left: 1.5em; }
+.steps li { padding-left: 6px; }
+.steps li + li { margin-top: 8px; }
+.steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.steps + p { margin-top: 24px; }
+
+pre.code {
+  margin: 14px 0 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--wash);
+  color: var(--ink);
+  font: 400 14.5px/1.9 var(--mono);
+  letter-spacing: 0;
+}
+.part pre.code + p { margin-top: 16px; }
+
+table {
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+th, td { padding: 7px 0; font-weight: 400; text-align: left; vertical-align: baseline; }
+th { width: 190px; padding-right: 24px; white-space: nowrap; }
+td { color: var(--muted); }
+
+footer {
+  margin-top: 150px;
+  padding: 0 0 76px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .col { width: min(100% - 40px, 880px); }
+  .top .col { font-size: 15px; }
+  .top nav { gap: 20px; }
+  .intro { grid-template-columns: 1fr; row-gap: 30px; justify-items: start; }
+  .hero { padding-top: 52px; }
+  .hero .shot { margin-top: 44px; }
+  .uses { padding-top: 104px; }
+  .feature, .shot + .feature { padding-top: 60px; }
+  .part { padding-top: 112px; }
+  footer { margin-top: 112px; }
+  .download { font-size: 20px; }
+  h2 { font-size: 25px; }
+  h3 { font-size: 20px; }
+  th { width: 130px; padding-right: 16px; }
+  pre.code { padding: 16px 18px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a { transition: none; }
+}

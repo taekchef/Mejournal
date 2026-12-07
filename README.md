@@ -4,6 +4,8 @@
 
 改自 linzifeng 的 MyJournal。
 
+[官网](https://taekchef.github.io/Mejournal/) · [下载](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip)
+
 ![页面](Screenshots/page.png)
 
 ## 用起来是这样
@@ -45,7 +47,7 @@
 
 ## 安装
 
-需要 macOS 12 或更新，Apple 芯片。
+需要 macOS 12 或更新，Apple 芯片。从[官网](https://taekchef.github.io/Mejournal/)下载，或者在 [Releases](https://github.com/taekchef/Mejournal/releases) 里取 `Mejournal-macOS.zip`。
 
 解压，把 Mejournal 拖进「应用程序」。它没有经过 Apple 公证，第一次打开会被系统拦下：打开「系统设置 › 隐私与安全性」，在安全性一栏点「仍要打开」。或者在终端运行一次：
 
@@ -65,6 +67,8 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 ```
 
 `tools/snap-all.sh` 离屏渲染出每个界面的图，`tools/measure.py` 量启动时间和内存，都不需要打开窗口。
+
+官网在 `docs/`：一页 HTML 和一份 CSS，没有脚本，由 GitHub Pages 从这个文件夹发布。
 
 ## 它有多轻
 

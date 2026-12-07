@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mejournal — 一张纸的日记，给 macOS</title>
+<meta name="description" content="Mejournal 是给 macOS 的日记：一天一页，没有账号，不联网，数据都在自己的文件夹里。原生 Swift 写成，整个应用 1.1 MB。">
+<link rel="canonical" href="https://taekchef.github.io/Mejournal/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#252823" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mejournal">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://taekchef.github.io/Mejournal/">
+<meta property="og:title" content="Mejournal — 一张纸的日记，给 macOS">
+<meta property="og:description" content="一天一页。没有账号，不联网。原生 Swift 写成，整个应用 1.1 MB。">
+<meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="col">
+    <a class="quiet brand" href="./">Mejournal</a>
+    <nav>
+      <a class="quiet" href="#download">下载 ↓</a>
+      <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="col intro">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png">
+        <img class="icon" src="icon.png" width="512" height="512" alt="Mejournal 的图标：一张纸，写着今日无事，盖着一个红色的印章">
+      </picture>
+      <div>
+        <h1>一张纸的日记。</h1>
+        <p class="lead">给 macOS。没有账号，不联网，一天一页。</p>
+        <p class="get"><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">下载 Mejournal ↓</a></p>
+        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases">v1.0</a> · Apple 芯片 · macOS 12 或更新 · 1.1 MB · 开源</p>
+      </div>
+    </div>
+    <div class="col shot">
+      <figure class="window">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png">
+          <img src="shots/page.png" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
+        </picture>
+        <span class="lights" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="uses">
+    <div class="col">
+      <h2>用起来是这样</h2>
+
+      <article class="feature">
+        <h3>一天一页。</h3>
+        <p>页头只有日期。鼠标停到这一行，日期后面出现两个箭头，翻前一天、后一天；点日期，日历打开。没写的一天，页面上只用灰字写着一句「今日无事。」，直接打字就能写。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png">
+            <img src="shots/days.png" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
+          </picture>
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article class="feature">
+        <h3>日历。</h3>
+        <p>日、月、年三层，点标题逐层放大。今天有底色，写过的日子加粗，没写过的变淡。翻走了，右上的返回箭头随时回到今天。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png">
+            <img src="shots/calendar.png" width="1380" height="810" alt="日历：一个月的日子排成一张表，写过的日子加粗并带着一个小角标" loading="lazy">
+          </picture>
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article class="feature">
+        <h3>搜日期，也搜文字。</h3>
+        <p>输入 <code>1</code>，列出 1月 和最近的一个 1 号；输入 <code>12月4日</code>，就是那一天；<code>昨天</code>、<code>星期一</code> 也认。搜文字，则列出写到它的每一天和那句话，再用箭头逐处跳。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png">
+            <img src="shots/search.png" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
+          </picture>
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article class="feature">
+        <h3>批注。</h3>
+        <p>读以前的日子时，选中一段字，在右边的栏里写一句。一条线把它挂在那段文字上。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png">
+            <img src="shots/notes.png" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
+          </picture>
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article class="feature">
+        <h3>图片和格式。</h3>
+        <p>图片粘贴或拖进来就行。选中文字，出现一排小工具：加粗、下划线、删除线，墨黑和丹红两种颜色。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png">
+            <img src="shots/format.png" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
+          </picture>
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <article class="feature">
+        <h3>深色模式。</h3>
+        <p>跟着系统走。凌晨四点以前写的，算前一天。</p>
+      </article>
+      <div class="col shot">
+        <figure class="window">
+          <img src="shots/night.png" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
+          <span class="lights" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="part">
+    <div class="col">
+      <h2>下载</h2>
+      <p><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">Mejournal-macOS.zip ↓</a></p>
+      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases">v1.0</a> · Apple 芯片 · macOS 12 或更新</p>
+      <ol class="steps">
+        <li>解压，把 Mejournal 拖进「应用程序」。</li>
+        <li>它没有经过 Apple 公证，第一次打开会被系统拦下：打开「系统设置 › 隐私与安全性」，在安全性一栏点「仍要打开」。</li>
+      </ol>
+      <p>或者在终端运行一次：</p>
+      <pre class="code">xattr -dr com.apple.quarantine /Applications/Mejournal.app</pre>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="col">
+      <h2>数据都是自己的</h2>
+      <p>一天一个文件，全在自己的文件夹里。没有账号，不联网，想带走就把这个文件夹拷走。它不读也不改别的日记应用的数据。</p>
+      <pre class="code">~/Documents/Mejournal/
+  entries/2026-12-07.json  一天一个文件
+  images/2026-12-07/…      这一天的图片</pre>
+      <p>空的一天不留文件。</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="col">
+      <h2>快捷键</h2>
+      <table>
+        <tr><th>⌘F</th><td>搜索</td></tr>
+        <tr><th>⌘G / ⇧⌘G</th><td>下一处 / 上一处</td></tr>
+        <tr><th>⌘T</th><td>今天</td></tr>
+        <tr><th>⌘[ / ⌘]</th><td>前一天 / 后一天</td></tr>
+        <tr><th>⌘D</th><td>日历</td></tr>
+        <tr><th>Esc</th><td>退一步：先清搜索词，再收日历</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="col">
+      <h2>它有多轻</h2>
+      <p>原生 Swift + AppKit 写成，没有网页引擎。启动到第一帧约 0.15 秒，空闲时不用 CPU，常驻内存二十多 MB，整个应用 1.1 MB。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="col">
+    <p>Mejournal 改自 linzifeng 的 MyJournal。界面、交互、存储格式和代码都是重新写的。</p>
+    <p>源码在 <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>，MIT 许可。</p>
+  </div>
+</footer>
+
+</body>
+</html>
