@@ -88,10 +88,10 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(520px, calc(100% - clamp(32px, 12vw, 112px)));
-  height: 76px;
+  width: min(448px, 78%);
+  height: 68px;
   margin-inline: auto;
-  padding-inline: 18px;
+  padding-inline: 14px;
   pointer-events: none;
 }
 .morph-active .bar { position: sticky; top: var(--bar-top); }
@@ -112,14 +112,15 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   width: var(--dock-icon);
   height: var(--dock-icon);
 }
-/* The inscription uses a six-character subset of Ma Shan Zheng. */
+/* The inscription uses a six-character subset of Liu Jian Mao Cao. */
 .thanks {
   position: absolute;
   top: 50%;
   left: 50%;
   width: max-content;
-  font-family: "Ma Shan Zheng", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
+  font-family: "Liu Jian Mao Cao", "Xingkai SC", "STXingkai", "Kaiti SC", "KaiTi", serif;
   font-size: clamp(38px, 4.1vw, 48px);
+  letter-spacing: -0.09em;
   line-height: 1;
   white-space: nowrap;
   transform: translate(-50%, -50%)
@@ -143,8 +144,8 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
   min-height: 36px;
 }
 @font-face {
-  font-family: "Ma Shan Zheng";
-  src: url("fonts/thanks.woff2") format("woff2");
+  font-family: "Liu Jian Mao Cao";
+  src: url("fonts/liu-jian-mao-cao.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -289,6 +290,7 @@ footer {
     display: grid;
     grid-template-columns: var(--dock-icon) 1fr;
     column-gap: 10px;
+    height: 72px;
     padding-inline: 12px;
   }
   .thanks { font-size: clamp(30px, 8.6vw, 36px); }

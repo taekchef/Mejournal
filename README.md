@@ -80,4 +80,4 @@ MyJournal 是 linzifeng 用 Tauri 做的日记应用。Mejournal 沿着它的想
 
 ## 许可
 
-项目代码使用 MIT 许可。官网题字采用马善政毛笔楷书，六字子集按 [SIL 开源字体许可证](docs/fonts/OFL.txt)分发。
+项目代码使用 MIT 许可。官网题字采用钟齐流江毛笔草体，六字子集按 [SIL 开源字体许可证](docs/fonts/OFL.txt)分发。
