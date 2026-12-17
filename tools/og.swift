@@ -50,9 +50,10 @@ NSRect(x: 0, y: 0, width: width, height: height).fill()
 
 let side: CGFloat = 196
 icon.draw(in: box(110, (height - side) / 2, side, side), from: .zero, operation: .sourceOver, fraction: 1)
-write(text("Mejournal", 26, rgb(0x817F76), kern: 0.6), at: 376, 180)
-write(text("一张纸的日记。", 76, rgb(0x34352F), kern: 1.5), at: 368, 228)
-write(text("给 macOS。没有账号，不联网，一天一页。", 24, rgb(0x817F76)), at: 376, 366)
+let wordmark = NSImage(contentsOfFile: "docs/brand/wordmark.svg")!
+wordmark.draw(in: box(372, 150, 211, 65), from: .zero, operation: .sourceOver, fraction: 1)
+write(text("一张纸的日记。", 76, rgb(0x182421), kern: 1.5), at: 368, 228)
+write(text("给 macOS。没有账号，不联网，一天一页。", 24, rgb(0x6B736C)), at: 376, 366)
 
 NSGraphicsContext.restoreGraphicsState()
 try! rep.representation(using: .png, properties: [:])!.write(to: out)

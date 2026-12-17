@@ -26,9 +26,7 @@ extension Journal: NSTextFieldDelegate {
         sheet.resultsList.rows = []
         sheet.resultsList.message = ""
         sheet.showsResults = false
-        if window.firstResponder === search.field.currentEditor() {
-            window.makeFirstResponder(editor.isEditable ? editor : nil)
-        }
+        focusPage()
         decorate()
     }
 
@@ -231,25 +229,17 @@ extension Journal: NSTextFieldDelegate {
         decorate()
         if let range = found.ranges[safe: target.hit] { editor.reveal(range) }
         updateSearchPanel()
-        redrawOverlays()
     }
 
     // MARK: - Painting
 
-    /// Paints what is not part of the text itself: the passages notes hang on, and search hits.
+    /// Search highlights sit above the measured passage marks.
     func decorate() {
         isDecorating = true
         defer { isDecorating = false }
         guard let text = editor.textStorage else { return }
         if text.length > 0 {
             text.removeAttribute(.backgroundColor, range: NSRange(location: 0, length: text.length))
-            if !editor.isEditable {
-                for note in notes {
-                    if let range = noteRange(note) {
-                        text.addAttribute(.backgroundColor, value: Theme.mark.withAlphaComponent(0.5), range: range)
-                    }
-                }
-            }
             for (index, hit) in hits.enumerated() {
                 guard let found = matches[safe: hit.match], let range = found.ranges[safe: hit.hit],
                       NSMaxRange(range) <= text.length, found.day == day else { continue }

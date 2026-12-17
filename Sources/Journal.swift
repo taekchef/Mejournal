@@ -29,7 +29,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     /// The page's text as it stands, saved or not.
     var text: NSTextStorage { editor.textStorage! }
     let formatBar = FormatBar()
-    let noteTrigger = TextButton("+ 批注")
+    let noteTrigger = NoteTrigger(frame: .zero)
 
     private var saveTimer: Timer?
     var searchTimer: Timer?
@@ -53,8 +53,10 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
     // Notes
     var composing: Int?
-    var hoveredParagraph: Int?
-    var noteAnchors: [CGFloat?] = []
+    var hoveredLine: Int?
+    // Absolute UTF-16 ranges in the live editor. On disk, offsets are relative to a paragraph.
+    var noteRanges: [NSRange?] = []
+    var anchorsToRestore: [Int: Note] = [:]
 
     var onError: ((Error) -> Void)?
 
@@ -73,6 +75,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
         window.title = "Mejournal"
         window.titleVisibility = .hidden
+        window.acceptsMouseMovedEvents = true
         window.titlebarAppearsTransparent = true
         // Narrow enough to keep in a corner, and no narrower than the first line needs.
         window.minSize = NSSize(width: 520, height: 360)
@@ -84,17 +87,13 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         page.addSubview(notice)
 
         sheet.addSubview(formatBar)
-        page.notes.content.addSubview(noteTrigger)
+        page.document.addSubview(noteTrigger)
         noteTrigger.isHidden = true
-        noteTrigger.paddingX = 7
-        noteTrigger.size = 11
-        noteTrigger.color = Theme.accent
-        noteTrigger.hoverColor = Theme.ink
 
         editor.delegate = self
-        editor.onContentChange = { [weak self] in self?.contentChanged() }
-        editor.onSelectionChange = { [weak self] in self?.selectionChanged() }
-        editor.onHoverParagraph = { [weak self] index in self?.hovered(index) }
+        NotificationCenter.default.addObserver(self, selector: #selector(restoreNoteAnchors),
+                                               name: .NSUndoManagerDidUndoChange, object: nil)
+        page.onHover = { [weak self] point in self?.hovered(at: point) }
         editor.onImage = { [weak self] data, ext in self?.addImage(data, extension: ext) }
         editor.onCancel = { [weak self] in self?.cancel() ?? false }
         sheet.dateButton.action = { [weak self] in self?.toggleCalendar() }
@@ -106,7 +105,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         sheet.resultsList.onSelect = { [weak self] index in self?.revealRow(index) }
         almanac.onPick = { [weak self] day in self?.show(day) }
         almanac.onChanged = { [weak self] in
-            // "今天" depends on whether the calendar has today in view.
+            // Offer the current month only when it is outside the calendar.
             self?.updateHeader()
             self?.page.needsLayout = true
         }
@@ -117,7 +116,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         formatBar.onAction = { [weak self] action in self?.format(action) }
         noteTrigger.action = { [weak self] in self?.startNote() }
 
-        page.onScroll = { [weak self] in self?.redrawOverlays() }
+        page.onLayoutNotes = { [weak self] in self?.layoutNotes() }
         sheet.onLayout = { [weak self] in self?.positionOverlays() }
         onError = { [weak self] error in self?.notice.show("操作未完成：\(error.localizedDescription)") }
     }
@@ -139,11 +138,13 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
             onError?(error)
         }
         entry = loaded
+        noteRanges.removeAll()
+        anchorsToRestore.removeAll()
         notes = loaded?.notes ?? []
         // Today is always open for writing. A past day with nothing on it is open too, so it can
         // be written late then and there, and one started today stays open for the rest of the
         // day. A past day that was written is only for reading.
-        let editable = !isBackfill || loaded == nil || loaded?.written == today.iso
+        let editable = !isBackfill || loaded?.written == today.iso || RichText.isEmpty(loaded?.body ?? "")
 
         sheet.placeholder.say(SheetView.idleWords(for: newDay, today: today))
         editor.isEditable = editable
@@ -154,29 +155,37 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         if content.string.hasSuffix(RichText.objectReplacement) {
             content.append(NSAttributedString(string: "\n", attributes: RichText.attributes(InlineStyle(), paragraph: Paragraph.body())))
         }
+        text.delegate = nil
         text.setAttributedString(content)
+        text.delegate = editable ? self : nil
         window.undoManager?.removeAllActions()
         composing = nil
-        hoveredParagraph = nil
+        hoveredLine = nil
+        noteTrigger.isHidden = true
         currentHit = nil
 
         updateHeader()
         almanac.selected = day
         updateMargin()
         scroll(toTop: true)
-        if editable { editor.caretAtEnd() }
+        if editable { editor.caretAtEnd() } else { editor.setCaret(at: 0) }
 
-        decorate()
         renderNotes()
         refreshSearch()
-        if editable {
+    }
+
+    /// Read-only pages still handle pointer moves and selection. An active search
+    /// or note keeps the keyboard until the reader returns to the page.
+    func focusPage() {
+        guard !isCalendarOpen, !isSearching || window.firstResponder !== search.field.currentEditor() else { return }
+        if let composing, let composer = page.notes.cards[safe: composing] as? NoteComposer {
+            composer.focus()
+        } else {
             window.makeFirstResponder(editor)
-        } else if window.firstResponder === editor {
-            window.makeFirstResponder(nil)
         }
     }
 
-    /// "今天" brings today's page, or today's month when the calendar has wandered off it.
+    /// Return to the current entry on a page, or the current month in the calendar.
     func goToday() {
         if !isCalendarOpen {
             show(today)
@@ -202,7 +211,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         sheet.dateButton.date = day
         // On the page, the way back to today shows whenever the page is another day. In the
         // calendar it shows whenever today is out of view.
-        sheet.returnButton.isHidden = isCalendarOpen ? almanac.showsToday : day == today
+        sheet.todayButton.isHidden = isCalendarOpen ? almanac.showsToday : day == today
         // From today there is no day after to go to.
         sheet.nextDay.isEnabled = day < today
         // A page written for a day that had gone by looks like any other. Only the pointer is
@@ -211,12 +220,13 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         sheet.dateButton.toolTip = writtenOn.map { "写于" + $0.shortTitle(relativeTo: day) }
     }
 
-    /// The margin for notes is there while a past page with words on it is being read. It steps
-    /// aside for the calendar, which needs the whole width.
+    /// Only actual notes and open drafts need space on the right.
     func updateMargin() {
-        let reading = !editor.isEditable && sheet.mode == .page && !RichText.isEmpty(editor.attributedString())
-        page.notes.isHidden = !reading
-        // The page decides, from how wide the window is, whether there is room for the margin.
+        page.notes.isHidden = isCalendarOpen || notes.isEmpty
+        if isCalendarOpen {
+            hoveredLine = nil
+            noteTrigger.isHidden = true
+        }
         page.needsLayout = true
     }
 
@@ -233,14 +243,18 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     func flush() {
         saveTimer?.invalidate()
         saveTimer = nil
-        guard needsSave else { return }
-        needsSave = false
-        save()
+        var savedNotes = notes
+        // The composer is only a preview until confirmed. An edit keeps its previous text.
+        if let composing, savedNotes[safe: composing]?.text.isEmpty == true { savedNotes.remove(at: composing) }
+        guard needsSave || savedNotes != (entry?.notes ?? []) else { return }
+        save(notes: savedNotes)
     }
 
     private func contentChanged() {
         guard !isDecorating else { return }
         if editor.isEditable {
+            hoveredLine = nil
+            noteTrigger.isHidden = true
             needsSave = true
             saveTimer?.invalidate()
             saveTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in self?.flush() }
@@ -253,27 +267,33 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         }
     }
 
-    private func save() {
+    /// A confirmation can come before the first autosave. Write the body and notes together.
+    private func save(notes: [Note]) {
         let before = entry.map { Store.referencedImages(in: $0) } ?? []
         do {
-            // A page with nothing on it is not a diary entry and leaves no file behind.
-            if RichText.isEmpty(text) {
+            if notes.isEmpty && RichText.isEmpty(text) {
                 if entry != nil {
                     try store.remove(day)
-                    for path in before { store.deleteImage(atPath: path) }
                     entry = nil
                     written.remove(day)
                     index.update(nil, for: day)
                     almanac.written = written
                 }
+                needsSave = false
                 return
             }
-            let (html, images) = RichText.html(of: text)
             var updated = entry ?? Entry(date: day.iso)
-            updated.body = html
-            updated.written = isBackfill ? today.iso : nil
+            var images = before
+            // Note-only changes must leave the original HTML and backfill date untouched.
+            if needsSave || entry == nil {
+                let content = RichText.html(of: text)
+                updated.body = content.html
+                images = Set(content.images)
+                updated.written = isBackfill ? today.iso : nil
+            }
             updated.notes = notes
             try store.write(updated)
+            needsSave = false
             for path in before where !images.contains(path) { store.deleteImage(atPath: path) }
             let wasListed = written.contains(day)
             entry = updated
@@ -282,7 +302,6 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
             if !wasListed { almanac.written = written }
             updateHeader()
         } catch {
-            needsSave = true
             onError?(error)
         }
     }
@@ -290,7 +309,9 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     // MARK: - Pictures
 
     private func loadImage(_ path: String) -> ImageCell? {
-        Images.load(fileURL: store.imageURL(for: path), path: path, columnWidth: max(200, editor.textContainer?.size.width ?? SheetView.textWidth))
+        let cell = Images.load(fileURL: store.imageURL(for: path), path: path, columnWidth: SheetView.textWidth)
+        cell?.column = editor.textContainer
+        return cell
     }
 
     func addImage(_ data: Data, extension ext: String) {

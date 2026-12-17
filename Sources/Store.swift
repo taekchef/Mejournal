@@ -6,7 +6,8 @@ struct Note: Equatable {
     var text: String
     /// The diary day the note itself was written on.
     var date: String
-    /// Offsets inside the paragraph when the note points at a span rather than the whole paragraph.
+    /// UTF-16 offsets from the first paragraph's start. The end may be in a later paragraph.
+    /// Equal offsets retain the note after the quoted text itself has been removed.
     var start: Int? = nil
     var end: Int? = nil
 

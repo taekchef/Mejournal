@@ -5,9 +5,9 @@
 
 :root {
   --paper: #f5f2eb;
-  --ink: #34352f;
-  --muted: #817f76;
-  --accent: #667166;
+  --ink: #182421;
+  --muted: #6b736c;
+  --accent: #3d6256;
   --wash: #ece9e1;
   --shadow: 52, 53, 47;
   --serif: "Songti SC", "STSong", "Songti TC", "Source Han Serif SC", "Noto Serif CJK SC", "Source Han Serif CN", "SimSun", serif;
@@ -23,9 +23,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #252823;
-    --ink: #e5e2d7;
-    --muted: #a9aa9e;
-    --accent: #aeb9a8;
+    --ink: #eeecdf;
+    --muted: #bdb7a6;
+    --accent: #bcd0be;
     --wash: #2c2f29;
     --shadow: 0, 0, 0;
     --glass: rgba(210, 216, 201, 0.08);
@@ -97,10 +97,10 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
 .morph-active .bar { position: sticky; top: var(--bar-top); }
 .bar[data-over-night] {
   --paper: #252823;
-  --accent: #aeb9a8;
+  --accent: #bcd0be;
   --glass: rgba(210, 216, 201, 0.08);
   --author-ink: #f2a28b;
-  color: #e5e2d7;
+  color: #eeecdf;
 }
 .bar::before {
   content: "";

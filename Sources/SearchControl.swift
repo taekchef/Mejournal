@@ -66,6 +66,11 @@ final class SearchControl: NSView {
 
     required init?(coder: NSCoder) { fatalError() }
 
+    override func layout() {
+        super.layout()
+        placeParts()
+    }
+
     var query: String { field.stringValue }
 
     /// Forgets the query, whether or not the box is being typed in.
@@ -84,7 +89,7 @@ final class SearchControl: NSView {
         clearButton.isHidden = query.isEmpty
         previous.isHidden = !next.isEnabled
         next.isHidden = !next.isEnabled
-        var edge = SearchControl.size.width - 5
+        var edge = bounds.width - 5
         for control in [clearButton, next, previous] as [NSView] where !control.isHidden {
             control.frame.origin.x = edge - control.frame.width
             edge = control.frame.minX - 1

@@ -100,21 +100,26 @@ class HoverView: NSView {
     override func mouseExited(with event: NSEvent) { isHovering = false }
 }
 
-/// A label that acts as a button. It carries no chrome at all: the only sign that it can be
-/// clicked is that it changes colour under the pointer.
+/// A plain text action with a colour change and a pointing hand on hover.
 final class TextButton: HoverView {
     var text: String {
-        didSet { rendered = nil; invalidateIntrinsicContentSize() }
+        didSet { invalidateIntrinsicContentSize(); needsDisplay = true }
     }
     var size: CGFloat = 12
     var kern: CGFloat = 0
     var color: NSColor = Theme.muted
     var hoverColor: NSColor = Theme.accent
-    var isEnabled = true { didSet { needsDisplay = true } }
+    var isEnabled = true {
+        didSet {
+            guard oldValue != isEnabled else { return }
+            needsDisplay = true
+            window?.invalidateCursorRects(for: self)
+        }
+    }
     var action: (() -> Void)?
     /// This much room on each side of the label.
     var paddingX: CGFloat = 0
-    private var rendered: NSAttributedString?
+    var paddingY: CGFloat = 0
 
     init(_ text: String) {
         self.text = text
@@ -124,19 +129,21 @@ final class TextButton: HoverView {
     required init?(coder: NSCoder) { fatalError() }
 
     private var string: NSAttributedString {
-        if let rendered = rendered { return rendered }
-        let made = Draw.text(text, size: size, color: isEnabled ? (isHovering ? hoverColor : color) : color.withAlphaComponent(0.4), kern: kern)
-        rendered = made
-        return made
+        let ink = isEnabled ? (isHovering ? hoverColor : color) : color.withAlphaComponent(0.4)
+        return Draw.text(text, size: size, color: ink, kern: kern)
     }
 
     override var intrinsicContentSize: NSSize {
         let size = string.size()
-        return NSSize(width: ceil(size.width) + 2 * paddingX, height: ceil(size.height))
+        return NSSize(width: ceil(size.width) + 2 * paddingX, height: ceil(size.height) + 2 * paddingY)
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        string.draw(at: NSPoint(x: paddingX, y: 0))
+        string.draw(at: NSPoint(x: paddingX, y: paddingY))
+    }
+
+    override func resetCursorRects() {
+        if isEnabled { addCursorRect(bounds, cursor: .pointingHand) }
     }
 
     override func mouseDown(with event: NSEvent) {
@@ -155,7 +162,7 @@ final class TextButton: HoverView {
 
 /// The few glyphs the interface needs, each drawn as strokes so they take the ink of the moment.
 enum Symbol {
-    case chevronLeft, chevronRight, magnifier, close, returnArrow, calendar
+    case chevronLeft, chevronRight, magnifier, close, calendar
 
     /// The strokes, described from the top left of `bounds`.
     func path(in bounds: NSRect) -> NSBezierPath {
@@ -173,15 +180,6 @@ enum Symbol {
         case .close:
             path.move(to: point(0.26, 0.26)); path.line(to: point(0.74, 0.74))
             path.move(to: point(0.74, 0.26)); path.line(to: point(0.26, 0.74))
-        // The return arrow: it comes back along the line, and hooks down at its right end.
-        case .returnArrow:
-            path.move(to: point(0.86, 0.9))
-            path.line(to: point(0.86, 0.62))
-            path.curve(to: point(0.58, 0.4), controlPoint1: point(0.86, 0.49), controlPoint2: point(0.73, 0.4))
-            path.line(to: point(0.16, 0.4))
-            path.move(to: point(0.38, 0.17))
-            path.line(to: point(0.15, 0.4))
-            path.line(to: point(0.38, 0.63))
         case .calendar:
             path.appendRect(NSRect(x: bounds.minX + 0.12 * w, y: bounds.minY + 0.22 * h, width: 0.76 * w, height: 0.66 * h))
             path.move(to: point(0.12, 0.46)); path.line(to: point(0.88, 0.46))

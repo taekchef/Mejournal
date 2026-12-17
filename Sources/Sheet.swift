@@ -12,16 +12,22 @@ final class DateButton: HoverView {
     }
 
     private var rendered: NSAttributedString?
+    // The steps stay under the pointer even when a month or day loses a digit.
+    private static let fullDateWidth = ceil(label("0000年00月00日  星期日").size().width)
+
+    private static func label(_ text: String) -> NSAttributedString {
+        Draw.text(text, size: 12, color: Theme.muted, kern: Face.kern(0.09, of: 12))
+    }
 
     override var intrinsicContentSize: NSSize {
         let size = title.size()
-        return NSSize(width: ceil(size.width), height: ceil(size.height))
+        return NSSize(width: max(Self.fullDateWidth, ceil(size.width)), height: ceil(size.height))
     }
 
     private var title: NSAttributedString {
         if let rendered = rendered { return rendered }
         // A wider step before the weekday keeps it from crowding the date.
-        let made = Draw.text(date.title.replacingOccurrences(of: " ", with: "  "), size: 12, color: Theme.muted, kern: Face.kern(0.09, of: 12))
+        let made = Self.label(date.title.replacingOccurrences(of: " ", with: "  "))
         rendered = made
         return made
     }
@@ -143,9 +149,6 @@ final class SheetView: NSView {
     static let topInset: CGFloat = 84
     static let afterDate: CGFloat = 37
     static let bottomInset: CGFloat = 126
-    /// The narrowest the page can be and still hold everything in its first line: the date with
-    /// its steps, the search box, and the way back to today.
-    static let leastWidth: CGFloat = 480
     /// What a day with nothing on it says: today in its own words, any other day in its.
     /// It is shown, and never stored.
     static func idleWords(for day: Day, today: Day) -> String { day == today ? "今日无事。" : "这一天无事。" }
@@ -155,7 +158,7 @@ final class SheetView: NSView {
     var previousDay: IconButton { dayHeader.previous }
     var nextDay: IconButton { dayHeader.next }
     /// Brings today back, from another day or from another month.
-    let returnButton = IconButton(.returnArrow)
+    let todayButton = TextButton("")
     let search = SearchControl()
     let almanac = Almanac()
     /// What an empty page shows while it is open for writing. It only paints.
@@ -188,6 +191,14 @@ final class SheetView: NSView {
         }
     }
 
+    // Dates, the calendar and every entry share one origin. Notes may shorten
+    // the lines on the right, but never recenter the page around a narrower sheet.
+    var showsNotes = false {
+        didSet { if oldValue != showsNotes { needsLayout = true } }
+    }
+
+    var columnInset: CGFloat { max(17, (bounds.width - SheetView.textWidth) / 2) }
+
     /// Where the words start, under the date.
     var textTop: CGFloat {
         SheetView.topInset + ceil(dateButton.intrinsicContentSize.height) + SheetView.afterDate
@@ -201,7 +212,7 @@ final class SheetView: NSView {
     init() {
         super.init(frame: NSRect(x: 0, y: 0, width: 660, height: 600))
         // In order, so that what comes later lies over what came before.
-        for view in [dayHeader, returnButton, search, almanac.grid, almanac.title, almanac.previous, almanac.next,
+        for view in [dayHeader, todayButton, search, almanac.grid, almanac.title, almanac.previous, almanac.next,
                      editor, placeholder, results] as [NSView] {
             addSubview(view)
             view.autoresizingMask = []
@@ -214,10 +225,12 @@ final class SheetView: NSView {
         results.scrollerStyle = .overlay
         results.documentView = resultsList
 
-        returnButton.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
-        returnButton.inset = 0.14
-        returnButton.label = "回到今天"
-        returnButton.action = { [weak self] in self?.onToday?() }
+        todayButton.kern = Face.kern(0.05, of: 12)
+        todayButton.color = Theme.accent
+        todayButton.hoverColor = Theme.ink
+        todayButton.paddingX = 3
+        todayButton.paddingY = 4
+        todayButton.action = { [weak self] in self?.onToday?() }
         dayHeader.onDay = { [weak self] step in self?.onDay?(step) }
         showMode()
     }
@@ -234,6 +247,7 @@ final class SheetView: NSView {
 
     private func showMode() {
         let calendar = mode == .calendar
+        todayButton.text = calendar ? "回到本月" : "回到今天"
         dayHeader.isHidden = calendar
         almanac.show(calendar)
         // The results stand where the grid was; the grid itself must be gone from under them.
@@ -258,14 +272,17 @@ final class SheetView: NSView {
 
     /// Height the page needs to show everything it holds, before it is stretched to the window.
     var preferredHeight: CGFloat {
-        let inset = max(17, (bounds.width - SheetView.textWidth) / 2)
+        let inset = columnInset
         let column = bounds.width - 2 * inset
         let body: CGFloat
         switch mode {
         case .calendar:
             body = showsResults ? min(ceil(resultsList.fittingHeight), ResultsList.maxHeight) : almanac.height(forWidth: column)
         case .page:
-            body = ceil(editor.fittingSize.height)
+            if let manager = editor.layoutManager, let container = editor.textContainer {
+                manager.ensureLayout(for: container)
+                body = ceil(max(manager.usedRect(for: container).maxY, manager.extraLineFragmentRect.maxY))
+            } else { body = 0 }
         }
         return textTop + body + SheetView.bottomInset
     }
@@ -273,16 +290,16 @@ final class SheetView: NSView {
     override func layout() {
         // The column is centred with at least the usual margin; only a narrow window squeezes it.
         let width = bounds.width
-        let inset = max(17, (width - SheetView.textWidth) / 2)
+        let inset = columnInset
         let left = aligned(inset)
         let right = aligned(width - inset)
         let column = right - left
         let dateSize = dateButton.intrinsicContentSize
         // Everything in the first line hangs from the middle of where the date is.
         let middle = SheetView.topInset + ceil(dateSize.height) / 2
-        func put(_ control: NSView, at x: CGFloat) {
+        func put(_ control: NSView, at x: CGFloat, width: CGFloat? = nil) {
             let size = control.intrinsicContentSize
-            control.frame = NSRect(x: aligned(x), y: aligned(middle - ceil(size.height) / 2), width: ceil(size.width), height: ceil(size.height))
+            control.frame = NSRect(x: aligned(x), y: aligned(middle - ceil(size.height) / 2), width: width ?? ceil(size.width), height: ceil(size.height))
         }
 
         // On the left: the date or the calendar's title, where the words begin, with the steps
@@ -295,13 +312,18 @@ final class SheetView: NSView {
             put(almanac.next, at: almanac.previous.frame.maxX + 2)
         }
 
-        // On the right, from the edge inwards: the search box, then the way back to today. The
-        // window is never allowed to get narrower than both ends need.
-        var parkX = right
-        for control in [search, returnButton] as [NSView] where !control.isHidden {
-            parkX -= ceil(control.intrinsicContentSize.width)
-            put(control, at: parkX)
-            parkX -= 12
+        // The return action belongs with the date controls, away from the notes.
+        let gap: CGFloat = 12
+        if !todayButton.isHidden {
+            let stepsEnd = mode == .page ? dayHeader.frame.maxX : almanac.next.frame.maxX
+            put(todayButton, at: stepsEnd + gap)
+        }
+        // Reserve the full date and action even when hidden, so searching
+        // across days keeps the field and its controls in place.
+        if !search.isHidden {
+            let room = column - dayHeader.fittingWidth - ceil(todayButton.intrinsicContentSize.width) - 2 * gap
+            let fieldWidth = min(search.intrinsicContentSize.width, room)
+            put(search, at: right - fieldWidth, width: fieldWidth)
         }
 
         let top = textTop
@@ -318,10 +340,13 @@ final class SheetView: NSView {
         case .page:
             let fitting = ceil(editor.fittingSize.height)
             let height = max(fitting, bounds.height - top)
-            let frame = NSRect(x: left, y: top, width: column, height: height)
+            // Leave the trigger outside the editing surface even at the minimum width.
+            let trailing = max(inset, showsNotes ? NotesPanel.width + 32 : 44)
+            let bodyWidth = aligned(width - trailing) - left
+            let frame = NSRect(x: left, y: top, width: bodyWidth, height: height)
             if editor.frame != frame { editor.frame = frame }
             // A day with nothing on it says so, for as long as it can be written on.
-            placeholder.frame = NSRect(x: left, y: top, width: column, height: Face.lineHeight)
+            placeholder.frame = NSRect(x: left, y: top, width: bodyWidth, height: Face.lineHeight)
             placeholder.isHidden = !editor.isEditable || !RichText.isEmpty(editor.attributedString())
         }
         onLayout?()
@@ -329,7 +354,7 @@ final class SheetView: NSView {
 
     /// The things on the page that are laid over one another, named in pairs. There should be none.
     func overlaps() -> [String] {
-        let parts: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("return", returnButton),
+        let parts: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("today", todayButton),
                                          ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next),
                                          ("grid", almanac.grid), ("results", results), ("editor", editor), ("idle words", placeholder)]
         let shown = parts.filter { !$0.1.isHiddenOrHasHiddenAncestor }
@@ -350,8 +375,8 @@ final class SheetView: NSView {
     /// Controls of the first line that do not lie between the two edges of the text column.
     /// A control pushed past the right edge overlaps nothing, so `overlaps()` would not see it.
     func strays() -> [String] {
-        let inset = max(17, (bounds.width - SheetView.textWidth) / 2)
-        let line: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("return", returnButton),
+        let inset = columnInset
+        let line: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("today", todayButton),
                                         ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next)]
         return line.compactMap { name, view in
             guard !view.isHiddenOrHasHiddenAncestor, !view.frame.isEmpty else { return nil }
@@ -367,9 +392,10 @@ final class SheetView: NSView {
     }
 }
 
-/// The whole window: the page, and the margin for notes when a past day has any.
+/// The whole window: the page and any notes in its right margin.
 final class PageView: NSView {
     let scroll = NSScrollView()
+    let document = FlippedView()
     let sheet = SheetView()
     let notes = NotesPanel()
     let lines = NotesLinesView()
@@ -385,8 +411,16 @@ final class PageView: NSView {
         scroll.verticalScrollElasticity = .automatic
         scroll.automaticallyAdjustsContentInsets = false
         scroll.scrollerStyle = .overlay
-        scroll.documentView = sheet
-        for view in [scroll, notes, lines] as [NSView] { addSubview(view) }
+        scroll.documentView = document
+        addSubview(scroll)
+        for view in [sheet, notes, lines] as [NSView] { document.addSubview(view) }
+        // Tracking the page, including the gap and the button, avoids a fragile leave timer.
+        addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved,
+                                                            .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+        scroll.contentView.postsBoundsChangedNotifications = true
+        NotificationCenter.default.addObserver(self, selector: #selector(scrolled),
+                                               name: NSView.boundsDidChangeNotification, object: scroll.contentView)
         notes.isHidden = true
         lines.isHidden = true
     }
@@ -403,21 +437,35 @@ final class PageView: NSView {
     }
 
     override func layout() {
-        // The margin for notes is there only when the window is wide enough for the page to keep
-        // everything in its first line beside it. Narrower, the page takes the whole width.
-        let margin = notes.isHidden || bounds.width < NotesPanel.leastWindowWidth ? 0 : NotesPanel.width
-        let content = bounds.width - margin
-        scroll.frame = NSRect(x: 0, y: 0, width: content, height: bounds.height)
-        notes.frame = NSRect(x: content, y: 0, width: margin, height: bounds.height)
-        lines.frame = bounds
+        scroll.frame = bounds
+        let visible = scroll.contentView.bounds.size
+        let margin = notes.isHidden ? 0 : NotesPanel.width
+        sheet.showsNotes = !notes.isHidden
+        // Measure at the new width first. Text wraps differently when the margin appears.
+        if sheet.frame.width != visible.width {
+            sheet.frame.size.width = visible.width
+            sheet.needsLayout = true
+        }
+        sheet.layoutSubtreeIfNeeded()
+        let paperHeight = max(sheet.preferredHeight, visible.height)
+        let frame = NSRect(x: 0, y: 0, width: visible.width, height: paperHeight)
+        if sheet.frame != frame {
+            sheet.frame = frame
+            sheet.needsLayout = true
+            sheet.layoutSubtreeIfNeeded()
+        }
+        // Use spare paper beside the text first. Keep the heading out of the
+        // date and search row when the margin has to start below that row.
+        let edge = notes.isHidden ? visible.width : min(visible.width - margin, sheet.editor.frame.maxX + 44)
+        notes.compact = sheet.columnInset < margin
+        notes.frame = NSRect(x: edge, y: 0, width: margin, height: paperHeight)
         lines.isHidden = margin == 0
-
-        // A scroll view's content must start at the origin, so the sheet fills it and centres
-        // the column itself.
-        let visible = scroll.contentView.bounds.height
-        let height = max(sheet.preferredHeight, visible)
-        let frame = NSRect(x: 0, y: 0, width: content, height: height)
-        if sheet.frame != frame { sheet.frame = frame }
+        onLayoutNotes?()
+        let height = margin == 0 ? paperHeight : max(paperHeight, notes.requiredHeight)
+        notes.frame.size.height = height
+        let size = NSSize(width: visible.width, height: height)
+        if document.frame.size != size { document.frame.size = size }
+        lines.frame = document.bounds
     }
 
     override func setFrameSize(_ newSize: NSSize) {
@@ -430,16 +478,16 @@ final class PageView: NSView {
         layoutSubtreeIfNeeded()
     }
 
-    /// Called whenever the page scrolled or changed size, so margin lines can follow their text.
-    var onScroll: (() -> Void)?
-    /// Called once, the first time the page is painted.
+    var onLayoutNotes: (() -> Void)?
+    var onHover: ((NSPoint?) -> Void)?
     var onFirstDraw: (() -> Void)?
     private var hasDrawn = false
 
-    override func viewDidMoveToWindow() {
-        super.viewDidMoveToWindow()
-        NotificationCenter.default.addObserver(self, selector: #selector(scrolled), name: NSView.boundsDidChangeNotification, object: scroll.contentView)
+    override func mouseMoved(with event: NSEvent) {
+        onHover?(document.convert(event.locationInWindow, from: nil))
     }
 
-    @objc private func scrolled() { onScroll?() }
+    override func mouseEntered(with event: NSEvent) { mouseMoved(with: event) }
+    override func mouseExited(with event: NSEvent) { onHover?(nil) }
+    @objc private func scrolled() { onHover?(nil) }
 }

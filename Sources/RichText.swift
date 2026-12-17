@@ -383,12 +383,17 @@ extension NSTextAttachment {
     }
 }
 
-/// Draws a pasted image at a fixed size and outlines it while it is selected.
+/// Fit each picture to its current line, independent of the previously opened day.
 final class ImageCell: NSTextAttachmentCell {
     var displaySize = NSSize.zero
     var imagePath: String? = nil
 
-    override func cellSize() -> NSSize { displaySize }
+    weak var column: NSTextContainer?
+
+    override func cellSize() -> NSSize {
+        guard let width = column?.size.width, width > 0, width < displaySize.width else { return displaySize }
+        return NSSize(width: width, height: (displaySize.height * width / displaySize.width).rounded())
+    }
 
     override func highlight(_ flag: Bool, withFrame cellFrame: NSRect, in controlView: NSView?) {
         super.highlight(flag, withFrame: cellFrame, in: controlView)
@@ -419,7 +424,7 @@ enum Images {
         // Points, not pixels: two image pixels make one point, the way a Retina screen shows them.
         var size = CGSize(width: CGFloat(bitmap.width) / 2, height: CGFloat(bitmap.height) / 2)
         if size.width > columnWidth {
-            size = CGSize(width: columnWidth, height: (size.height * columnWidth / size.width).rounded(.down))
+            size = CGSize(width: columnWidth, height: size.height * columnWidth / size.width)
         }
         let cell = ImageCell(imageCell: NSImage(cgImage: bitmap, size: size))
         cell.displaySize = size

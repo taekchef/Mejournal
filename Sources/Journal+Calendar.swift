@@ -38,8 +38,7 @@ extension Journal {
             NSEvent.removeMonitor(monitor)
             outsideClick = nil
         }
-        // Hand the keyboard back to the page if the calendar was holding it.
-        if editor.isEditable, window.firstResponder === almanac.grid { window.makeFirstResponder(editor) }
+        focusPage()
     }
 
     /// A click anywhere but on the calendar puts it away.
@@ -49,7 +48,7 @@ extension Journal {
             guard let self = self, event.window === self.window, self.isCalendarOpen else { return event }
             let point = self.sheet.convert(event.locationInWindow, from: nil)
             let parts = [self.almanac.grid, self.almanac.title, self.almanac.previous, self.almanac.next,
-                         self.sheet.returnButton, self.sheet.search, self.sheet.results]
+                         self.sheet.todayButton, self.sheet.search, self.sheet.results]
             let onCalendar = parts.contains { !$0.isHidden && $0.frame.contains(point) }
             if !onCalendar { self.closeCalendar() }
             return event

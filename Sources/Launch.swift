@@ -142,7 +142,7 @@ enum MenuBar {
         main.addItem(submenu("格式", format))
 
         let diary = NSMenu(title: "日记")
-        diary.addItem(item("今天", "t", [.command], #selector(Journal.showTodayMenu(_:)), target: journal))
+        diary.addItem(item("回到今天", "t", [.command], #selector(Journal.showTodayMenu(_:)), target: journal))
         diary.addItem(item("前一天", "[", [.command], #selector(Journal.dayBeforeMenu(_:)), target: journal))
         diary.addItem(item("后一天", "]", [.command], #selector(Journal.dayAfterMenu(_:)), target: journal))
         diary.addItem(item("选择日期…", "d", [.command], #selector(Journal.calendarMenu(_:)), target: journal))

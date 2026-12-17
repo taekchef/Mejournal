@@ -65,6 +65,14 @@ enum SelfTest {
             cell.imagePath = src
             return cell
         }
+        let picture = image("landscape.png")!
+        picture.displaySize = NSSize(width: 540, height: 360)
+        let column = NSTextContainer(size: NSSize(width: 240, height: 600))
+        picture.column = column
+        let reduced = picture.cellSize()
+        column.size.width = 572
+        check(reduced == NSSize(width: 240, height: 160) && picture.cellSize() == picture.displaySize,
+              "photos fit the current line proportionally and recover their size when the margin closes")
         let cases = [
             "",
             "<p><br></p>",
@@ -268,7 +276,10 @@ enum SelfTest {
         check(store.days() == [december1st, yesterday], "a page nothing was written on leaves no file")
         check(editor.isEditable, "today is open for writing")
         _ = overlaps()
-        check(sheet.returnButton.isHidden && sheet.dateButton.toolTip == nil, "today's page carries no way back, and nothing to tell")
+        let initialHeader = sheet.dayHeader.frame
+        let initialPage = editor.frame
+        let initialSteps = sheet.previousDay.frame
+        check(sheet.todayButton.isHidden && sheet.dateButton.toolTip == nil, "today's page carries no way back, and nothing to tell")
         check(!sheet.placeholder.isHidden && sheet.placeholder.text.string == "今日无事。", "a day with nothing on it says so")
         check(sheet.placeholder.text.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor === Theme.faint,
               "and says it in a grey that is plainly not ink")
@@ -292,17 +303,24 @@ enum SelfTest {
 
         // A past day with words on it is only for reading.
         journal.show(yesterday)
-        check(!editor.isEditable, "a past day that was written is read-only")
-        check(!journal.page.notes.isHidden, "a page being read has a margin for notes")
-        check(journal.page.notes.scroll.documentView?.subviews.contains { $0 is TextBlock } == true, "the margin carries its title")
+        check(!editor.isEditable && window.firstResponder === editor,
+              "a past day can receive pointer movement and selection without accepting edits")
+        check(journal.page.notes.isHidden && journal.page.lines.isHidden, "a past day without notes reserves no margin")
+        check(sheet.dayHeader.frame == initialHeader && editor.frame.origin == initialPage.origin &&
+              editor.frame.width == initialPage.width, "reading an old page keeps the same origin and line width as today")
+        check(sheet.todayButton.text == "回到今天" && sheet.todayButton.accessibilityLabel() == "回到今天" &&
+              sheet.todayButton.frame.minX == sheet.dayHeader.frame.maxX + 12,
+              "the return action is named beside the date controls")
         check(sheet.dateButton.toolTip == nil, "a page written on its own day has nothing to tell")
         _ = overlaps()
-        check(!sheet.returnButton.isHidden && sheet.nextDay.isEnabled && sheet.placeholder.isHidden, "another day's page offers the way back to today and the step to it")
+        check(!sheet.todayButton.isHidden && sheet.nextDay.isEnabled && sheet.placeholder.isHidden, "another day's page offers the way back to today and the step to it")
         check(overlaps().isEmpty, "nothing on a page being read lies over anything else  \(overlaps())")
 
         // A day that went by unwritten says so, and is open for writing then and there.
         journal.show(missed)
         _ = overlaps()
+        check(sheet.dayHeader.frame == initialHeader && sheet.placeholder.frame.origin == initialPage.origin,
+              "a backfill opens on the same first line")
         check(editor.isEditable && !sheet.placeholder.isHidden, "a day that went by unwritten is open for writing straight away")
         check(sheet.placeholder.text.string == "这一天无事。", "and speaks of the day, not of today")
         check((try? store.read(missed)) == nil, "and leaves no file until something is said")
@@ -328,11 +346,14 @@ enum SelfTest {
         check(sheet.mode == .calendar && editor.isHidden, "the calendar takes the page's place")
         check(journal.page.notes.isHidden, "the margin steps aside for the calendar")
         check(!sheet.search.isHidden && journal.search.query.isEmpty && journal.search.field.placeholderString == nil, "the search box is there, empty and unlabelled")
-        check(sheet.returnButton.isHidden, "no way back is offered while today is in view")
+        check(sheet.todayButton.isHidden, "no way back is offered while today is in view")
         check(almanac.title.text == "2026年12月", "the date line became the calendar's title")
         check(overlaps().isEmpty, "nothing in the calendar lies over anything else  \(overlaps())")
         almanac.step(-1)
-        check(!sheet.returnButton.isHidden, "a month without today in it offers the way back")
+        _ = overlaps()
+        check(!sheet.todayButton.isHidden && sheet.todayButton.text == "回到本月" &&
+              sheet.todayButton.accessibilityLabel() == "回到本月" && sheet.todayButton.frame.minX == almanac.next.frame.maxX + 12,
+              "the calendar offers a return to the current month beside its steps")
         almanac.stepDown()
         check(almanac.level == .months, "the title steps down to the months")
         almanac.choose(10)
@@ -343,11 +364,11 @@ enum SelfTest {
         _ = overlaps()
         check(editor.isEditable && !sheet.placeholder.isHidden && sheet.placeholder.text.string == "这一天无事。", "a day that was never written opens for writing, saying so in its own words")
 
-        // "今天" comes back from wherever the calendar has wandered.
+        // The return command acts on the current view.
         journal.openCalendar()
         almanac.step(-1)
         journal.goToday()
-        check(almanac.month == Month(today) && !sheet.search.isHidden, "“今天” brings the calendar back to today's month")
+        check(almanac.month == Month(today) && !sheet.search.isHidden, "“回到本月” brings the calendar back to today's month")
         journal.show(late)
         journal.goToday()
         check(journal.day == today && sheet.mode == .page, "and a page back to today")
@@ -382,7 +403,8 @@ enum SelfTest {
         check(journal.day == yesterday && sheet.mode == .page && journal.currentHit == 0, "Return opens the chosen row")
         check(journal.isSearching && !sheet.search.isHidden, "the box stays on the page it led to")
         check(journal.search.position?.current == 1 && journal.search.position?.total == 1, "the box says where the reader is among the hits")
-        check(!journal.page.notes.isHidden, "the margin for notes is there while searching too")
+        check(journal.page.notes.isHidden && editor.frame.origin == initialPage.origin && editor.frame.width == initialPage.width,
+              "search hits also keep the page in place")
 
         // Typing while the box is on the page brings the calendar and its list back up.
         journal.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification, object: journal.search.field))
@@ -390,6 +412,7 @@ enum SelfTest {
               "typing on the page brings the list back at once, keyboard still in the box")
         check(journal.cancel() && sheet.mode == .calendar && journal.search.query.isEmpty, "Escape takes the words first and leaves the calendar")
         check(journal.cancel() && sheet.mode == .page && !journal.isSearching && journal.day == yesterday, "then puts it away, and the search is over")
+        check(window.firstResponder === editor && !editor.isEditable, "closing search restores the read-only page as responder")
 
         // A date is found as it is typed, from the first digit on, written or not.
         journal.openSearch()
@@ -468,8 +491,8 @@ enum SelfTest {
         click(sheet.dateButton)
         almanac.grid.keyDown(with: key(123))
         check(almanac.month == Month(year: 2026, ordinal: 11), "the left arrow steps back a month")
-        click(sheet.returnButton)
-        check(almanac.month == Month(today), "clicking the return arrow brings today's month back")
+        click(sheet.todayButton)
+        check(almanac.month == Month(today), "clicking the Today button brings today's month back")
         almanac.grid.keyDown(with: key(53))
         check(sheet.mode == .page, "Escape, pressed on the calendar, puts it away")
 
@@ -491,11 +514,11 @@ enum SelfTest {
         check(journal.day == yesterday && journal.currentHit == 0, "clicking a row opens its day")
         journal.closeSearch()
 
-        // On the page too, the return arrow brings today back.
+        // On the page too, the Today button brings today back.
         journal.show(missed)
         _ = overlaps()
-        click(sheet.returnButton)
-        check(journal.day == today && sheet.mode == .page, "on the page too, the return arrow brings today back")
+        click(sheet.todayButton)
+        check(journal.day == today && sheet.mode == .page, "on the page too, the Today button brings today back")
 
         // The steps by the date go a day at a time. They are out of sight, but where they show
         // is where they are clicked.
@@ -513,24 +536,267 @@ enum SelfTest {
         check(overlaps().isEmpty, "a narrow page lies nothing over anything  \(overlaps())")
         journal.openSearch()
         almanac.step(-1)
-        check(!sheet.returnButton.isHidden && overlaps().isEmpty, "a narrow calendar with every control out lies nothing over anything  \(overlaps())")
+        let narrowSearch = sheet.search.frame
+        check(!sheet.todayButton.isHidden && overlaps().isEmpty, "a narrow calendar with every control out lies nothing over anything  \(overlaps())")
         query("海边")
         check(overlaps().isEmpty, "a narrow list lies nothing over anything  \(overlaps())")
         command(#selector(NSResponder.insertNewline(_:)))
         check(sheet.mode == .page && journal.isSearching, "the box is on the narrow page")
-        check(sheet.search.frame.width == SearchControl.size.width && sheet.dayHeader.frame.maxX + 12 <= sheet.returnButton.frame.minX,
-              "at the narrowest window allowed, both ends of the first line keep a gap between them")
+        check(sheet.search.frame == narrowSearch && sheet.todayButton.text == "回到今天" &&
+              sheet.dayHeader.frame.maxX + 12 <= sheet.todayButton.frame.minX &&
+              sheet.todayButton.frame.maxX + 12 <= sheet.search.frame.minX,
+              "the full return label fits beside the date without moving search on a narrow window")
+        check(sheet.search.field.frame.width > 0 && sheet.search.subviews.filter { !$0.isHidden }.allSatisfy {
+            sheet.search.bounds.contains($0.frame)
+        }, "the query and search buttons stay inside the resized field")
         check(overlaps().isEmpty, "a narrow page with the search box lies nothing over anything  \(overlaps())")
+        click(sheet.todayButton)
+        check(journal.day == today && sheet.todayButton.isHidden && sheet.search.frame == narrowSearch,
+              "returning to today keeps the search field in place")
         journal.closeSearch()
 
-        // Too narrow for the margin as well: the page takes the whole width, and the margin waits.
         journal.show(yesterday)
         _ = overlaps()
-        check(!journal.page.notes.isHidden && journal.page.notes.frame.width == 0 && journal.page.lines.isHidden,
-              "a window too narrow for the margin leaves it out")
+        check(journal.page.notes.isHidden && journal.page.notes.frame.width == 0 && journal.page.lines.isHidden,
+              "reading an unannotated day on a narrow screen needs no margin")
         check(overlaps().isEmpty, "a narrow page being read lies nothing over anything  \(overlaps())")
         window.setContentSize(NSSize(width: 920, height: 680))
         _ = overlaps()
-        check(journal.page.notes.frame.width == NotesPanel.width && !journal.page.lines.isHidden, "and a wide one brings the margin back")
+        check(journal.page.notes.isHidden && editor.frame.width == initialPage.width, "widening the window keeps empty margins closed")
+
+        // The hover target spans the text, empty paper and button. A long first paragraph
+        // lets the same passage reflow when the margin is squeezed.
+        let annotated = today.adding(days: -8)
+        let long = String(repeating: "海边的风吹过长堤。", count: 8)
+        let paragraphs = [long, "走到码头，看见一艘船。", "下一段有一个🪁，风筝飞起来了。"] +
+            (1...16).map { "沿着海边走了第\($0)段路。" }
+        let body = paragraphs.map { "<p>\($0)</p>" }.joined()
+        let later = Note(paragraph: 2, text: "后面的字先批", date: today.iso, start: 6, end: 8)
+        try! store.write(Entry(date: annotated.iso, body: body, notes: [later]))
+        journal.show(annotated)
+        check(!journal.page.notes.isHidden && sheet.dayHeader.frame == initialHeader &&
+              sheet.previousDay.frame == initialSteps && editor.frame.origin == initialPage.origin &&
+              editor.frame.maxX < journal.page.notes.frame.minX, "a two-digit day with notes keeps both navigation and text anchored")
+        journal.openCalendar()
+        journal.page.layoutNow()
+        check(almanac.title.frame.origin == initialHeader.origin && almanac.grid.frame.origin == initialPage.origin,
+              "opening the calendar on a marked page keeps the same left edge")
+        journal.closeCalendar()
+        journal.page.layoutNow()
+        check(editor.frame.origin == initialPage.origin && !journal.page.notes.isHidden && window.firstResponder === editor,
+              "closing the calendar restores the notes and mouse handling in the same place")
+        let doc = journal.page.document, trigger = journal.noteTrigger
+        let tail = editor.lineRect(forCharacterAt: (long as NSString).length - 1)!
+        let row = editor.convert(tail, to: doc)
+        func hover(_ x: CGFloat, _ y: CGFloat) {
+            let event = NSEvent.mouseEvent(with: .mouseMoved, location: doc.convert(NSPoint(x: x, y: y), to: nil),
+                                            modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber,
+                                            context: nil, eventNumber: 0, clickCount: 0, pressure: 0)!
+            window.sendEvent(event)
+        }
+        hover(row.midX, row.midY)
+        let button = trigger.frame
+        check(!trigger.isHidden && button.midY == row.midY && editor.selectedRange().length == 0,
+              "hovering a wrapped row offers a note beside that row without selecting")
+        hover(editor.frame.maxX + 1, row.midY + 2)
+        check(!trigger.isHidden && trigger.frame == button, "the margin gap preserves the hovered line")
+        let centre = NSPoint(x: button.midX, y: button.midY)
+        hover(centre.x, centre.y)
+        let control = doc.hitTest(doc.convert(centre, to: doc.superview))
+        check(control === trigger, "the button receives the click across the gutter")
+        control?.mouseDown(with: mouseDown(at: doc.convert(centre, to: nil)))
+        guard let composer = journal.page.notes.cards.last as? NoteComposer else {
+            check(false, "the hover click opens the composer")
+            return
+        }
+        check(journal.notes.last?.paragraph == 0 && journal.notes.last?.start == nil &&
+              window.firstResponder === composer.text, "a hover click annotates the paragraph and focuses the input")
+        let oldHeight = composer.frame.height
+        composer.text.insertText(String(repeating: "海边。", count: 32), replacementRange: NSRange(location: 0, length: 0))
+        check(composer.frame.height > oldHeight, "the note input grows without covering the next card")
+        composer.value = "补在前面的一条"
+        composer.onConfirm?()
+        journal.show(annotated)
+        let panel = journal.page.notes
+        check(journal.notes.count == 2 && panel.cards[1].frame.maxY < panel.cards[0].frame.minY,
+              "notes keep their identities and appear in reading order after reopening")
+        let firstEnd = journal.page.lines.segments.first { $0.index == 1 }!
+        check(abs(firstEnd.from.x - row.maxX - 4) < 0.1 && abs(firstEnd.from.y - row.midY) < 0.1,
+              "the last visible line supplies both coordinates, without its newline")
+        let expectedDate = (panel.cards[1] as! NoteCard).connectionY + panel.cards[1].frame.minY
+        check(abs(firstEnd.to.y - expectedDate) < 0.1, "the far end meets the note date")
+        let noteRange = editor.noteRange(later)!
+        check((editor.string as NSString).substring(with: noteRange) == "🪁", "an emoji keeps its UTF-16 range")
+        let firstLine = editor.lineRect(forCharacterAt: 0)!
+        let gapY = row.maxY + Face.paragraphGap / 2
+        hover(row.midX, gapY)
+        check(trigger.isHidden, "paragraph spacing has no phantom note")
+        hover(row.midX, row.midY)
+        hover(row.midX, editor.frame.minY + firstLine.midY)
+        check(!trigger.isHidden && trigger.frame.midY != row.midY, "the target moves to another line")
+        hover(panel.frame.maxX - 10, row.midY)
+        check(trigger.isHidden, "leaving the passage and button dismisses the action")
+        let selection = (editor.string as NSString).range(of: "看见一艘船。\n下一段有一个🪁")
+        editor.setSelectedRange(selection)
+        journal.selectionChanged()
+        journal.startNote()
+        (panel.cards.last as? NoteComposer)?.value = "跨两段的原句"
+        (panel.cards.last as? NoteComposer)?.onConfirm?()
+        journal.show(annotated)
+        check(journal.notes.last.flatMap(editor.noteRange) == selection, "a selected range spanning paragraphs survives saving")
+        window.setContentSize(NSSize(width: 720, height: 430))
+        journal.page.layoutNow()
+        let narrow = journal.page.lines.segments.first { $0.index == 1 }!
+        let newRow = editor.convert(editor.lineRect(forCharacterAt: long.utf16.count - 1)!, to: doc)
+        check(narrow.from.y > firstEnd.from.y && abs(narrow.from.y - newRow.midY) < 0.1 &&
+              abs(narrow.from.x - newRow.maxX - 4) < 0.1, "resizing recomputes both ends after wrapping")
+        let ordered = panel.cards.map(\.frame).sorted { $0.minY < $1.minY }
+        check(zip(ordered, ordered.dropFirst()).allSatisfy { $0.maxY <= $1.minY }, "dense notes never overlap")
+        let clip = journal.page.scroll.contentView
+        clip.setBoundsOrigin(NSPoint(x: 0, y: 120))
+        journal.page.scroll.reflectScrolledClipView(clip)
+        let moved = doc.convert(narrow.from, to: journal.page)
+        let date = panel.cards[1].convert(NSPoint(x: -7, y: (panel.cards[1] as! NoteCard).connectionY), to: journal.page)
+        check(clip.bounds.minY > 0 && abs(moved.y + clip.bounds.minY - narrow.from.y) < 0.1 &&
+              abs(date.y + clip.bounds.minY - narrow.to.y) < 0.1, "scrolling keeps the passage, line and card together")
+        journal.editNote(1)
+        (panel.cards[1] as? NoteComposer)?.value = "更新前一段"
+        (panel.cards[1] as? NoteComposer)?.onConfirm?()
+        journal.deleteNote(0)
+        journal.show(annotated)
+        check(journal.notes.first?.text == "更新前一段" && journal.notes.count == 2,
+              "editing and deleting still act on the correct notes after sorting")
+        journal.show(today)
+        check(trigger.isHidden && editor.noteHighlights.isEmpty && journal.page.lines.segments.isEmpty,
+              "changing days leaves no stale button, mark or line")
+
+        // On today's blank page an edit can be followed immediately by a note, before autosave.
+        window.setContentSize(NSSize(width: 920, height: 520))
+        journal.page.layoutNow()
+        check(editor.isEditable && trigger.isHidden && panel.isHidden && journal.entry == nil,
+              "a blank writing page has no annotation chrome or entry")
+        let centered = editor.frame.minX
+        let words = "听见海浪。\n沿着沙滩散步，带了🪁。"
+        editor.insertText(words, replacementRange: editor.selectedRange())
+        journal.page.layoutNow()
+        let writingRow = editor.convert(editor.lineRect(forCharacterAt: words.utf16.count - 1)!, to: doc)
+        hover(writingRow.midX, writingRow.midY)
+        let at = NSPoint(x: trigger.frame.midX, y: trigger.frame.midY)
+        hover(editor.frame.maxX + 1, writingRow.midY)
+        hover(at.x, at.y)
+        check(!trigger.isHidden && editor.frame.minX == centered && editor.selectedRange().length == 0 &&
+              doc.hitTest(doc.convert(at, to: doc.superview)) === trigger, "today's hover and gutter keep the text centered until the click")
+        trigger.mouseDown(with: mouseDown(at: doc.convert(at, to: nil)))
+        guard let first = panel.cards.first as? NoteComposer else {
+            check(false, "today's unsaved paragraph opens for a note"); return
+        }
+        check(editor.isEditable && journal.entry == nil && window.firstResponder === first.text &&
+              journal.notes.first?.paragraph == 1, "the unsaved paragraph gets a focused composer without locking today's text")
+        check(editor.frame.minX == centered && sheet.dayHeader.frame == initialHeader,
+              "the first draft leaves the date and first character in place")
+        let hintSize = first.frame.size
+        check(!first.text.hint.isHidden && first.value.isEmpty && !first.text.drawsBackground &&
+              first.text.textContainerInset == .zero, "an empty draft shows a hint directly on the paper")
+        let atCaret = NSRange(location: NSNotFound, length: 0)
+        first.text.setMarkedText("dang", selectedRange: NSRange(location: 4, length: 0), replacementRange: atCaret)
+        check(first.text.hint.isHidden && first.frame.size == hintSize, "pinyin replaces the hint without shifting the first line")
+        first.text.insertText("当天留给自己的话", replacementRange: atCaret)
+        journal.page.layoutNow()
+        let draftFrame = first.frame, draftBody = first.text.frame, draftEnd = journal.page.lines.segments.first?.to
+        let commandReturn = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command,
+                                             timestamp: 0, windowNumber: window.windowNumber, context: nil,
+                                             characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: 36)!
+        check(window.performKeyEquivalent(with: commandReturn) && journal.composing == nil, "Command-Return saves a focused note")
+        journal.page.layoutNow()
+        check(panel.cards.first?.frame == draftFrame && panel.cards.first?.body.frame == draftBody &&
+              journal.page.lines.segments.first?.to == draftEnd, "saving leaves the text, date and connector in place")
+        let saved = try? store.read(today)
+        check(saved?.notes.first?.text == "当天留给自己的话" && saved.map { RichText.plainText($0.body) } == words &&
+              window.firstResponder === editor, "confirm writes the pending body and its note and restores typing focus")
+        journal.editNote(0)
+        if let editing = panel.cards.first as? NoteComposer {
+            check(editing.text.frame == draftBody && editing.frame == draftFrame, "editing reuses the saved note's position")
+            editing.value = ""
+            editing.text.insertNewlineIgnoringFieldEditor(nil)
+            check(journal.composing == 0 && !editing.text.hint.isHidden, "a blank draft cannot erase an existing note")
+            editing.text.cancelOperation(nil)
+            check(journal.composing == nil && journal.notes.first?.text == "当天留给自己的话", "cancelling restores the original note")
+        } else { check(false, "a saved note opens in place") }
+        let quote = (editor.string as NSString).range(of: "沙滩散步")
+        editor.setSelectedRange(quote)
+        journal.selectionChanged()
+        check(!journal.formatBar.isHidden && !trigger.isHidden && trigger.frame.minX >= editor.frame.maxX,
+              "formatting and adding a note remain available separately on a selection")
+        journal.bold()
+        journal.startNote()
+        guard let second = panel.cards.last as? NoteComposer else {
+            check(false, "today's selection opens for a note"); return
+        }
+        second.value = "这句不错"
+        journal.flush()
+        check(journal.formatBar.isHidden && (try? store.read(today))?.notes.count == 1,
+              "autosave never persists a draft or empty annotation")
+        second.onConfirm?()
+        journal.show(today)
+        func quoted(_ i: Int) -> String? {
+            guard let note = journal.notes[safe:i], let r = editor.noteRange(note) else { return nil }
+            return (editor.string as NSString).substring(with: r)
+        }
+        check(quoted(1) == "沙滩散步" && journal.page.lines.segments.count == 2 &&
+              journal.entry?.body.contains("<strong>沙滩散步</strong>") == true,
+              "today's styled selection, highlight and both connectors reopen together")
+        editor.insertText("海边🪁。\n", replacementRange: NSRange(location: 0, length: 0))
+        editor.insertText("慢慢", replacementRange: NSRange(location: (editor.string as NSString).range(of: "散步").location, length: 0))
+        journal.flush()
+        journal.show(today)
+        check(journal.notes.first?.paragraph == 2 && quoted(1) == "沙滩慢慢散步" &&
+              quoted(0) == "沿着沙滩慢慢散步，带了🪁。", "new paragraphs, emoji and insertions inside a quote move both anchors")
+        editor.setSelectedRange((editor.string as NSString).range(of: "沙滩慢慢散步"))
+        let marked = NSRange(location: NSNotFound, length: 0)
+        editor.setMarkedText("man", selectedRange: NSRange(location: 3, length: 0), replacementRange: marked)
+        editor.setMarkedText("manpao", selectedRange: NSRange(location: 6, length: 0), replacementRange: marked)
+        editor.insertText("慢跑", replacementRange: marked)
+        check(quoted(1) == "慢跑" && !editor.hasMarkedText(), "replacing a quote through Chinese input keeps the note on the committed characters")
+        journal.show(today)
+        check(quoted(1) == "慢跑", "the committed Chinese replacement remains linked on disk")
+        editor.insertText("", replacementRange: (editor.string as NSString).range(of: "慢跑"))
+        editor.undoManager?.undo()
+        journal.page.layoutNow()
+        check(quoted(1) == "慢跑" && journal.page.lines.segments.count == 2, "undo restores a removed quote and its connector together")
+        editor.undoManager?.redo()
+        journal.flush()
+        journal.show(today)
+        check(quoted(1) == nil && journal.notes.last?.text == "这句不错" && journal.page.lines.segments.count == 1 &&
+              (panel.cards.last as? NoteCard)?.detached == true, "deleting a quote keeps its note without attaching it to unrelated words")
+        editor.selectAll(nil)
+        editor.delete(nil)
+        journal.flush()
+        journal.show(today)
+        check(editor.string.isEmpty && journal.notes.count == 2 && panel.cards.count == 2 &&
+              journal.page.lines.segments.isEmpty, "emptying the page preserves confirmed notes")
+        journal.deleteNote(1)
+        journal.deleteNote(0)
+        check((try? store.read(today)) == nil, "removing the final note from empty paper removes the file")
+        journal.show(missed)
+        window.setContentSize(window.minSize)
+        journal.page.layoutNow()
+        editor.setSelectedRange(NSRange(location: 0, length: 2))
+        journal.selectionChanged()
+        check(editor.isEditable && !trigger.isHidden && trigger.frame.maxX <= doc.bounds.maxX,
+              "a backfilled page in the narrowest window offers the action")
+        journal.startNote()
+        check(journal.composing == 0 && journal.page.lines.segments.count == 1 && !panel.isHidden &&
+              sheet.editor.frame.maxX < panel.frame.minX && sheet.overlaps().isEmpty && sheet.strays().isEmpty,
+              "the minimum window fits the composer, text and full header")
+        journal.cancelComposition()
+        check(panel.isHidden && window.firstResponder === editor && journal.notes.isEmpty,
+              "cancel removes only the preview and returns to writing")
+        editor.setSelectedRange(NSRange(location: 0, length: 2))
+        journal.startNote()
+        (panel.cards.first as? NoteComposer)?.value = "补写也能批"
+        (panel.cards.first as? NoteComposer)?.onConfirm?()
+        journal.show(missed)
+        check(journal.notes.first?.text == "补写也能批" && journal.entry?.written == today.iso &&
+              editor.isEditable, "a note on a backfill keeps its original writing date and editability")
     }
 }

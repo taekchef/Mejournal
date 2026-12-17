@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mejournal — 一张纸的日记，给 macOS</title>
-<meta name="description" content="Mejournal 是给 macOS 的日记：一天一页，没有账号，不联网，数据都在自己的文件夹里。原生 Swift 写成，整个应用 1.1 MB。">
+<meta name="description" content="Mejournal 是给 macOS 的日记：一天一页，没有账号，不联网，数据都在自己的文件夹里。原生 Swift 写成。">
 <link rel="canonical" href="https://taekchef.github.io/Mejournal/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252823" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mejournal">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://taekchef.github.io/Mejournal/">
 <meta property="og:title" content="Mejournal — 一张纸的日记，给 macOS">
-<meta property="og:description" content="一天一页。没有账号，不联网。原生 Swift 写成，整个应用 1.1 MB。">
+<meta property="og:description" content="一天一页。没有账号，不联网。原生 Swift 写成。">
 <meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body id="top">
 
@@ -40,8 +40,8 @@
       <div class="hero__seat" data-morph-from="logo">
         <a class="icon" data-morph-el="logo" href="#top" aria-label="Mejournal，回到页首">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png">
-            <img src="icon.png" width="512" height="512" alt="">
+            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png?v=8">
+            <img src="icon.png?v=8" width="512" height="512" alt="">
           </picture>
         </a>
       </div>
@@ -49,14 +49,14 @@
         <h1>一张纸的日记。</h1>
         <p class="lead">给 macOS。没有账号，不联网，一天一页。</p>
         <p class="get"><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">下载 Mejournal ↓</a></p>
-        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases">v1.0</a> · Apple 芯片 · macOS 12 或更新 · 1.1 MB · 开源</p>
+        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.4">v1.0.4</a> · Apple 芯片 · macOS 12 或更新 · 开源</p>
       </div>
     </div>
     <div class="col shot">
       <figure class="window">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png">
-          <img src="shots/page.png" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
+          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png?v=1.0.4">
+          <img src="shots/page.png?v=1.0.4" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
         </picture>
         <span class="lights" aria-hidden="true"></span>
       </figure>
@@ -69,13 +69,13 @@
 
       <article class="feature">
         <h3>一天一页。</h3>
-        <p>鼠标停在日期上，点左右箭头翻一天，点日期打开日历。今天的空白页写着灰字「今日无事。」，过去的写着「这一天无事。」，都可以直接打字。</p>
+        <p>鼠标停在日期上，点左右箭头翻一天，点日期打开日历。看旧日记时，点日期旁的「回到今天」就能继续写日记。今天的空白页写着灰字「今日无事。」，过去的写着「这一天无事。」，都可以直接打字。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png">
-            <img src="shots/days.png" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png?v=1.0.4">
+            <img src="shots/days.png?v=1.0.4" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -83,13 +83,13 @@
 
       <article class="feature">
         <h3>日历。</h3>
-        <p>日、月、年三层，点标题逐层放大。今天有底色，写过的日子加粗，没写过的变淡。翻走了，右上的返回箭头随时回到今天。</p>
+        <p>日、月、年三层，点标题逐层放大。今天有底色，写过的日子加粗，没写过的变淡。翻到其他月份时，月份旁会出现「回到本月」。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png">
-            <img src="shots/calendar.png" width="1380" height="810" alt="日历：一个月的日子排成一张表，写过的日子加粗并带着一个小角标" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png?v=1.0.4">
+            <img src="shots/calendar.png?v=1.0.4" width="1380" height="810" alt="日历：一个月的日子排成一张表，写过的日子加粗并带着一个小角标" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -102,8 +102,8 @@
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png">
-            <img src="shots/search.png" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png?v=1.0.4">
+            <img src="shots/search.png?v=1.0.4" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -111,13 +111,13 @@
 
       <article class="feature">
         <h3>批注。</h3>
-        <p>读以前的日子时，选中一段字，在右边的栏里写一句。一条线把它挂在那段文字上。</p>
+        <p>今天正在写的日记也能批注。鼠标停在段落上，向右点「批注」，给整段留句话。只想批几个字，就先选中它们。在页边直接写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png">
-            <img src="shots/notes.png" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png?v=1.0.4">
+            <img src="shots/notes.png?v=1.0.4" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -130,8 +130,8 @@
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png">
-            <img src="shots/format.png" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png?v=1.0.4">
+            <img src="shots/format.png?v=1.0.4" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -143,7 +143,7 @@
       </article>
       <div class="col shot">
         <figure class="window" data-dark-paper>
-          <img src="shots/night.png" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
+          <img src="shots/night.png?v=1.0.4" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
@@ -154,7 +154,7 @@
     <div class="col">
       <h2>下载</h2>
       <p><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">Mejournal-macOS.zip ↓</a></p>
-      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases">v1.0</a> · Apple 芯片 · macOS 12 或更新</p>
+      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.4">v1.0.4</a> · Apple 芯片 · macOS 12 或更新 · 2.1 MB</p>
       <ol class="steps">
         <li>解压，把 Mejournal 拖进「应用程序」。</li>
         <li>它没有经过 Apple 公证，第一次打开会被系统拦下：打开「系统设置 › 隐私与安全性」，在安全性一栏点「仍要打开」。</li>
@@ -181,7 +181,7 @@
       <table>
         <tr><th>⌘F</th><td>搜索</td></tr>
         <tr><th>⌘G / ⇧⌘G</th><td>下一处 / 上一处</td></tr>
-        <tr><th>⌘T</th><td>今天</td></tr>
+        <tr><th>⌘T</th><td>回到今天</td></tr>
         <tr><th>⌘[ / ⌘]</th><td>前一天 / 后一天</td></tr>
         <tr><th>⌘D</th><td>日历</td></tr>
         <tr><th>Esc</th><td>退一步：先清搜索词，再收日历</td></tr>
@@ -192,7 +192,7 @@
   <section class="part">
     <div class="col">
       <h2>它有多轻</h2>
-      <p>原生 Swift + AppKit 写成，没有网页引擎。启动到第一帧约 0.15 秒，空闲时不用 CPU，常驻内存二十多 MB，整个应用 1.1 MB。</p>
+      <p>用 Swift 和 AppKit 原生开发，安装包约 2.1 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记测试了三次，从启动到显示第一页的中位数约为 0.13 秒。</p>
     </div>
   </section>
 

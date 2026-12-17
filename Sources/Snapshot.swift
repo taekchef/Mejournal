@@ -54,11 +54,11 @@ enum Snapshot {
         view.window?.displayIfNeeded()
         if arguments.contains("--debug") {
             print("mode", journal.sheet.mode, "page", view.frame, "sheet", journal.sheet.frame,
-                  "date", journal.sheet.dateButton.frame, "return", journal.sheet.returnButton.frame, "heading", journal.almanac.title.frame,
+                  "date", journal.sheet.dayHeader.frame, "today", journal.sheet.todayButton.frame, "heading", journal.almanac.title.frame,
                   "editor", journal.editor.frame, "grid", journal.almanac.grid.frame, "search", journal.search.frame,
                   "chars", journal.editor.string.count,
                   "rows", journal.sheet.resultsList.rows.count,
-                  "notes", journal.noteAnchors, journal.page.notes.cards.map(\.frame))
+                  "notes", journal.page.lines.segments.map(\.from), journal.page.notes.cards.map(\.frame))
             // Nothing may be laid over anything else, or pushed past an edge of the column. A list
             // of names here is a bug.
             print("overlaps", journal.sheet.overlaps(), "past an edge", journal.sheet.strays())
@@ -162,7 +162,7 @@ enum Snapshot {
 
     private static func enter(_ state: String, journal: Journal, today: Day) {
         let editor = journal.editor
-        let selfShown = ["late", "notes", "compose", "image", "first-late"].contains(state)
+        let selfShown = ["late", "notes", "note-hover", "compose", "image", "first-late"].contains(state)
         if !selfShown { journal.show(today) }
         /// The search box as it stands after words were typed into it.
         func look(for words: String) {
@@ -178,13 +178,32 @@ enum Snapshot {
         // The pointer resting on the date line, the only time the steps beside the date are seen.
         case "hover":
             journal.sheet.dayHeader.isResting = true
+        case "today-note", "today-hover", "today-compose":
+            let ns = editor.string as NSString
+            if state == "today-hover" {
+                if let row = editor.lineRect(forCharacterAt: ns.length - 1) {
+                    journal.hovered(at: editor.convert(NSPoint(x: row.midX, y: row.midY), to: journal.page.document))
+                }
+            } else {
+                editor.setSelectedRange(ns.range(of: "三斤橘子"))
+                journal.selectionChanged()
+                journal.startNote()
+                if let composer = journal.page.notes.cards.last as? NoteComposer {
+                    composer.value = "下次再去，记得问问是什么品种。"
+                    if state == "today-note" { composer.onConfirm?() }
+                }
+            }
         case "format":
             editor.setSelectedRange(NSRange(location: 3, length: 9))
             journal.selectionChanged()
         case "late", "first-late":
             journal.show(today.adding(days: -5))
-        case "notes", "compose":
+        case "notes", "note-hover", "compose":
             journal.show(today.adding(days: -1))
+            if state == "note-hover", let last = editor.lineRect(forCharacterAt: editor.string.utf16.count - 1) {
+                let point = NSPoint(x: last.midX, y: last.midY)
+                journal.hovered(at: editor.convert(point, to: journal.page.document))
+            }
             if state == "compose" {
                 editor.setSelectedRange(NSRange(location: (editor.string as NSString).range(of: "风比想象里大").location, length: 6))
                 journal.selectionChanged()

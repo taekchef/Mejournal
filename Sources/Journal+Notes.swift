@@ -5,7 +5,7 @@ extension Journal {
 
     func selectionChanged() {
         if editor.isEditable {
-            if editor.selectedRange().length > 0 {
+            if editor.selectedRange().length > 0 && !editor.hasMarkedText() && composing == nil && !isCalendarOpen {
                 formatBar.style = editor.currentStyle()
                 formatBar.isHidden = false
                 placeFormatBar()
@@ -13,11 +13,6 @@ extension Journal {
                 formatBar.isHidden = true
             }
         }
-        updateNoteTrigger()
-    }
-
-    func hovered(_ index: Int?) {
-        hoveredParagraph = index
         updateNoteTrigger()
     }
 
@@ -59,62 +54,85 @@ extension Journal {
 
     // MARK: - "+ 批注"
 
-    /// The button sits in the margin beside the passage it will hang on.
+    private var canAnnotate: Bool {
+        !isCalendarOpen && composing == nil && !editor.hasMarkedText() && text.length > 0
+    }
+
+    /// The whole passage remains the target while crossing the blank end of its row,
+    /// the space between columns, and the button. Moving to another line retargets it.
+    func hovered(at point: NSPoint?) {
+        guard canAnnotate, editor.selectedRange().length == 0 else { return }
+        var line: Int?
+        if let point {
+            let local = editor.convert(point, from: page.document)
+            if !noteTrigger.isHidden, local.x >= editor.bounds.maxX,
+               point.x <= noteTrigger.frame.maxX + 5,
+               abs(point.y - noteTrigger.frame.midY) <= Face.lineHeight / 2 + 5 { return }
+            if let start = editor.lineStart(at: local) {
+                let block = (editor.string as NSString).paragraphRange(for: NSRange(location: start, length: 0))
+                if editor.passage(in: block) != nil { line = start }
+            }
+        }
+        guard hoveredLine != line else { return }
+        hoveredLine = line
+        updateNoteTrigger()
+    }
+
     private func updateNoteTrigger() {
-        guard !editor.isEditable, composing == nil, !editor.string.isEmpty else {
+        guard canAnnotate else {
             noteTrigger.isHidden = true
             return
         }
         let selection = editor.selectedRange()
-        var line: NSRect?
+        let location: Int?
         if selection.length > 0 {
-            line = editor.lineRect(forCharacterAt: selection.location)
-        } else if let hovered = hoveredParagraph {
-            line = editor.rect(paragraph: hovered)
+            hoveredLine = nil
+            location = editor.passage(in: selection).map { NSMaxRange($0) - 1 }
+        } else {
+            location = hoveredLine
         }
-        guard let line = line else {
+        guard let location, let line = editor.lineRect(forCharacterAt: location) else {
             noteTrigger.isHidden = true
             return
         }
-        let size = noteTrigger.intrinsicContentSize
-        let onScreen = editor.convert(line, to: page)
-        let scrolled = page.notes.scroll.contentView.bounds.origin.y
-        noteTrigger.frame = NSRect(x: 16, y: (onScreen.minY - 3 + scrolled).rounded(.down),
-                                   width: ceil(size.width), height: ceil(size.height))
+        let row = editor.convert(line, to: page.document)
+        let right = editor.convert(editor.bounds, to: page.document).maxX
+        let gap = page.notes.frame.minX + (page.lines.isHidden ? 0 : NotesPanel.inset) - right
+        let width = min(52, gap - 2)
+        noteTrigger.frame = NSRect(x: right + min(10, (gap - width) / 2), y: row.midY - 14,
+                                   width: width, height: 28)
         noteTrigger.isHidden = false
     }
 
     func startNote() {
+        guard canAnnotate else { return }
         let selection = editor.selectedRange()
-        var note = Note(paragraph: 0, text: "", date: today.iso)
-        if selection.length > 0, let paragraph = editor.paragraphIndex(at: selection.location) {
-            note.paragraph = paragraph
-            let range = (editor.string as NSString).paragraphRange(for: selection)
-            if NSMaxRange(selection) <= NSMaxRange(range) {
-                note.start = selection.location - range.location
-                note.end = NSMaxRange(selection) - range.location
-            }
-        } else if let hovered = hoveredParagraph {
-            note.paragraph = hovered
-        } else {
-            return
+        let span = editor.passage(in: selection)
+        guard let location = span?.location ?? hoveredLine,
+              let paragraph = editor.paragraphIndex(at: location) else { return }
+        var note = Note(paragraph: paragraph, text: "", date: today.iso)
+        if let span {
+            let base = (editor.string as NSString).paragraphRange(for: span).location
+            note.start = span.location - base
+            note.end = NSMaxRange(span) - base
         }
+        guard editor.noteRange(note) != nil else { return }
+        hoveredLine = nil
+        formatBar.isHidden = true
+        editor.breakUndoCoalescing()
         notes.append(note)
         composing = notes.count - 1
-        noteTrigger.isHidden = true
+        if let span { editor.setSelectedRange(NSRange(location: NSMaxRange(span), length: 0)) }
         renderNotes()
     }
 
     private func commitNote() {
         guard let index = composing, let composer = page.notes.cards[safe: index] as? NoteComposer else { return }
         let text = composer.value.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
         composing = nil
-        if text.isEmpty {
-            notes.remove(at: index)
-        } else {
-            notes[index].text = text
-        }
-        persistNotes()
+        notes[index].text = text
+        flush()
         renderNotes()
     }
 
@@ -134,98 +152,79 @@ extension Journal {
     func deleteNote(_ index: Int) {
         guard notes.indices.contains(index) else { return }
         notes.remove(at: index)
-        persistNotes()
+        flush()
         renderNotes()
-    }
-
-    private func persistNotes() {
-        guard var updated = entry else { return }
-        updated.notes = notes
-        do {
-            try store.write(updated)
-            entry = updated
-            index.update(updated, for: day)
-        } catch {
-            onError?(error)
-        }
     }
 
     // MARK: - Laying out the margin
 
     func renderNotes() {
-        guard !editor.isEditable else {
-            page.notes.setCards([])
-            noteAnchors = []
-            redrawOverlays()
-            return
-        }
-        var cards: [NSView] = []
-        var anchors: [CGFloat?] = []
+        hoveredLine = nil
+        noteTrigger.isHidden = true
+        page.lines.emphasized = composing
+        noteRanges = notes.map(editor.noteRange)
+        updateMargin()
+        var cards: [NoteRow] = []
         for (index, note) in notes.enumerated() {
-            let passage = editor.rect(paragraph: note.paragraph, start: note.start, end: note.end)
-            anchors.append(passage.map { editor.frame.minY + $0.minY })
+            let dateText = Day(iso: note.date)?.shortTitle(relativeTo: day) ?? note.date
             if index == composing {
-                let composer = NoteComposer(draft: note.text)
+                let composer = NoteComposer(draft: note.text, dateText: dateText)
                 composer.onConfirm = { [weak self] in self?.commitNote() }
                 composer.onCancel = { [weak self] in self?.cancelComposition() }
-                composer.onResize = { [weak self] in self?.relayoutNotes() }
+                composer.onResize = { [weak self] in self?.page.layoutNow() }
                 cards.append(composer)
             } else {
-                let writtenOn = Day(iso: note.date)
-                let card = NoteCard(note: note, dateText: writtenOn?.shortTitle(relativeTo: day) ?? note.date)
-                card.onEdit = { [weak self] in self?.editNote(index) }
-                card.onDelete = { [weak self] in self?.deleteNote(index) }
+                let card = NoteCard(note: note, dateText: dateText)
+                if composing == nil {
+                    card.onEdit = { [weak self] in self?.editNote(index) }
+                    card.onDelete = { [weak self] in self?.deleteNote(index) }
+                }
+                card.onEmphasis = { [weak self] active in
+                    guard let self, self.composing == nil else { return }
+                    self.page.lines.emphasized = active ? index : nil
+                }
                 cards.append(card)
             }
         }
         page.notes.setCards(cards)
-        noteAnchors = anchors
-        relayoutNotes()
         decorate()
-        if let composing = composing, let composer = page.notes.cards[safe: composing] as? NoteComposer {
-            composer.focus()
+        page.layoutNow()
+        focusPage()
+        if let composing, let composer = page.notes.cards[safe: composing] as? NoteComposer {
+            composer.scrollToVisible(composer.bounds)
         }
     }
 
-    private func relayoutNotes() {
-        page.notes.place(anchors: noteAnchors)
-        redrawOverlays()
-    }
-
-    /// Ties each note to its passage with a line, from where both are on screen right now.
-    func redrawOverlays() {
-        guard !editor.isEditable, !notes.isEmpty else {
+    /// Called after the text has wrapped at the current width. All coordinates below
+    /// belong to the same document, so scrolling cannot separate a card from its line.
+    func layoutNotes() {
+        updateNoteTrigger()
+        guard !isCalendarOpen, page.notes.cards.count == noteRanges.count,
+              !noteRanges.isEmpty else {
+            editor.noteHighlights = []
             page.lines.segments = []
             return
         }
-        var segments: [(NSPoint, NSPoint)] = []
-        for (index, note) in notes.enumerated() {
-            guard let passage = editor.rect(paragraph: note.paragraph, start: note.start, end: note.end),
-                  let card = page.notes.cards[safe: index] else { continue }
-            let text = editor.convert(passage, to: page)
-            let margin = card.convert(card.bounds, to: page)
-            segments.append((NSPoint(x: text.maxX + 3, y: text.minY + Face.lineHeight / 2),
-                             NSPoint(x: margin.minX - 4, y: margin.minY + 9)))
+        var marks: [NSRect] = []
+        let starts: [NSPoint?] = noteRanges.map { range in
+            guard let range else { return nil }
+            let rects = editor.noteRects(for: range)
+            marks.append(contentsOf: rects)
+            guard let last = rects.last, let line = editor.lineRect(forCharacterAt: NSMaxRange(range) - 1) else { return nil }
+            // When the selection stops mid-sentence, run beneath the following characters.
+            let moreWords = line.maxX > last.maxX + 1
+            let point = NSPoint(x: last.maxX + (moreWords ? 0 : 4), y: moreWords ? last.maxY : last.midY)
+            return editor.convert(point, to: page.document)
         }
-        page.lines.segments = segments
-    }
-
-    /// Where a note's passage is in the text, so it can be tinted.
-    func noteRange(_ note: Note) -> NSRange? {
-        let ns = editor.string as NSString
-        var location = 0
-        for _ in 0..<note.paragraph {
-            guard location < ns.length else { return nil }
-            location = NSMaxRange(ns.paragraphRange(for: NSRange(location: location, length: 0)))
+        editor.noteHighlights = marks
+        guard !page.lines.isHidden else { page.lines.segments = []; return }
+        let ends = page.notes.place(anchors: starts)
+        let bendX = editor.convert(editor.bounds, to: page.document).maxX + 4
+        page.lines.segments = starts.indices.compactMap { index in
+            guard let from = starts[index] else { return nil }
+            let to = page.notes.convert(ends[index], to: page.document)
+            return NotesLinesView.Segment(index: index, from: from, to: to, bendX: bendX)
         }
-        guard location <= ns.length else { return nil }
-        let paragraph = ns.paragraphRange(for: NSRange(location: location, length: 0))
-        let length = paragraph.length > 0 && ns.character(at: NSMaxRange(paragraph) - 1) == 10 ? paragraph.length - 1 : paragraph.length
-        if let start = note.start, let end = note.end {
-            let from = min(start, length), to = min(max(end, from), length)
-            return NSRange(location: paragraph.location + from, length: to - from)
-        }
-        return NSRange(location: paragraph.location, length: length)
     }
 
     // MARK: - Things that float over the page
@@ -233,5 +232,75 @@ extension Journal {
     func positionOverlays() {
         notice.reposition()
         if !formatBar.isHidden { placeFormatBar() }
+    }
+}
+
+extension Journal: NSTextStorageDelegate {
+    /// TextKit supplies the changed range in the new text, including paste and undo.
+    /// Track the actual edit so repeated words never jump to the first matching sentence.
+    func textStorage(_ storage: NSTextStorage, willProcessEditing mask: NSTextStorageEditActions,
+                     range edit: NSRange, changeInLength delta: Int) {
+        guard mask.contains(.editedCharacters), !noteRanges.isEmpty else { return }
+        let oldEnd = NSMaxRange(edit) - delta
+        let body = storage.string as NSString
+        for i in noteRanges.indices {
+            guard let old = noteRanges[i] else { continue }
+            let wholeParagraph = notes[i].start == nil
+            if edit.location > NSMaxRange(old) || (edit.location == NSMaxRange(old) && !wholeParagraph) { continue }
+            let original = notes[i]
+            // Removing an edge or splitting a whole paragraph loses information the
+            // inverse edit alone cannot reconstruct. Keep it in the same undo group.
+            let clipsEdge = edit.location < NSMaxRange(old) && oldEnd > old.location &&
+                (edit.location <= old.location || oldEnd >= NSMaxRange(old))
+            let splitsBlock = wholeParagraph && edit.location > old.location &&
+                edit.location < NSMaxRange(old) && body.rangeOfCharacter(from: .newlines, range: edit).location != NSNotFound
+            if clipsEdge || splitsBlock, let undo = editor.undoManager, !undo.isUndoing, undo.isUndoRegistrationEnabled {
+                undo.registerUndo(withTarget: self) { journal in
+                    guard let current = journal.notes[safe: i], current.date == original.date,
+                          current.text == original.text else { return }
+                    journal.anchorsToRestore[i] = original
+                }
+            }
+            let start: Int, end: Int
+            if oldEnd <= old.location {
+                start = old.location + delta
+                end = NSMaxRange(old) + delta
+            } else {
+                // Insertions at either edge of a selection don't extend it. Replacing
+                // its exact text does keep the note on the replacement.
+                start = old.location < edit.location ? old.location :
+                    (old.location == edit.location ? edit.location : NSMaxRange(edit))
+                end = NSMaxRange(old) >= oldEnd ? NSMaxRange(old) + delta : edit.location
+            }
+            guard end > start, let span = editor.passage(in: NSRange(location: start, length: end - start)),
+                  let paragraph = editor.paragraphIndex(at: span.location) else {
+                // Never move a deleted quote to unrelated words, or throw away the note.
+                notes[i].start = 0
+                notes[i].end = 0
+                noteRanges[i] = nil
+                continue
+            }
+            let block = body.paragraphRange(for: NSRange(location: span.location, length: 0))
+            notes[i].paragraph = paragraph
+            if wholeParagraph && NSMaxRange(span) <= NSMaxRange(block) {
+                noteRanges[i] = editor.passage(in: block)
+            } else {
+                notes[i].start = span.location - block.location
+                notes[i].end = NSMaxRange(span) - block.location
+                noteRanges[i] = span
+            }
+        }
+    }
+
+    /// TextKit can coalesce several deletions. Restore their original ranges once
+    /// the entire edit is undone and the characters exist again.
+    @objc func restoreNoteAnchors(_ notification: Notification) {
+        guard !anchorsToRestore.isEmpty, notification.object as? UndoManager === editor.undoManager else { return }
+        for (i, note) in anchorsToRestore {
+            notes[i] = note
+            noteRanges[i] = editor.noteRange(note)
+        }
+        anchorsToRestore.removeAll()
+        page.needsLayout = true
     }
 }

@@ -53,14 +53,23 @@ final class PlaceholderView: TextBlock {
 
 /// The page's text view. It only ever holds the styles RichText knows how to store.
 final class Editor: NSTextView {
-    var onContentChange: (() -> Void)?
-    var onSelectionChange: (() -> Void)?
-    /// The paragraph under the pointer on a read-only page, or nil when the pointer leaves.
-    var onHoverParagraph: ((Int?) -> Void)?
     var onImage: ((_ data: Data, _ ext: String) -> Void)?
     var onCancel: (() -> Bool)?
 
-    private var mouseArea: NSTrackingArea?
+    // In editor coordinates. Drawing before the glyphs keeps selections and search hits on top.
+    var noteHighlights: [NSRect] = [] {
+        didSet { if oldValue != noteHighlights { needsDisplay = true } }
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        if !noteHighlights.isEmpty {
+            Theme.noteMark.setFill()
+            for rect in noteHighlights where rect.intersects(dirtyRect) {
+                NSBezierPath(roundedRect: rect, xRadius: 2, yRadius: 2).fill()
+            }
+        }
+        super.draw(dirtyRect)
+    }
 
     convenience init(width: CGFloat) {
         let storage = NSTextStorage()
@@ -110,7 +119,6 @@ final class Editor: NSTextView {
         didSet {
             needsDisplay = true
             resetCursorRects()
-            updateTrackingAreas()
         }
     }
 
@@ -118,32 +126,6 @@ final class Editor: NSTextView {
 
     override func resetCursorRects() {
         isEditable ? super.resetCursorRects() : addCursorRect(visibleRect, cursor: .arrow)
-    }
-
-    override func updateTrackingAreas() {
-        super.updateTrackingAreas()
-        if let mouseArea = mouseArea { removeTrackingArea(mouseArea) }
-        mouseArea = nil
-        guard !isEditable else { return }
-        let area = NSTrackingArea(rect: .zero, options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self, userInfo: nil)
-        addTrackingArea(area)
-        mouseArea = area
-    }
-
-    override func mouseMoved(with event: NSEvent) {
-        super.mouseMoved(with: event)
-        guard !isEditable, onHoverParagraph != nil else { return }
-        let point = convert(event.locationInWindow, from: nil)
-        guard 0 <= point.y, point.y <= bounds.height else {
-            onHoverParagraph?(nil)
-            return
-        }
-        onHoverParagraph?(paragraphIndex(at: characterIndexForInsertion(at: point)))
-    }
-
-    override func mouseExited(with event: NSEvent) {
-        super.mouseExited(with: event)
-        if !isEditable { onHoverParagraph?(nil) }
     }
 
     override func cancelOperation(_ sender: Any?) {
@@ -396,32 +378,78 @@ final class Editor: NSTextView {
         return (string as NSString).substring(to: location).components(separatedBy: "\n").count - 1
     }
 
-    /// The line a character is on, in the coordinates of this view. With no inset on the text
-    /// container, what the layout manager reports is already in them.
-    func lineRect(forCharacterAt location: Int) -> NSRect? {
-        guard let manager = layoutManager, (0..<string.utf16.count).contains(location) else { return nil }
-        let glyph = manager.glyphIndexForCharacter(at: location)
-        let rect = manager.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
-        return rect.isEmpty ? nil : rect
+    /// A visual row, excluding the paragraph gap and TextKit's extended selection background.
+    private func row(at glyph: Int) -> NSRect? {
+        guard let manager = layoutManager, glyph < manager.numberOfGlyphs else { return nil }
+        let line = manager.lineFragmentRect(forGlyphAt: glyph, effectiveRange: nil)
+        let used = manager.lineFragmentUsedRect(forGlyphAt: glyph, effectiveRange: nil)
+        guard used.width > 0 else { return nil }
+        let index = manager.characterIndexForGlyph(at: glyph)
+        let picture = textStorage?.attribute(.attachment, at: index, effectiveRange: nil) != nil
+        let height = min(line.height, picture ? used.height : Face.lineHeight)
+        return NSRect(x: textContainerOrigin.x + used.minX, y: textContainerOrigin.y + line.minY,
+                      width: used.width, height: height)
     }
 
-    /// The paragraph a note hangs on, in the coordinates of this view.
-    func rect(paragraph index: Int, start: Int? = nil, end: Int? = nil) -> NSRect? {
+    func lineRect(forCharacterAt location: Int) -> NSRect? {
+        guard let manager = layoutManager, (0..<string.utf16.count).contains(location) else { return nil }
+        return row(at: manager.glyphIndexForCharacter(at: location))
+    }
+
+    /// The trailing whitespace of a line belongs to it. The gap below it does not.
+    func lineStart(at point: NSPoint) -> Int? {
+        guard bounds.contains(point), let manager = layoutManager, let container = textContainer,
+              manager.numberOfGlyphs > 0 else { return nil }
+        let p = NSPoint(x: 0, y: point.y - textContainerOrigin.y)
+        let glyph = manager.glyphIndex(for: p, in: container)
+        guard let line = row(at: glyph), line.minY <= point.y, point.y < line.maxY else { return nil }
+        return manager.characterIndexForGlyph(at: glyph)
+    }
+
+    /// Saved offsets are UTF-16 distances from the start of the first paragraph. A selection
+    /// can end in a later paragraph. Paragraph-only notes never include their line break.
+    func noteRange(_ note: Note) -> NSRange? {
         let ns = string as NSString
-        var location = 0
-        var current = 0
-        while current < index, location < ns.length {
-            location = NSMaxRange(ns.paragraphRange(for: NSRange(location: location, length: 0)))
-            current += 1
+        var base = 0
+        for _ in 0..<note.paragraph {
+            guard base < ns.length else { return nil }
+            base = NSMaxRange(ns.paragraphRange(for: NSRange(location: base, length: 0)))
         }
-        guard current == index, location <= ns.length else { return nil }
-        let paragraph = ns.paragraphRange(for: NSRange(location: location, length: 0))
-        let range = NSIntersectionRange(NSRange(location: paragraph.location + (start ?? 0), length: (end ?? paragraph.length) - (start ?? 0)), paragraph)
-        guard range.length > 0, let manager = layoutManager, let container = textContainer else { return nil }
-        manager.ensureLayout(forCharacterRange: paragraph)
+        guard base < ns.length else { return nil }
+        if let start = note.start, let end = note.end {
+            guard start >= 0, start < end, end <= ns.length - base else { return nil }
+            return passage(in: NSRange(location: base + start, length: end - start))
+        }
+        return passage(in: ns.paragraphRange(for: NSRange(location: base, length: 0)))
+    }
+
+    func passage(in range: NSRange) -> NSRange? {
+        let ns = string as NSString
+        guard range.length > 0, range.location <= ns.length - range.length else { return nil }
+        let content = CharacterSet.whitespacesAndNewlines.inverted
+        let first = ns.rangeOfCharacter(from: content, range: range)
+        guard first.location != NSNotFound else { return nil }
+        return NSUnionRange(first, ns.rangeOfCharacter(from: content, options: .backwards, range: range))
+    }
+
+    /// Measure the selected glyphs on each laid-out line. A single bounding box can have
+    /// the x of one line and the y of another, and a newline can extend it to the margin.
+    func noteRects(for range: NSRange) -> [NSRect] {
+        guard let manager = layoutManager, let container = textContainer else { return [] }
+        manager.ensureLayout(forCharacterRange: range)
         let glyphs = manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
-        let fragment = manager.boundingRect(forGlyphRange: glyphs, in: container)
-        return fragment.isEmpty ? nil : fragment
+        var rects: [NSRect] = []
+        manager.enumerateLineFragments(forGlyphRange: glyphs) { _, _, _, lineRange, _ in
+            let part = NSIntersectionRange(glyphs, lineRange)
+            guard part.length > 0, let line = self.row(at: part.location) else { return }
+            let box = manager.boundingRect(forGlyphRange: part, in: container)
+                .offsetBy(dx: self.textContainerOrigin.x, dy: self.textContainerOrigin.y)
+            let height = line.height == Face.lineHeight ? Face.bodySize * 1.5 : line.height
+            let rect = NSRect(x: box.minX, y: line.midY - height / 2,
+                              width: min(box.maxX, line.maxX) - box.minX, height: height)
+            if rect.width > 0 { rects.append(rect) }
+        }
+        return rects
     }
 
     /// Scrolls so the line holding `range` sits in the middle of the window.

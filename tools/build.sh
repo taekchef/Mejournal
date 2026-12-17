@@ -34,9 +34,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>1.0.4</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>7</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>LSMinimumSystemVersion</key>
@@ -58,5 +58,5 @@ for appearance in light dark tinted; do
 done
 iconutil --convert icns "$iconset" --output "$app/Contents/Resources/Mejournal.icns"
 
-codesign --force --sign - --timestamp=none "$app" 2>&1 | grep -v "replacing existing signature" || true
+codesign --force --sign - --timestamp=none "$app"
 echo "built $app"

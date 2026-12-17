@@ -17,14 +17,16 @@ enum Theme {
 
     static let paper = color(0xF5F2EB, 0x252823)
     static let sheet = color(0xFAF8F2, 0x2A2D27)
-    static let ink = color(0x34352F, 0xE5E2D7)
-    static let muted = color(0x817F76, 0xA9AA9E)
+    static let ink = color(0x182421, 0xEEECDF)
+    static let muted = color(0x6B736C, 0xBDB7A6)
     /// For words that stand in for the reader's own: a grey that is plainly not ink.
     static let faint = color(0xABAAA4, 0x787A75)
     static let line = color(0xDCD7CB, 0x41453D)
-    static let accent = color(0x667166, 0xAEB9A8)
+    static let accent = color(0x3D6256, 0xBCD0BE)
     static let wash = color(0xE6E7DF, 0x3C443A)
     static let mark = color(0xE9E0B9, 0x5C583D)
+    static let noteMark = color(0xE1E6DA, 0x4A4C3E)
+    static let thread = color(0x8E9C8C, 0x999D89)
     static let red = color(0xB34236, 0xDD7869)
 
     /// Compares colors as they are actually drawn, dynamic colors included.
@@ -45,7 +47,7 @@ enum Theme {
 enum Face {
     /// The one typeface family the whole app is set in, with graceful fallbacks.
     static let family: String = {
-        for name in ["Songti SC", "STSong", "Songti TC", "Kaiti SC", "Songti JP"] where NSFont(name: name, size: 16) != nil {
+        for name in ["Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "Songti TC", "Kaiti SC", "Songti JP"] where NSFont(name: name, size: 16) != nil {
             return name
         }
         return ""
