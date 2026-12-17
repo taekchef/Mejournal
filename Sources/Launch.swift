@@ -11,7 +11,10 @@ enum Launch {
         LaunchClock.start = Date()
         let arguments = CommandLine.arguments
         let application = NSApplication.shared
-        if arguments.contains("--selftest") { exit(SelfTest.run() ? 0 : 1) }
+        if arguments.contains("--selftest") {
+            application.setActivationPolicy(.prohibited)
+            exit(SelfTest.run() ? 0 : 1)
+        }
         if let index = arguments.firstIndex(of: "--snapshot") {
             exit(Snapshot.run(Array(arguments[(index + 1)...])))
         }
@@ -24,6 +27,7 @@ enum Launch {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var journal: Journal!
+    private let icons = IconPicker()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let environment = ProcessInfo.processInfo.environment
@@ -35,7 +39,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let journal = Journal(store: store, now: Date.init)
         self.journal = journal
-        NSApp.mainMenu = MenuBar.build(for: journal)
+        NSApp.mainMenu = MenuBar.build(for: journal, icons: icons)
+        if !measuring { icons.restore() }
         if !measuring { journal.window.setFrameAutosaveName("Page") }
         if !hadFrame, !measuring { journal.window.center() }
         journal.show(journal.today)
@@ -97,11 +102,12 @@ enum MenuBar {
         return item
     }
 
-    static func build(for journal: Journal) -> NSMenu {
+    static func build(for journal: Journal, icons: IconPicker) -> NSMenu {
         let main = NSMenu()
 
         let app = NSMenu(title: "Mejournal")
         app.addItem(item("关于 Mejournal", "", [.command], #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
+        app.addItem(item("应用图标…", "", [], #selector(IconPicker.show(_:)), target: icons))
         app.addItem(.separator())
         let services = NSMenu(title: "服务")
         let servicesItem = submenu("服务", services)

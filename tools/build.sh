@@ -5,12 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 app=build/Mejournal.app
-iconset=build/Mejournal.iconset
-rm -rf "$app" "$iconset" build/Mejournal.icns
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$iconset"
+rm -rf "$app" build/icons
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
 swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 Sources/*.swift -o "$app/Contents/MacOS/Mejournal"
-swiftc -O tools/icon.swift -o build/icontool
 
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -24,7 +22,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundleExecutable</key>
 	<string>Mejournal</string>
 	<key>CFBundleIconFile</key>
-	<string>Mejournal</string>
+	<string>mark</string>
+	<key>CFBundleIconName</key>
+	<string>mark</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.changfenhuang.mejournal</string>
 	<key>CFBundleInfoDictionaryVersion</key>
@@ -34,9 +34,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.4</string>
+	<string>1.0.7</string>
 	<key>CFBundleVersion</key>
-	<string>7</string>
+	<string>10</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>LSMinimumSystemVersion</key>
@@ -47,16 +47,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
-# Every size the system asks for, in each appearance it can show the Dock in.
-for appearance in light dark tinted; do
-  suffix=""
-  [ "$appearance" != light ] && suffix="-$appearance"
-  for spec in 16:icon_16x16 32:icon_16x16@2x 32:icon_32x32 64:icon_32x32@2x 128:icon_128x128 \
-              256:icon_128x128@2x 256:icon_256x256 512:icon_256x256@2x 512:icon_512x512 1024:icon_512x512@2x; do
-    build/icontool "${spec%%:*}" "$appearance" "$iconset/${spec#*:}$suffix.png"
-  done
-done
-iconutil --convert icns "$iconset" --output "$app/Contents/Resources/Mejournal.icns"
+bash tools/build-icons.sh
 
 codesign --force --sign - --timestamp=none "$app"
 echo "built $app"

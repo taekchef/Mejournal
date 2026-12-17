@@ -37,6 +37,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     private var needsSave = false
     var isDecorating = false
     var outsideClick: Any?
+    var excerptOrigin: (level: Almanac.Level, scrollY: CGFloat)?
 
     // Search: every entry with the words in it, then every single hit in reading order.
     var matches: [Match] = []
@@ -97,6 +98,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         editor.onImage = { [weak self] data, ext in self?.addImage(data, extension: ext) }
         editor.onCancel = { [weak self] in self?.cancel() ?? false }
         sheet.dateButton.action = { [weak self] in self?.toggleCalendar() }
+        sheet.returnButton.action = { [weak self] in self?.openCalendar() }
         sheet.onToday = { [weak self] in self?.goToday() }
         sheet.onDay = { [weak self] step in self?.stepDay(step) }
         sheet.onClick = { [weak self] point in self?.tappedPaper(point) }
@@ -104,9 +106,24 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         sheet.resultsList.onOpen = { [weak self] target in self?.open(target) }
         sheet.resultsList.onSelect = { [weak self] index in self?.revealRow(index) }
         almanac.onPick = { [weak self] day in self?.show(day) }
+        almanac.grid.preview.read = { [store] day in try? store.read(day) }
+        almanac.grid.preview.onOpen = { [weak self] day in self?.openExcerpt(day) }
+        almanac.grid.preview.onChange = { [weak self] scrollY in
+            guard let self else { return }
+            self.almanac.grid.needsDisplay = true
+            self.sheet.needsLayout = true
+            self.page.needsLayout = true
+            if !self.almanac.grid.preview.isHidden {
+                self.page.layoutNow()
+                if let scrollY {
+                    self.page.document.scroll(NSPoint(x: 0, y: scrollY))
+                }
+            }
+        }
         almanac.onChanged = { [weak self] in
             // Offer the current month only when it is outside the calendar.
             self?.updateHeader()
+            self?.sheet.needsLayout = true
             self?.page.needsLayout = true
         }
         almanac.onCancel = { [weak self] in self?.cancel() }
@@ -125,6 +142,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
     /// Puts a day on the page. Nothing is written to disk until something is actually said.
     func show(_ newDay: Day) {
+        excerptOrigin = nil
         flush()
         closeCalendar()
         formatBar.isHidden = true
@@ -209,6 +227,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
     func updateHeader() {
         sheet.dateButton.date = day
+        sheet.returnButton.isHidden = excerptOrigin == nil || isCalendarOpen
         // On the page, the way back to today shows whenever the page is another day. In the
         // calendar it shows whenever today is out of view.
         sheet.todayButton.isHidden = isCalendarOpen ? almanac.showsToday : day == today
@@ -380,6 +399,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     }
 
     func windowDidResignKey(_ notification: Notification) {
+        almanac.grid.clearHover()
         flush()
     }
 
@@ -413,6 +433,10 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         }
         if !formatBar.isHidden {
             formatBar.isHidden = true
+            return true
+        }
+        if excerptOrigin != nil {
+            openCalendar()
             return true
         }
         return false

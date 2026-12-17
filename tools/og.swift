@@ -48,8 +48,9 @@ func write(_ string: NSAttributedString, at x: CGFloat, _ y: CGFloat) {
 rgb(0xF5F2EB).setFill()
 NSRect(x: 0, y: 0, width: width, height: height).fill()
 
-let side: CGFloat = 196
-icon.draw(in: box(110, (height - side) / 2, side, side), from: .zero, operation: .sourceOver, fraction: 1)
+// Icon Composer exports the tile edge to edge, without the Dock's outer margin.
+let side: CGFloat = 196 * 824 / 1024
+icon.draw(in: box(208 - side / 2, (height - side) / 2, side, side), from: .zero, operation: .sourceOver, fraction: 1)
 let wordmark = NSImage(contentsOfFile: "docs/brand/wordmark.svg")!
 wordmark.draw(in: box(372, 150, 211, 65), from: .zero, operation: .sourceOver, fraction: 1)
 write(text("一张纸的日记。", 76, rgb(0x182421), kern: 1.5), at: 368, 228)

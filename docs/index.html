@@ -9,18 +9,18 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252823" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=8">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=1.0.7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mejournal">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://taekchef.github.io/Mejournal/">
 <meta property="og:title" content="Mejournal — 一张纸的日记，给 macOS">
 <meta property="og:description" content="一天一页。没有账号，不联网。原生 Swift 写成。">
-<meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png">
+<meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png?v=1.0.7">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=1.0.7">
 </head>
 <body id="top">
 
@@ -40,8 +40,8 @@
       <div class="hero__seat" data-morph-from="logo">
         <a class="icon" data-morph-el="logo" href="#top" aria-label="Mejournal，回到页首">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png?v=8">
-            <img src="icon.png?v=8" width="512" height="512" alt="">
+            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png?v=1.0.7">
+            <img src="icon.png?v=1.0.7" width="512" height="512" alt="">
           </picture>
         </a>
       </div>
@@ -49,14 +49,14 @@
         <h1>一张纸的日记。</h1>
         <p class="lead">给 macOS。没有账号，不联网，一天一页。</p>
         <p class="get"><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">下载 Mejournal ↓</a></p>
-        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.4">v1.0.4</a> · Apple 芯片 · macOS 12 或更新 · 开源</p>
+        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.7">v1.0.7</a> · Apple 芯片 · macOS 12 或更新 · 开源</p>
       </div>
     </div>
     <div class="col shot">
       <figure class="window">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png?v=1.0.4">
-          <img src="shots/page.png?v=1.0.4" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
+          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png?v=1.0.7">
+          <img src="shots/page.png?v=1.0.7" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
         </picture>
         <span class="lights" aria-hidden="true"></span>
       </figure>
@@ -74,22 +74,40 @@
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png?v=1.0.4">
-            <img src="shots/days.png?v=1.0.4" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png?v=1.0.7">
+            <img src="shots/days.png?v=1.0.7" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
-      <article class="feature">
-        <h3>日历。</h3>
-        <p>日、月、年三层，点标题逐层放大。今天有底色，写过的日子加粗，没写过的变淡。翻到其他月份时，月份旁会出现「回到本月」。</p>
+      <article class="feature" id="calendar">
+        <h3>在日历里读几句。</h3>
+        <p>鼠标停在写过的日期上，日历下方就会出现那天的第一段。点标题切到月视图，再点一次切到年视图。按月看，最多摘三篇。按年看，每个有记录的季度各摘一篇。</p>
+        <p>点摘录读全文，再按 Esc 或点「返回日历」，就能回到刚才的位置。</p>
       </article>
-      <div class="col shot">
+      <div class="shot calendar-shots" role="group" aria-label="切换日历截图">
+        <input id="by-day" type="radio" name="period" checked><label for="by-day">日视图</label>
+        <input id="by-month" type="radio" name="period"><label for="by-month">月视图</label>
+        <input id="by-year" type="radio" name="period"><label for="by-year">年视图</label>
         <figure class="window">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png?v=1.0.4">
-            <img src="shots/calendar.png?v=1.0.4" width="1380" height="810" alt="日历：一个月的日子排成一张表，写过的日子加粗并带着一个小角标" loading="lazy">
+          <picture class="by-day">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/calendar.png?v=1.0.7" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/calendar.png?v=1.0.7" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png?v=1.0.7">
+            <img src="shots/calendar.png?v=1.0.7" width="1380" height="810" alt="日视图，12 月 7 日的日记首段显示在日历下方" loading="lazy">
+          </picture>
+          <picture class="by-month">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/months.png?v=1.0.7" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/months.png?v=1.0.7" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/months.png?v=1.0.7">
+            <img src="shots/months.png?v=1.0.7" width="1380" height="810" alt="月视图，12 月的五篇日记中摘出 1 日、4 日和 7 日的开头" loading="lazy">
+          </picture>
+          <picture class="by-year">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/years.png?v=1.0.7" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/years.png?v=1.0.7" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/years.png?v=1.0.7">
+            <img src="shots/years.png?v=1.0.7" width="1380" height="810" alt="年视图，2026 年的四个季度各有一句日记原文和对应的日期" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -102,8 +120,8 @@
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png?v=1.0.4">
-            <img src="shots/search.png?v=1.0.4" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png?v=1.0.7">
+            <img src="shots/search.png?v=1.0.7" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -111,13 +129,13 @@
 
       <article class="feature">
         <h3>批注。</h3>
-        <p>今天正在写的日记也能批注。鼠标停在段落上，向右点「批注」，给整段留句话。只想批几个字，就先选中它们。在页边直接写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。</p>
+        <p>今天正在写的日记也能批注。鼠标停在段落上，点行尾的「批注」，给整段留句话。只想批几个字，就先选中它们。在页边直接写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png?v=1.0.4">
-            <img src="shots/notes.png?v=1.0.4" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png?v=1.0.7">
+            <img src="shots/notes.png?v=1.0.7" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
@@ -130,12 +148,44 @@
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png?v=1.0.4">
-            <img src="shots/format.png?v=1.0.4" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png?v=1.0.7">
+            <img src="shots/format.png?v=1.0.7" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
+
+      <article class="feature" id="icons">
+        <h3>换一个程序坞图标。</h3>
+        <p>在菜单栏点「Mejournal → 应用图标…」，从六款图标里选一款。打开 Mejournal 时，程序坞就会显示选中的图标。访达里的图标仍是「飞页」。</p>
+        <p>在支持玻璃外观的系统上，图标也会跟随系统的透明和着色设置。</p>
+        <div class="icons">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/mark-Dark.png">
+            <img src="brand/icons/mark-Default.png" width="206" height="206" alt="飞页" loading="lazy">
+          </picture>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/signature-Dark.png">
+            <img src="brand/icons/signature-Default.png" width="206" height="206" alt="飞页与字标" loading="lazy">
+          </picture>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/Me-Dark.png">
+            <img src="brand/icons/Me-Default.png" width="206" height="206" alt="Me" loading="lazy">
+          </picture>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/Mejournal-Dark.png">
+            <img src="brand/icons/Mejournal-Default.png" width="206" height="206" alt="Mejournal" loading="lazy">
+          </picture>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/M-Dark.png">
+            <img src="brand/icons/M-Default.png" width="206" height="206" alt="M" loading="lazy">
+          </picture>
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="brand/icons/mj-Dark.png">
+            <img src="brand/icons/mj-Default.png" width="206" height="206" alt="mj" loading="lazy">
+          </picture>
+        </div>
+      </article>
 
       <article class="feature">
         <h3>深色模式。</h3>
@@ -143,7 +193,7 @@
       </article>
       <div class="col shot">
         <figure class="window" data-dark-paper>
-          <img src="shots/night.png?v=1.0.4" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
+          <img src="shots/night.png?v=1.0.7" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
@@ -154,7 +204,7 @@
     <div class="col">
       <h2>下载</h2>
       <p><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip">Mejournal-macOS.zip ↓</a></p>
-      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.4">v1.0.4</a> · Apple 芯片 · macOS 12 或更新 · 2.1 MB</p>
+      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.7">v1.0.7</a> · Apple 芯片 · macOS 12 或更新 · 3.5 MB</p>
       <ol class="steps">
         <li>解压，把 Mejournal 拖进「应用程序」。</li>
         <li>它没有经过 Apple 公证，第一次打开会被系统拦下：打开「系统设置 › 隐私与安全性」，在安全性一栏点「仍要打开」。</li>
@@ -184,7 +234,7 @@
         <tr><th>⌘T</th><td>回到今天</td></tr>
         <tr><th>⌘[ / ⌘]</th><td>前一天 / 后一天</td></tr>
         <tr><th>⌘D</th><td>日历</td></tr>
-        <tr><th>Esc</th><td>退一步：先清搜索词，再收日历</td></tr>
+        <tr><th>Esc</th><td>从摘录打开日记后返回日历。在日历里先清搜索词，再收日历</td></tr>
       </table>
     </div>
   </section>
@@ -192,7 +242,7 @@
   <section class="part">
     <div class="col">
       <h2>它有多轻</h2>
-      <p>用 Swift 和 AppKit 原生开发，安装包约 2.1 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记测试了三次，从启动到显示第一页的中位数约为 0.13 秒。</p>
+      <p>用 Swift 和 AppKit 原生开发，安装包约 3.5 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记测试了三次，从启动到显示第一页的中位数约为 0.23 秒。</p>
     </div>
   </section>
 

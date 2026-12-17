@@ -159,6 +159,7 @@ final class SheetView: NSView {
     var nextDay: IconButton { dayHeader.next }
     /// Brings today back, from another day or from another month.
     let todayButton = TextButton("")
+    let returnButton = TextButton("返回日历")
     let search = SearchControl()
     let almanac = Almanac()
     /// What an empty page shows while it is open for writing. It only paints.
@@ -199,9 +200,14 @@ final class SheetView: NSView {
 
     var columnInset: CGFloat { max(17, (bounds.width - SheetView.textWidth) / 2) }
 
+    private var viewport: CGFloat { enclosingScrollView?.contentSize.height ?? bounds.height }
+    // Compress the blank space, never the type. The header stays put as excerpts change.
+    private var compression: CGFloat { mode == .calendar || isSearching ? min(1, max(0, (480 - viewport) / 120)) : 0 }
+    private var topInset: CGFloat { SheetView.topInset - (46 * compression).rounded() }
+
     /// Where the words start, under the date.
     var textTop: CGFloat {
-        SheetView.topInset + ceil(dateButton.intrinsicContentSize.height) + SheetView.afterDate
+        topInset + ceil(dateButton.intrinsicContentSize.height) + SheetView.afterDate - (25 * compression).rounded()
     }
 
     /// Where the text column starts, in the page's own coordinates.
@@ -212,7 +218,7 @@ final class SheetView: NSView {
     init() {
         super.init(frame: NSRect(x: 0, y: 0, width: 660, height: 600))
         // In order, so that what comes later lies over what came before.
-        for view in [dayHeader, todayButton, search, almanac.grid, almanac.title, almanac.previous, almanac.next,
+        for view in [dayHeader, todayButton, returnButton, search, almanac.grid, almanac.grid.preview, almanac.title, almanac.previous, almanac.next,
                      editor, placeholder, results] as [NSView] {
             addSubview(view)
             view.autoresizingMask = []
@@ -225,11 +231,14 @@ final class SheetView: NSView {
         results.scrollerStyle = .overlay
         results.documentView = resultsList
 
-        todayButton.kern = Face.kern(0.05, of: 12)
-        todayButton.color = Theme.accent
-        todayButton.hoverColor = Theme.ink
-        todayButton.paddingX = 3
-        todayButton.paddingY = 4
+        for button in [todayButton, returnButton] {
+            button.kern = Face.kern(0.05, of: 12)
+            button.color = Theme.accent
+            button.hoverColor = Theme.ink
+            button.paddingX = 3
+            button.paddingY = 4
+        }
+        returnButton.isHidden = true
         todayButton.action = { [weak self] in self?.onToday?() }
         dayHeader.onDay = { [weak self] step in self?.onDay?(step) }
         showMode()
@@ -272,12 +281,14 @@ final class SheetView: NSView {
 
     /// Height the page needs to show everything it holds, before it is stretched to the window.
     var preferredHeight: CGFloat {
-        let inset = columnInset
-        let column = bounds.width - 2 * inset
         let body: CGFloat
         switch mode {
         case .calendar:
-            body = showsResults ? min(ceil(resultsList.fittingHeight), ResultsList.maxHeight) : almanac.height(forWidth: column)
+            if !showsResults {
+                let grid = almanac.grid
+                return (grid.preview.isHidden ? grid.frame.maxY : grid.preview.frame.maxY) + 10
+            }
+            body = min(ceil(resultsList.fittingHeight), ResultsList.maxHeight)
         case .page:
             if let manager = editor.layoutManager, let container = editor.textContainer {
                 manager.ensureLayout(for: container)
@@ -296,7 +307,7 @@ final class SheetView: NSView {
         let column = right - left
         let dateSize = dateButton.intrinsicContentSize
         // Everything in the first line hangs from the middle of where the date is.
-        let middle = SheetView.topInset + ceil(dateSize.height) / 2
+        let middle = topInset + ceil(dateSize.height) / 2
         func put(_ control: NSView, at x: CGFloat, width: CGFloat? = nil) {
             let size = control.intrinsicContentSize
             control.frame = NSRect(x: aligned(x), y: aligned(middle - ceil(size.height) / 2), width: width ?? ceil(size.width), height: ceil(size.height))
@@ -305,7 +316,7 @@ final class SheetView: NSView {
         // On the left: the date or the calendar's title, where the words begin, with the steps
         // after it. The left edge is one straight line down the page.
         if mode == .page {
-            dayHeader.frame = NSRect(x: left, y: aligned(SheetView.topInset), width: ceil(dayHeader.fittingWidth), height: ceil(dateSize.height))
+            dayHeader.frame = NSRect(x: left, y: aligned(topInset), width: ceil(dayHeader.fittingWidth), height: ceil(dateSize.height))
         } else {
             put(almanac.title, at: left)
             put(almanac.previous, at: almanac.title.frame.maxX + 10)
@@ -317,6 +328,9 @@ final class SheetView: NSView {
         if !todayButton.isHidden {
             let stepsEnd = mode == .page ? dayHeader.frame.maxX : almanac.next.frame.maxX
             put(todayButton, at: stepsEnd + gap)
+        }
+        if !returnButton.isHidden {
+            put(returnButton, at: right - ceil(returnButton.intrinsicContentSize.width))
         }
         // Reserve the full date and action even when hidden, so searching
         // across days keeps the field and its controls in place.
@@ -335,7 +349,9 @@ final class SheetView: NSView {
                 results.frame = NSRect(x: left, y: top, width: column, height: height)
                 resultsList.frame = NSRect(x: 0, y: 0, width: column, height: max(full, height))
             } else {
-                almanac.grid.frame = NSRect(x: left, y: top, width: column, height: almanac.height(forWidth: column))
+                let height = almanac.height(available: viewport - top)
+                almanac.grid.frame = NSRect(x: left, y: top, width: column, height: height)
+                almanac.grid.preview.place(below: almanac.grid.frame, viewport: viewport)
             }
         case .page:
             let fitting = ceil(editor.fittingSize.height)
@@ -356,7 +372,7 @@ final class SheetView: NSView {
     func overlaps() -> [String] {
         let parts: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("today", todayButton),
                                          ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next),
-                                         ("grid", almanac.grid), ("results", results), ("editor", editor), ("idle words", placeholder)]
+                                         ("grid", almanac.grid), ("excerpt", almanac.grid.preview), ("return", returnButton), ("results", results), ("editor", editor), ("idle words", placeholder)]
         let shown = parts.filter { !$0.1.isHiddenOrHasHiddenAncestor }
         var pairs: [String] = []
         for a in shown.indices {
@@ -377,7 +393,7 @@ final class SheetView: NSView {
     func strays() -> [String] {
         let inset = columnInset
         let line: [(String, NSView)] = [("day ‹", previousDay), ("date", dateButton), ("day ›", nextDay), ("today", todayButton),
-                                        ("search", search), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next)]
+                                        ("search", search), ("return", returnButton), ("month ‹", almanac.previous), ("title", almanac.title), ("month ›", almanac.next)]
         return line.compactMap { name, view in
             guard !view.isHiddenOrHasHiddenAncestor, !view.frame.isEmpty else { return nil }
             let frame = view.convert(view.bounds, to: self)
@@ -469,6 +485,7 @@ final class PageView: NSView {
     }
 
     override func setFrameSize(_ newSize: NSSize) {
+        if newSize != frame.size { sheet.needsLayout = true }
         super.setFrameSize(newSize)
         needsLayout = true
     }
@@ -488,6 +505,9 @@ final class PageView: NSView {
     }
 
     override func mouseEntered(with event: NSEvent) { mouseMoved(with: event) }
-    override func mouseExited(with event: NSEvent) { onHover?(nil) }
+    override func mouseExited(with event: NSEvent) {
+        sheet.almanac.grid.clearHover()
+        onHover?(nil)
+    }
     @objc private func scrolled() { onHover?(nil) }
 }

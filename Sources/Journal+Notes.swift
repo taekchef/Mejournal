@@ -58,16 +58,14 @@ extension Journal {
         !isCalendarOpen && composing == nil && !editor.hasMarkedText() && text.length > 0
     }
 
-    /// The whole passage remains the target while crossing the blank end of its row,
-    /// the space between columns, and the button. Moving to another line retargets it.
+    /// The end of the row and its button share a target, even if the button
+    /// extends beyond the text view. Don't steal the row above or below.
     func hovered(at point: NSPoint?) {
         guard canAnnotate, editor.selectedRange().length == 0 else { return }
         var line: Int?
         if let point {
             let local = editor.convert(point, from: page.document)
-            if !noteTrigger.isHidden, local.x >= editor.bounds.maxX,
-               point.x <= noteTrigger.frame.maxX + 5,
-               abs(point.y - noteTrigger.frame.midY) <= Face.lineHeight / 2 + 5 { return }
+            if !noteTrigger.isHidden, noteTrigger.frame.insetBy(dx: -8, dy: -2).contains(point) { return }
             if let start = editor.lineStart(at: local) {
                 let block = (editor.string as NSString).paragraphRange(for: NSRange(location: start, length: 0))
                 if editor.passage(in: block) != nil { line = start }
@@ -96,11 +94,10 @@ extension Journal {
             return
         }
         let row = editor.convert(line, to: page.document)
-        let right = editor.convert(editor.bounds, to: page.document).maxX
-        let gap = page.notes.frame.minX + (page.lines.isHidden ? 0 : NotesPanel.inset) - right
-        let width = min(52, gap - 2)
-        noteTrigger.frame = NSRect(x: right + min(10, (gap - width) / 2), y: row.midY - 14,
-                                   width: width, height: 28)
+        let limit = page.notes.frame.minX + (page.lines.isHidden ? 0 : NotesPanel.inset) - 2
+        let width = min(52, limit - row.maxX - 3)
+        let x = min(row.maxX + 6, limit - width)
+        noteTrigger.frame = NSRect(x: x, y: row.midY - 14, width: width, height: 28)
         noteTrigger.isHidden = false
     }
 

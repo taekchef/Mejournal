@@ -34,6 +34,17 @@ enum Snapshot {
         let today = Clock.today(now: options.now)
         // A diary with nothing in it is the first thing anyone sees, so it has its own states.
         if !options.state.hasPrefix("first") { seed(store, today: today) }
+        if options.state == "months-preview" || options.state == "years-preview" {
+            let samples = [(2, 15, "门口那副春联，爸还是贴歪了。"), (5, 12, "妈妈寄来的枇杷，刚好装满一只碗。"),
+                           (8, 16, "夜里停了电，整栋楼的人都在阳台上。"), (11, 14, "大衣口袋里摸到一张去年的电影票。")]
+            for (month, number, line) in samples {
+                let day = Day(year: today.year, month: month, day: number)
+                if day < today && !store.days().contains(day) {
+                    do { try write(store, day, "<p>" + line + "</p>") }
+                    catch { print("seed failed: \(error)"); return 3 }
+                }
+            }
+        }
         if arguments.contains("--debug") {
             print("today", today, "days on disk", store.days().count, "read", String(describing: try? store.read(today)).prefix(160))
         }
@@ -56,6 +67,7 @@ enum Snapshot {
             print("mode", journal.sheet.mode, "page", view.frame, "sheet", journal.sheet.frame,
                   "date", journal.sheet.dayHeader.frame, "today", journal.sheet.todayButton.frame, "heading", journal.almanac.title.frame,
                   "editor", journal.editor.frame, "grid", journal.almanac.grid.frame, "search", journal.search.frame,
+                  "preview", journal.almanac.grid.preview.frame, "excerpts", journal.almanac.grid.preview.rows.map(\.day),
                   "chars", journal.editor.string.count,
                   "rows", journal.sheet.resultsList.rows.count,
                   "notes", journal.page.lines.segments.map(\.from), journal.page.notes.cards.map(\.frame))
@@ -211,11 +223,25 @@ enum Snapshot {
             }
         case "image":
             journal.show(today.adding(days: -2))
-        case "calendar", "calendar-back", "months", "years", "first-calendar":
+        case "calendar", "calendar-back", "calendar-preview", "months", "months-preview", "years", "years-preview", "first-calendar":
             if state == "calendar-back" { journal.show(today.adding(days: -46)) }
             journal.openCalendar()
-            if state == "months" || state == "years" { journal.almanac.stepDown() }
-            if state == "years" { journal.almanac.stepDown() }
+            if state.hasPrefix("months") || state.hasPrefix("years") { journal.almanac.stepDown() }
+            if state.hasPrefix("years") { journal.almanac.stepDown() }
+            if state.hasSuffix("-preview") {
+                journal.page.layoutNow()
+                let grid = journal.almanac.grid
+                let cell = journal.almanac.rect(journal.almanac.index(of: today), width: grid.bounds.width)
+                let point = NSPoint(x: cell.midX, y: cell.midY)
+                let event = NSEvent.mouseEvent(with: .mouseMoved, location: grid.convert(point, to: nil),
+                                               modifierFlags: [], timestamp: 0, windowNumber: journal.window.windowNumber,
+                                               context: nil, eventNumber: 0, clickCount: 0, pressure: 0)!
+                grid.mouseMoved(with: event)
+                let deadline = Date().addingTimeInterval(2)
+                while grid.preview.isPending && Date() < deadline {
+                    RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+                }
+            }
         case "search", "hit":
             look(for: "海边")
             if state == "hit" { journal.step(1) }

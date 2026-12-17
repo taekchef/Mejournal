@@ -22,9 +22,36 @@ enum SelfTest {
         richText()
         storage()
         search()
+        calendarExcerpts()
         page()
+        if Bundle.main.bundleURL.pathExtension == "app" { appIcons() }
         print(failures == 0 ? "passed \(total) checks" : "FAILED \(failures) of \(total) checks")
         return failures == 0
+    }
+
+    private static func appIcons() {
+        print("app icons")
+        let suite = "mejournal-selftest-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let picker = IconPicker(defaults: defaults)
+        picker.restore()
+        let choices = picker.panel.contentView!.subviews.compactMap { $0 as? NSButton }
+        func checked() -> [String] { choices.filter { $0.state == .on }.map(\.title) }
+        check(choices.map(\.title) == AppIcon.allCases.map(\.title) && checked() == [AppIcon.mark.title],
+              "the icon picker starts with just the default selected")
+        for appearance in IconAppearance.Surface.allCases {
+            let images = AppIcon.allCases.compactMap { $0.image(in: IconAppearance(surface: appearance, tint: nil))?.tiffRepresentation }
+            check(Set(images).count == AppIcon.allCases.count, "all icon designs have distinct artwork in \(appearance.rawValue)")
+        }
+        choices.first { $0.title == AppIcon.me.title }?.performClick(nil)
+        let reopened = IconPicker(defaults: defaults)
+        reopened.restore()
+        check(checked() == [AppIcon.me.title] && reopened.selected == .me,
+              "the selected icon is checked and restored on launch")
+        choices.first { $0.title == AppIcon.mark.title }?.performClick(nil)
+        check(checked() == [AppIcon.mark.title] && (defaults.persistentDomain(forName: suite) ?? [:]).isEmpty,
+              "choosing the default clears the saved override")
     }
 
     private static func dates() {
@@ -232,6 +259,50 @@ enum SelfTest {
         check(opening == "去了海边，Wind 很大。" && none == nil, "with no hit the excerpt is the opening of the entry")
     }
 
+    private static func calendarExcerpts() {
+        print("calendar excerpts")
+        let book = Almanac()
+        func day(_ month: Int, _ date: Int) -> Day { Day(year: 2026, month: month, day: date) }
+        book.today = day(12, 17)
+        book.open(on: book.today, level: .months)
+        book.written = Set([4, 8, 11, 14, 15, 16, 17, 18].map { day(12, $0) })
+        let december = book.selection(at: 11)
+        check(december?.count == 7 && december?.days == [day(12, 4), day(12, 11), day(12, 17)],
+              "monthly samples use calendar distance, keep the first and last entry and exclude the future")
+        check(book.selection(at: 0) == nil, "an empty month has no excerpt")
+        book.written.formUnion([day(2, 14), day(2, 16), day(5, 12), day(8, 16), day(11, 14)])
+        check(book.selection(at: 1)?.days == [day(2, 14), day(2, 16)], "a quiet month uses each entry only once")
+        book.stepDown()
+        let year = book.selection(at: 6)
+        check(year?.count == 12 && year?.days == [day(2, 14), day(5, 12), day(8, 16), day(11, 14)],
+              "one entry per quarter nearest its midpoint, breaking ties in chronological order")
+        check(book.selection(at: 5) == nil && book.selection(at: 7) == nil, "empty and future years stay quiet")
+        book.written = [day(8, 16)]
+        check(book.selection(at: 6)?.days == [day(8, 16)], "empty quarters leave no placeholder")
+
+        let sentence = "她说：“风小了！”"
+        let entry = Entry(date: book.today.iso, body: "<p>  </p><p><strong>\(sentence)</strong>沿河走。</p><p>第二段</p>")
+        check(CalendarPreview.excerpt(entry) == sentence + "沿河走。" &&
+              CalendarPreview.firstSentence(sentence + "沿河走。") == sentence,
+              "excerpts skip empty paragraphs, strip markup and keep the closing quotation mark")
+        check(CalendarPreview.firstSentence("We walked 3.5 km. It rained.") == "We walked 3.5 km.",
+              "a decimal point is not a sentence ending")
+        check(CalendarPreview.excerpt(Entry(date: book.today.iso, body: "<p><img src=\"a.png\"></p>")) == "〔图片〕" &&
+              CalendarPreview.excerpt(Entry(date: book.today.iso, notes: [Note(paragraph: 0, text: "待看", date: book.today.iso)])) == "批注 · 待看",
+              "image-only and note-only days have a readable excerpt")
+        let short = "下了整天的雨。"
+        check(CalendarPreview.wrap(short, width: 358, limit: 2) == [short], "a short sentence stays intact")
+        let clause = "早上被楼上的电钻吵醒，"
+        let rest = "索性起来把攒了一周的碗洗了。"
+        check(CalendarPreview.wrap(clause + rest, width: 348, limit: 2) == [clause, rest],
+              "a two-line sentence breaks at a clause instead of leaving a single word on its own")
+        let long = String(repeating: "🚶🏽‍♀️走过一座桥，沿着河岸继续走", count: 15)
+        let lines = CalendarPreview.wrap(long, width: 358, limit: 2)
+        check(lines.count == 2 && lines.last?.last == "…" && long.hasPrefix(lines.joined().dropLast()) &&
+              lines.allSatisfy { Draw.text($0, size: 14, color: Theme.ink, kern: 0.25).size().width <= 358 },
+              "long mixed text keeps whole characters and fits two measured lines including the ellipsis")
+    }
+
     /// Drives the page itself, without a screen: what opens, what gets saved, what is said.
     private static func page() {
         print("page")
@@ -349,7 +420,41 @@ enum SelfTest {
         check(sheet.todayButton.isHidden, "no way back is offered while today is in view")
         check(almanac.title.text == "2026年12月", "the date line became the calendar's title")
         check(overlaps().isEmpty, "nothing in the calendar lies over anything else  \(overlaps())")
+        let preview = almanac.grid.preview
+        func pointAtCell(_ index: Int) {
+            journal.page.layoutNow()
+            let grid = almanac.grid
+            let cell = almanac.rect(index, width: grid.bounds.width)
+            let point = NSPoint(x: cell.midX, y: cell.midY)
+            let event = NSEvent.mouseEvent(with: .mouseMoved, location: grid.convert(point, to: nil), modifierFlags: [],
+                                           timestamp: 0, windowNumber: window.windowNumber, context: nil,
+                                           eventNumber: 0, clickCount: 0, pressure: 0)!
+            grid.mouseMoved(with: event)
+        }
+        func awaitPreview() {
+            let deadline = Date().addingTimeInterval(2)
+            while preview.isPending && Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.02)) }
+        }
+        pointAtCell(almanac.index(of: december1st))
+        check(preview.isPending && preview.isHidden, "a written day waits for the pointer to rest")
+        pointAtCell(almanac.index(of: december1st.adding(days: 1)))
+        check(!preview.isPending && preview.isHidden, "an unwritten day cancels the pending preview")
+        pointAtCell(almanac.index(of: today.adding(days: 1)))
+        check(!preview.isPending, "future days stay quiet")
+        pointAtCell(almanac.index(of: december1st))
+        pointAtCell(almanac.index(of: yesterday))
+        awaitPreview()
+        check(!preview.isHidden && preview.rows.first?.lines == ["下班路上去了海边。"] && preview.activeDay == yesterday &&
+              journal.day == december1st && sheet.mode == .calendar && journal.page.bounds.contains(preview.frame),
+              "only the last hovered day's words appear, without opening it")
+        let firstFrame = preview.frame
+        pointAtCell(almanac.index(of: december1st))
+        awaitPreview()
+        check(preview.activeDay == december1st && preview.frame.origin == firstFrame.origin &&
+              preview.frame.midX == almanac.grid.frame.midX && preview.frame.minY > almanac.grid.frame.maxY,
+              "the day excerpt stays centered below the grid across columns and rows")
         almanac.step(-1)
+        check(preview.isHidden && preview.activeDay == nil, "moving to another month clears the preview")
         _ = overlaps()
         check(!sheet.todayButton.isHidden && sheet.todayButton.text == "回到本月" &&
               sheet.todayButton.accessibilityLabel() == "回到本月" && sheet.todayButton.frame.minX == almanac.next.frame.maxX + 12,
@@ -483,6 +588,50 @@ enum SelfTest {
 
         click(sheet.dateButton)
         check(sheet.mode == .calendar, "clicking the date opens the calendar")
+        pointAtCell(almanac.index(of: yesterday))
+        awaitPreview()
+        // Cross a second date and then leave the grid towards the excerpt without pausing.
+        pointAtCell(almanac.index(of: missed))
+        almanac.grid.mouseExited(with: mouseDown(at: .zero))
+        check(!preview.isPending && preview.activeDay == yesterday, "the excerpt survives the trip from grid to text")
+        if let row = preview.rows.first { click(row) }
+        check(sheet.mode == .page && journal.day == yesterday && !sheet.returnButton.isHidden &&
+              overlaps().isEmpty, "a day excerpt is clickable and offers a way back")
+        click(sheet.returnButton)
+        awaitPreview()
+        check(sheet.mode == .calendar && almanac.level == .days && preview.activeDay == yesterday,
+              "the return button restores the original day and its preview")
+        click(almanac.title)
+        pointAtCell(11)
+        awaitPreview()
+        check(preview.rows.map(\.day) == [december1st, missed, yesterday] &&
+              preview.frame.minY > almanac.grid.frame.maxY && overlaps().isEmpty,
+              "the month lists its three dates under the grid")
+        if let row = preview.rows[safe: 1] { click(row) }
+        check(sheet.mode == .page && journal.day == missed && editor.isEditable,
+              "clicking the middle excerpt opens that entry and preserves editability")
+        editor.cancelOperation(nil)
+        awaitPreview()
+        check(journal.isCalendarOpen && almanac.level == .months && preview.rows.count == 3,
+              "Escape from an entry returns to its month preview")
+        click(almanac.title)
+        pointAtCell(6)
+        awaitPreview()
+        check(almanac.level == .years && preview.rows.map(\.day) == [december1st],
+              "the year lists only the quarters that were written")
+        if let row = preview.rows.first { click(row) }
+        check(journal.day == december1st && !journal.isCalendarOpen, "an annual excerpt links to the exact day")
+        journal.cancel()
+        awaitPreview()
+        check(journal.isCalendarOpen && almanac.level == .years && preview.activeDay == december1st,
+              "Escape restores the same year preview")
+        journal.openSearch()
+        query("海边")
+        check(preview.isHidden && !preview.isPending && sheet.showsResults, "search results replace the excerpt too")
+        journal.cancel()
+        journal.cancel()
+        journal.show(today)
+        click(sheet.dateButton)
         // 3 December 2026 is a Thursday: fourth column, first row of days.
         let grid = almanac.grid.frame
         click(NSPoint(x: grid.minX + 3.5 * grid.width / 7, y: grid.minY + Almanac.weekdayRow + 22))
@@ -567,6 +716,10 @@ enum SelfTest {
         // The hover target spans the text, empty paper and button. A long first paragraph
         // lets the same passage reflow when the margin is squeezed.
         let annotated = today.adding(days: -8)
+        let clause = "早上被楼上的电钻吵醒，"
+        let rest = "索性起来把攒了一周的碗洗了。"
+        check(CalendarPreview.wrap(clause + rest, width: 348, limit: 2) == [clause, rest],
+              "a two-line sentence breaks at a clause instead of leaving a single word on its own")
         let long = String(repeating: "海边的风吹过长堤。", count: 8)
         let paragraphs = [long, "走到码头，看见一艘船。", "下一段有一个🪁，风筝飞起来了。"] +
             (1...16).map { "沿着海边走了第\($0)段路。" }
@@ -598,8 +751,9 @@ enum SelfTest {
         let button = trigger.frame
         check(!trigger.isHidden && button.midY == row.midY && editor.selectedRange().length == 0,
               "hovering a wrapped row offers a note beside that row without selecting")
-        hover(editor.frame.maxX + 1, row.midY + 2)
-        check(!trigger.isHidden && trigger.frame == button, "the margin gap preserves the hovered line")
+        check(button.minX >= row.maxX && button.minX - row.maxX <= 6, "the note action follows the last glyph of a wrapped row")
+        hover((row.maxX + button.minX) / 2, row.midY + 2)
+        check(!trigger.isHidden && trigger.frame == button, "the short gap preserves the hovered line")
         let centre = NSPoint(x: button.midX, y: button.midY)
         hover(centre.x, centre.y)
         let control = doc.hitTest(doc.convert(centre, to: doc.superview))
@@ -682,7 +836,9 @@ enum SelfTest {
         let writingRow = editor.convert(editor.lineRect(forCharacterAt: words.utf16.count - 1)!, to: doc)
         hover(writingRow.midX, writingRow.midY)
         let at = NSPoint(x: trigger.frame.midX, y: trigger.frame.midY)
-        hover(editor.frame.maxX + 1, writingRow.midY)
+        check(trigger.frame.minX > writingRow.maxX && trigger.frame.minX <= writingRow.maxX + 6 &&
+              trigger.frame.maxX < editor.frame.maxX, "a short sentence has its note action beside the text")
+        hover((trigger.frame.minX + writingRow.maxX) / 2, writingRow.midY)
         hover(at.x, at.y)
         check(!trigger.isHidden && editor.frame.minX == centered && editor.selectedRange().length == 0 &&
               doc.hitTest(doc.convert(at, to: doc.superview)) === trigger, "today's hover and gutter keep the text centered until the click")
@@ -725,8 +881,11 @@ enum SelfTest {
         let quote = (editor.string as NSString).range(of: "沙滩散步")
         editor.setSelectedRange(quote)
         journal.selectionChanged()
-        check(!journal.formatBar.isHidden && !trigger.isHidden && trigger.frame.minX >= editor.frame.maxX,
-              "formatting and adding a note remain available separately on a selection")
+        let selectedRow = editor.convert(editor.lineRect(forCharacterAt: NSMaxRange(quote) - 1)!, to: doc)
+        let formatFrame = journal.formatBar.convert(journal.formatBar.bounds, to: doc)
+        check(!journal.formatBar.isHidden && !trigger.isHidden && !trigger.frame.intersects(formatFrame) &&
+              trigger.frame.minX >= selectedRow.maxX && trigger.frame.minX <= selectedRow.maxX + 6,
+              "a selection offers formatting and a note just after the row without covering text")
         journal.bold()
         journal.startNote()
         guard let second = panel.cards.last as? NoteComposer else {
@@ -798,5 +957,36 @@ enum SelfTest {
         journal.show(missed)
         check(journal.notes.first?.text == "补写也能批" && journal.entry?.written == today.iso &&
               editor.isEditable, "a note on a backfill keeps its original writing date and editability")
+
+        // Four long quarterly excerpts need a little more room than the smallest window has.
+        let quarters = [2, 5, 8, 11].map { Day(year: today.year, month: $0, day: 15) }
+        let longOpening = String(repeating: "从家出发经过图书馆沿河一直走到旧码头，", count: 5)
+        for date in quarters {
+            try! store.write(Entry(date: date.iso, body: "<p>\(longOpening)</p>"))
+        }
+        journal.written = Set(store.days())
+        journal.openCalendar()
+        almanac.stepDown()
+        almanac.stepDown()
+        pointAtCell(almanac.index(of: today))
+        awaitPreview()
+        check(preview.rows.map(\.day) == quarters && preview.rows.allSatisfy { $0.lines.count == 2 } &&
+              sheet.bounds.contains(preview.frame) && overlaps().isEmpty, "all four long excerpts fit on the scrollable sheet")
+        if let last = preview.rows.last {
+            let moved = last.scrollToVisible(last.bounds)
+            let offset = journal.page.scroll.contentView.bounds.minY
+            check(moved && offset > 0 && !preview.isHidden &&
+                  journal.page.bounds.contains(last.convert(last.bounds, to: journal.page)),
+                  "scrolling reveals the last excerpt without dismissing it")
+            click(last)
+            check(journal.day == quarters.last && !sheet.returnButton.isHidden && overlaps().isEmpty,
+                  "the last excerpt opens its own page in the minimum window")
+            click(sheet.returnButton)
+            awaitPreview()
+            check(almanac.level == .years && preview.rows.map(\.day) == quarters &&
+                  abs(journal.page.scroll.contentView.bounds.minY - offset) < 1,
+                  "return restores the scrolled position as well as the year")
+        }
+        journal.closeCalendar()
     }
 }

@@ -10,8 +10,6 @@ final class Almanac {
 
     fileprivate static let weekdays = ["一", "二", "三", "四", "五", "六", "日"]
     static let weekdayRow: CGFloat = 28
-    static let dayRow: CGFloat = 44
-    static let wideRow: CGFloat = 52
 
     let grid = AlmanacGrid()
     let title = TextButton("")
@@ -25,7 +23,12 @@ final class Almanac {
         }
     }
     /// Days that have an entry.
-    var written: Set<Day> = [] { didSet { grid.needsDisplay = true } }
+    var written: Set<Day> = [] {
+        didSet {
+            if written != oldValue { grid.clearHover() }
+            grid.needsDisplay = true
+        }
+    }
     /// The day on screen.
     var selected: Day? = nil { didSet { grid.needsDisplay = true } }
     var onPick: ((Day) -> Void)?
@@ -55,11 +58,13 @@ final class Almanac {
     }
 
     func show(_ shown: Bool) {
+        if !shown { grid.clearHover() }
         for view in [grid, title, previous, next] as [NSView] { view.isHidden = !shown }
     }
 
     /// The grid alone. The title and its steps stay while a search's results stand in its place.
     func showGrid(_ shown: Bool) {
+        if !shown { grid.clearHover() }
         grid.isHidden = !shown
     }
 
@@ -67,7 +72,6 @@ final class Almanac {
     func show(_ month: Month) {
         self.month = month
         level = .days
-        grid.hover = nil
         refresh()
     }
 
@@ -75,7 +79,6 @@ final class Almanac {
     func show(year: Int) {
         month = year == today.year ? currentMonth : Month(year: year, ordinal: min(month.ordinal, 12))
         level = .months
-        grid.hover = nil
         refresh()
     }
 
@@ -90,12 +93,11 @@ final class Almanac {
         }
     }
 
-    /// Opens on the day that is on screen, at the day level.
-    func open(on day: Day) {
+    /// An excerpt can lead back to the month or year it came from.
+    func open(on day: Day, level: Level = .days) {
         month = Month(day)
-        level = .days
+        self.level = level
         decade = (day.year / 10) * 10
-        grid.hover = nil
         refresh()
     }
 
@@ -124,7 +126,6 @@ final class Almanac {
         case .months: month = month.adding(months: 12 * direction)
         case .years: decade = max(1, decade + 10 * direction)
         }
-        grid.hover = nil
         refresh()
     }
 
@@ -136,7 +137,6 @@ final class Almanac {
             decade = (month.year / 10) * 10
         case .years: return
         }
-        grid.hover = nil
         refresh()
     }
 
@@ -160,6 +160,7 @@ final class Almanac {
     }
 
     private func refresh() {
+        grid.clearHover()
         switch level {
         case .days:
             title.text = month.title
@@ -184,10 +185,21 @@ final class Almanac {
 
     // MARK: - Geometry
 
-    /// How tall the grid is in a column `width` wide.
-    func height(forWidth width: CGFloat) -> CGFloat {
+    /// Leave room for the excerpt even in a short window. The grid never changes size on hover.
+    func height(available: CGFloat) -> CGFloat {
         let rows = CGFloat(rowCount)
-        return level == .days ? Almanac.weekdayRow + rows * Almanac.dayRow : rows * Almanac.wideRow
+        if level == .days {
+            return top + rows * min(44, max(30, floor((available - top - 100) / rows)))
+        }
+        return rows * min(52, max(38, floor((available - 224) / rows)))
+    }
+
+    func index(of day: Day) -> Int {
+        switch level {
+        case .days: return month.leadingGaps + day.day - 1
+        case .months: return day.month - 1
+        case .years: return day.year - decade
+        }
     }
 
     private var rowCount: Int {
@@ -195,16 +207,17 @@ final class Almanac {
     }
     private var columns: Int { level == .days ? 7 : level == .months ? 6 : 5 }
     fileprivate var count: Int { level == .days ? month.leadingGaps + month.dayCount : level == .months ? 12 : 10 }
-    private var rowHeight: CGFloat { level == .days ? Almanac.dayRow : Almanac.wideRow }
+    private var rowHeight: CGFloat { (grid.bounds.height - top) / CGFloat(rowCount) }
     private var top: CGFloat { level == .days ? Almanac.weekdayRow : 0 }
 
-    fileprivate func rect(_ index: Int, width: CGFloat) -> NSRect {
+    func rect(_ index: Int, width: CGFloat) -> NSRect {
         let cell = width / CGFloat(columns)
         return NSRect(x: CGFloat(index % columns) * cell, y: top + CGFloat(index / columns) * rowHeight, width: cell, height: rowHeight)
     }
 
     /// The cell under `point`, provided it can be chosen.
     fileprivate func pickableCell(at point: NSPoint, width: CGFloat) -> Int? {
+        guard width > 0, rowHeight > 0, grid.bounds.contains(point) else { return nil }
         let cell = width / CGFloat(columns)
         let column = Int(point.x / cell)
         let row = Int((point.y - top) / rowHeight)
@@ -242,9 +255,43 @@ final class Almanac {
 
     fileprivate func hasEntries(_ index: Int) -> Bool {
         switch level {
-        case .days: return dayAt(index).map { written.contains($0) } ?? false
-        case .months: return written.contains(where: { $0.year == month.year && $0.month == index + 1 })
-        case .years: return written.contains(where: { $0.year == decade + index })
+        case .days: return dayAt(index).map { $0 <= today && written.contains($0) } ?? false
+        case .months: return written.contains { $0.year == month.year && $0.month == index + 1 && $0 <= today }
+        case .years: return written.contains { $0.year == decade + index && $0 <= today }
+        }
+    }
+
+    struct Selection {
+        let level: Level
+        let days: [Day]
+        let count: Int
+    }
+
+    /// Choose dates from the index first. Reading the bodies costs at most one file per row.
+    func selection(at index: Int) -> Selection? {
+        guard (0..<count).contains(index), !isFuture(index) else { return nil }
+        switch level {
+        case .days:
+            guard let day = dayAt(index), written.contains(day) else { return nil }
+            return Selection(level: level, days: [day], count: 1)
+        case .months:
+            let days = written.filter { $0.year == month.year && $0.month == index + 1 && $0 <= today }.sorted()
+            guard let first = days.first, let last = days.last else { return nil }
+            // Take the beginning, middle and end of the time actually covered by the entries.
+            if days.count <= 3 { return Selection(level: level, days: days, count: days.count) }
+            let sum = first.day + last.day
+            let middle = days.dropFirst().dropLast().min { abs(2 * $0.day - sum) < abs(2 * $1.day - sum) }!
+            return Selection(level: level, days: [first, middle, last], count: days.count)
+        case .years:
+            let year = decade + index
+            let days = written.filter { $0.year == year && $0 <= today }.sorted()
+            guard !days.isEmpty else { return nil }
+            let quarters = Dictionary(grouping: days) { ($0.month - 1) / 3 }
+            let samples = (0..<4).compactMap { quarter -> Day? in
+                let middle = Day(year: year, month: quarter * 3 + 2, day: 15)
+                return quarters[quarter]?.min { abs($0.distance(to: middle)) < abs($1.distance(to: middle)) }
+            }
+            return Selection(level: level, days: samples, count: days.count)
         }
     }
 }
@@ -252,11 +299,8 @@ final class Almanac {
 /// The grid itself. It takes the keyboard while the calendar is open: the arrows move, Escape leaves.
 final class AlmanacGrid: NSView {
     fileprivate weak var almanac: Almanac?
-    fileprivate var hover: Int? {
-        didSet {
-            if hover != oldValue { needsDisplay = true }
-        }
-    }
+    let preview = CalendarPreview()
+    private var hover: Int? { didSet { needsDisplay = true } }
     private var tracking: NSTrackingArea?
 
     override var isFlipped: Bool { true }
@@ -264,6 +308,7 @@ final class AlmanacGrid: NSView {
 
     init() {
         super.init(frame: .zero)
+        if #available(macOS 14.0, *) { clipsToBounds = true }
         setAccessibilityElement(true)
         setAccessibilityRole(.grid)
     }
@@ -273,7 +318,7 @@ final class AlmanacGrid: NSView {
     override func updateTrackingAreas() {
         super.updateTrackingAreas()
         if let tracking = tracking { removeTrackingArea(tracking) }
-        let area = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved, .activeAlways, .inVisibleRect], owner: self, userInfo: nil)
+        let area = NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved, .activeInKeyWindow, .inVisibleRect], owner: self, userInfo: nil)
         addTrackingArea(area)
         tracking = area
     }
@@ -282,13 +327,47 @@ final class AlmanacGrid: NSView {
         almanac?.pickableCell(at: point, width: bounds.width)
     }
 
-    override func mouseMoved(with event: NSEvent) {
-        hover = cell(at: convert(event.locationInWindow, from: nil))
+    func clearHover() {
+        hover = nil
+        preview.dismiss()
     }
 
-    override func mouseExited(with event: NSEvent) { hover = nil }
+    func restore(_ day: Day, scrollY: CGFloat) {
+        guard let almanac else { return }
+        let index = almanac.index(of: day)
+        preview.schedule(almanac.selection(at: index), after: 0, scrollY: scrollY)
+    }
+
+    override func mouseMoved(with event: NSEvent) {
+        guard !isHidden, let almanac else { return }
+        let point = convert(event.locationInWindow, from: nil)
+        guard bounds.contains(point) else { return }
+        let index = cell(at: point)
+        guard hover != index || (index == nil && !preview.isHidden && !preview.isPending) else { return }
+        let movingDown = hover.map { point.y >= almanac.rect($0, width: bounds.width).maxY } ?? false
+        hover = index
+        if let index, index == preview.activeDay.map(almanac.index(of:)) {
+            preview.cancelPending()
+            return
+        }
+        let selection = index.flatMap { almanac.selection(at: $0) }
+        if selection == nil && preview.isHidden { preview.cancelPending(); return }
+        // Give the pointer time to cross intervening rows on its way to the excerpt.
+        let delay: TimeInterval
+        if preview.isHidden { delay = 0.32 }
+        else if selection == nil || movingDown { delay = 0.26 }
+        else { delay = almanac.level == .days ? 0.09 : 0.21 }
+        preview.schedule(selection, after: delay)
+    }
+
+    override func mouseExited(with event: NSEvent) {
+        // Crossing the space below the grid must not take away the link under the pointer.
+        hover = nil
+        preview.cancelPending()
+    }
 
     override func mouseDown(with event: NSEvent) {
+        clearHover()
         guard let index = cell(at: convert(event.locationInWindow, from: nil)) else { return }
         almanac?.choose(index)
     }
@@ -313,13 +392,14 @@ final class AlmanacGrid: NSView {
                           centeredIn: NSRect(x: CGFloat(column) * bounds.width / 7, y: 0, width: bounds.width / 7, height: Almanac.weekdayRow))
             }
         }
+        let highlighted = hover ?? preview.activeDay.map(almanac.index(of:))
         for index in 0..<almanac.count {
             // The slots before the first day of the month hold nothing.
             if almanac.level == .days, almanac.dayAt(index) == nil { continue }
             let rect = almanac.rect(index, width: bounds.width)
             let label = almanac.label(index)
             let state = Cell(text: label.text, isToday: label.isToday, isFuture: almanac.isFuture(index), hasEntries: almanac.hasEntries(index),
-                             hovering: hover == index)
+                             hovering: highlighted == index)
             if almanac.level == .days {
                 drawDay(rect, state, selected: almanac.dayAt(index) == almanac.selected)
             } else {
@@ -340,7 +420,7 @@ final class AlmanacGrid: NSView {
 
     private func drawDay(_ cell: NSRect, _ cellState: Cell, selected: Bool) {
         let scale = self.scale
-        let side = min(36, cell.width - 8)
+        let side = min(36, cell.width - 8, cell.height - 2)
         let square = NSRect(x: Draw.align(cell.midX - side / 2, scale: scale), y: Draw.align(cell.midY - side / 2, scale: scale),
                             width: side, height: side)
         // Colour tells the time: faint for what has not come, accent for today, ink for what has
@@ -368,7 +448,7 @@ final class AlmanacGrid: NSView {
         Draw.draw(Draw.text(cellState.text, size: 13, color: tint, bold: cellState.hasEntries), centeredIn: square)
         if cellState.hasEntries {
             (cellState.isToday ? Theme.paper : Theme.accent).setFill()
-            NSRect(x: square.maxX - 10, y: square.maxY - 10, width: 4, height: 4).fill()
+            NSRect(x: square.midX + 8, y: square.midY + 8, width: 4, height: 4).fill()
         }
     }
 

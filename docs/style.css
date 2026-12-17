@@ -192,7 +192,8 @@ code { font: 400 0.86em/1 var(--mono); letter-spacing: 0; }
 .intro { display: grid; grid-template-columns: auto 1fr; column-gap: 46px; align-items: center; }
 .hero__seat { width: var(--icon); height: var(--icon); }
 .icon { display: block; width: var(--icon); height: var(--icon); }
-.icon img { display: block; width: 100%; height: 100%; }
+/* Preserve the Dock margin around the edge-to-edge Icon Composer export. */
+.icon img { display: block; width: 100%; height: 100%; transform: scale(0.805); }
 /* While the page is scrolled the logo is not in the page: it is a layer of its own, moved only
    by the script, from its place in the hero to its seat in the bar. */
 body.morph-active .icon {
@@ -271,6 +272,47 @@ h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.5; }
 .feature p { max-width: 640px; margin-top: 10px; }
 .feature + .shot { margin-top: 28px; }
 .shot + .feature { padding-top: 76px; }
+
+/* Use the calendar's small square to mark the chosen view. */
+#calendar, #icons, #download { scroll-margin-top: 108px; }
+.feature + .calendar-shots { margin-top: 12px; }
+.calendar-shots > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.calendar-shots label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: clamp(10px, 3vw, 28px);
+  min-height: 44px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 16px;
+}
+.calendar-shots label::after { content: ""; width: 5px; height: 5px; }
+.calendar-shots label:hover, .calendar-shots :checked + label { color: var(--accent); }
+.calendar-shots :checked + label { font-weight: 600; }
+.calendar-shots :checked + label::after { background: currentColor; }
+.calendar-shots :focus-visible + label { outline: 1px solid var(--accent); outline-offset: 3px; }
+.calendar-shots figure { margin-top: 14px; }
+@media (max-width: 640px) {
+  .calendar-shots .window { aspect-ratio: 1; }
+  .calendar-shots .lights { transform: scale(1.77); transform-origin: top left; }
+}
+.calendar-shots picture { display: none; }
+#by-day:checked ~ figure .by-day,
+#by-month:checked ~ figure .by-month,
+#by-year:checked ~ figure .by-year { display: block; }
+
+.icons {
+  display: grid;
+  max-width: 640px;
+  margin-top: 28px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 28px);
+}
+.icons img { display: block; width: 100%; height: auto; }
+@media (max-width: 560px) {
+  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 308px; gap: 22px; }
+}
 
 /* The rest, one subject at a time. */
 .part { padding-top: 150px; }
