@@ -4,7 +4,7 @@
 
 改自 linzifeng 的 MyJournal。
 
-[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip) · [v1.0.9 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.9)
+[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg) · [v1.0.9 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.9)
 
 ![页面](Screenshots/page.png)
 
@@ -65,9 +65,9 @@
 
 ## 安装
 
-需要 macOS 12 或更新，Apple 芯片。从[官网](https://taekchef.github.io/Mejournal/)下载，或者在 [Releases](https://github.com/taekchef/Mejournal/releases) 里取 `Mejournal-macOS.zip`。
+适用于配备 Apple 芯片、运行 macOS 12 或更新版本的 Mac。在[官网](https://taekchef.github.io/Mejournal/#download)下载并打开 `Mejournal-macOS.dmg`，把 Mejournal 拖入「应用程序」，再从那里打开。
 
-从 v1.0.8 或更早版本升级，需要先手动安装这一次。退出 Mejournal，解压后把新版拖进「应用程序」，替换原来的应用。此版本未经过 Apple 公证。如果系统阻止打开，请先核对下载来源，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+从 v1.0.8 或更早版本升级，请先退出 Mejournal，再用新版替换原应用。此版本未经 Apple 公证。若 macOS 阻止打开，请先核实下载来源，再查看[安装帮助](https://taekchef.github.io/Mejournal/#install-help)。
 
 ## 更新
 
@@ -93,20 +93,21 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 官网由 GitHub Pages 从 `docs/` 发布，`site.js` 控制首页图标收进玻璃栏的动效。
 
-### 发布应用内更新
+### 发布安装包与应用内更新
 
-发布者需同时递增 `tools/build.sh` 中的版本号和构建号。将构建好的应用打包，再用原来的发布私钥生成签名清单。
+发布者需同时递增 `tools/build.sh` 中的版本号和构建号。官网提供 DMG，已安装的 v1.0.9 会按固定文件名下载 ZIP。用同一份应用生成两者，再为 ZIP 生成签名清单。仅制作 DMG 时需要 Python 环境中的 [dmgbuild](https://pypi.org/project/dmgbuild/)（已用 2.0.0 验证）。
 
 ```sh
+python3 tools/build-dmg.py
 ditto -c -k --keepParent --norsrc build/Mejournal.app build/Mejournal-macOS.zip
 tools/sign-update.sh build/Mejournal-macOS.zip
 ```
 
-将同一份 ZIP 上传至对应版本标签（如 `v1.0.9`）的 GitHub Release，随官网提交 `docs/update.json`。签名工具会比对应用内置的公钥。私钥只保存在发布机上，请单独加密备份。丢失原私钥后，已安装的应用无法验证用新密钥签名的更新。
+将 `build/Mejournal-macOS.dmg` 和签名时使用的 `build/Mejournal-macOS.zip` 上传至对应版本标签（如 `v1.0.9`）的 GitHub Release，随官网提交 `docs/update.json`。签名工具会比对应用内置的公钥。私钥只保存在发布机上，请单独加密备份。丢失原私钥后，已安装的应用无法验证用新密钥签名的更新。
 
 ## 它有多轻
 
-v1.0.9 的安装包约 2.4 MB，比 v1.0.8 缩小约 56%。欢迎信的反馈演示改为现场绘制，保留了六款图标。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.22 秒，物理内存占用中位数为 22 MB。
+v1.0.9 的 DMG 约 2.1 MB，应用内更新包约 2.4 MB。欢迎信的反馈演示改为现场绘制，保留了六款图标。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.22 秒，物理内存占用中位数为 22 MB。
 
 ## 和 MyJournal 的关系
 

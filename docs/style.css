@@ -1,7 +1,7 @@
 /* Mejournal's site. The same paper, ink and one accent as the app, and the same rule: no
    frames and no underlines. A link is known by where it is, and by changing colour under the
    pointer. One small script, site.js, moves the hero's logo into the top bar as the page
-   scrolls; nothing else here needs one. */
+   scrolls and opens the installation guide when linked directly. */
 
 :root {
   --paper: #f5f2eb;
@@ -214,7 +214,8 @@ h1 {
   letter-spacing: 0.02em;
 }
 .lead { margin-top: 12px; font-size: clamp(19px, 2.6vw, 23px); line-height: 1.7; }
-.get { margin-top: 30px; }
+.get { display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap; margin-top: 30px; }
+.get .quiet { font-size: 15px; }
 .download { font-size: 21px; }
 .get + .facts { margin-top: 8px; }
 .facts a { color: var(--muted); }
@@ -274,7 +275,7 @@ h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.5; }
 .shot + .feature { padding-top: 76px; }
 
 /* Use the calendar's small square to mark the chosen view. */
-#calendar, #welcome, #icons, #download { scroll-margin-top: 108px; }
+#calendar, #welcome, #icons, #download, #install-help { scroll-margin-top: 108px; }
 .feature + .calendar-shots { margin-top: 12px; }
 .calendar-shots > input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .calendar-shots label {
@@ -333,11 +334,37 @@ h3 { margin: 0; font-size: 21px; font-weight: 400; line-height: 1.5; }
 .part .facts { margin-top: 8px; }
 .part p + .facts { margin-top: 8px; }
 
-.steps { margin: 26px 0 0; padding-left: 1.5em; }
-.steps li { padding-left: 6px; }
-.steps li + li { margin-top: 8px; }
-.steps li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
-.steps + p { margin-top: 24px; }
+#download .col > p { max-width: 38em; text-wrap: pretty; }
+#download p span, .install-guide span, .install-guide a { white-space: nowrap; }
+.install-guide { margin: 4px 0 12px; }
+.install-guide summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 44px;
+  list-style: none;
+  color: var(--accent);
+  cursor: pointer;
+}
+.install-guide summary::-webkit-details-marker { display: none; }
+.install-guide summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.install-guide[open] summary::after { transform: rotate(225deg) translate(-1px, -1px); }
+.install-guide summary:hover { color: var(--ink); }
+.install-guide summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.install-guide dl { max-width: 38em; margin: 10px 0 30px; font-size: 16px; line-height: 1.85; }
+.install-guide dt { font-size: 17px; font-weight: 600; }
+.install-guide dd { margin: 4px 0 0; text-wrap: pretty; }
+.install-guide dd + dt { margin-top: 18px; }
+.install-guide a { color: var(--accent); }
+.install-guide a:hover { color: var(--ink); }
 
 pre.code {
   margin: 14px 0 0;

@@ -1,3 +1,20 @@
+// A direct link shows the help alongside the download, below the fixed header.
+(() => {
+  const help = document.querySelector('.install-guide');
+  const link = document.querySelector('.get a[href="#install-help"]');
+  if (!help || !link) return;
+
+  function reveal() {
+    help.open = true;
+  }
+  link.addEventListener('click', reveal);
+  function followLink() {
+    if (location.hash === '#install-help') reveal();
+  }
+  window.addEventListener('hashchange', followLink);
+  followLink();
+})();
+
 // The same logo travels between the space reserved in the hero and the one in the header.
 (() => {
   const logo = document.querySelector('[data-morph-el="logo"]');

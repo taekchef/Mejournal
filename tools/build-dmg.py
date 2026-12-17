@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Package the existing release build. Only the DMG packaging step uses dmgbuild."""
+
+from pathlib import Path
+from subprocess import run
+from tempfile import TemporaryDirectory
+
+from dmgbuild import build_dmg
+
+root = Path(__file__).resolve().parent.parent
+build = root / "build"
+app = build / "Mejournal.app"
+out = build / "Mejournal-macOS.dmg"
+run(["codesign", "--verify", "--deep", "--strict", app], check=True)
+
+with TemporaryDirectory(dir=build) as temp:
+    guide = Path(temp) / "guide.tiff"
+    run(["xcrun", "swift", root / "tools/dmg-guide.swift"], cwd=temp, check=True)
+    run(["tiffutil", "-cathidpicheck", "guide-1.tiff", "guide-2.tiff", "-out", guide],
+        cwd=temp, check=True)
+    image = Path(temp) / out.name
+    build_dmg(str(image), "Mejournal", settings={
+        "files": [str(app)],
+        "symlinks": {"Applications": "/Applications"},
+        "icon": str(app / "Contents/Resources/mark.icns"),
+        "background": str(guide),
+        "window_rect": ((195, 124), (600, 378)),
+        "icon_locations": {"Mejournal.app": (180, 74), "Applications": (420, 74)},
+        "icon_size": 88,
+        "text_size": 13,
+        "format": "ULMO",
+    }, lookForHiDPI=False)
+    run(["hdiutil", "verify", "-quiet", image], check=True)
+    image.replace(out)
+
+print(f"{out.name} · {out.stat().st_size:,} bytes")
