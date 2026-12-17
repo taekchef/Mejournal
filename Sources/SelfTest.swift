@@ -23,10 +23,31 @@ enum SelfTest {
         storage()
         search()
         calendarExcerpts()
+        feedback()
         page()
         if Bundle.main.bundleURL.pathExtension == "app" { appIcons() }
         print(failures == 0 ? "passed \(total) checks" : "FAILED \(failures) of \(total) checks")
         return failures == 0
+    }
+
+    private static func feedback() {
+        print("GitHub feedback")
+        check(FeedbackIssue(subject: "标题", text: "  \n", topics: ["建议"]) == nil,
+              "an empty feedback message cannot be sent")
+        let automatic = FeedbackIssue(subject: "", text: "想改日历。\n从周日开始。", topics: [])
+        check(automatic?.title == "想改日历。" && automatic?.body == "从周日开始。",
+              "an optional title comes from the first sentence without duplicating it")
+        let issue = FeedbackIssue(subject: "  日历  ", text: "想改起始日。", topics: ["建议", "日历", "搜索"])!
+        let payload = try? JSONSerialization.jsonObject(with: JSONEncoder().encode(issue)) as? [String: String]
+        check(payload == ["title": "日历", "body": "建议 · 日历 · 搜索\n\n想改起始日。"],
+              "only title and body from the feedback form are posted")
+        let response = Data(#"{"number":42}"#.utf8)
+        let posted = try? GitHubIssues.receipt(status: 201, data: response)
+        check(posted?.url.absoluteString == "https://github.com/taekchef/Mejournal/issues/42",
+              "a created issue leads to the project issue page")
+        check((try? GitHubIssues.receipt(status: 403, data: response)) == nil &&
+              (try? GitHubIssues.receipt(status: 201, data: Data("{}".utf8))) == nil,
+              "a rejected or incomplete response never confirms publication")
     }
 
     private static func appIcons() {
@@ -36,7 +57,9 @@ enum SelfTest {
         defer { defaults.removePersistentDomain(forName: suite) }
         let picker = IconPicker(defaults: defaults)
         picker.restore()
-        let choices = picker.panel.contentView!.subviews.compactMap { $0 as? NSButton }
+        let pane = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 278))
+        picker.populate(pane)
+        let choices = pane.subviews.compactMap { $0 as? NSButton }
         func checked() -> [String] { choices.filter { $0.state == .on }.map(\.title) }
         check(choices.map(\.title) == AppIcon.allCases.map(\.title) && checked() == [AppIcon.mark.title],
               "the icon picker starts with just the default selected")

@@ -4,11 +4,15 @@
 
 改自 linzifeng 的 MyJournal。
 
-[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip) · [v1.0.7 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.7)
+[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip) · [v1.0.8 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.8)
 
 ![页面](Screenshots/page.png)
 
 ## 用起来是这样
+
+第一次打开时，点欢迎信右下角的「开始」，就能写今天的日记。把鼠标停在信里的「反馈」上，可以看到入口演示。以后可以从「Mejournal → 欢迎信…」重读。
+
+[查看欢迎信和反馈窗口](https://taekchef.github.io/Mejournal/#welcome)
 
 - **一天一页。** 点日期打开日历。鼠标停在日期上，点 ‹ › 翻到前一天或后一天。看旧日记时，点日期旁的「回到今天」就能继续写日记。
 - **日历。** 日、月、年三层，点标题逐层放大。今天有底色，写过的日子加粗并带一个小角标。没写过的日期变淡，还没到的更淡，点不了。翻到其他月份时，月份旁会出现「回到本月」。
@@ -18,7 +22,7 @@
 - **批注。** 今天的日记、补写的日记和以前的日记都可以批注。鼠标停在一段文字上，点击行尾的「批注」即可给整段留句话。也可以先选中文字，跨行、跨段都可以。直接在页边写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。删掉整段原文后，已保存的批注仍留在右栏。
 - **图片和格式。** 图片粘贴或拖进来就行。选中文字出现一排小工具：加粗、下划线、删除线，以及墨黑和丹红两种颜色。斜体在「格式」菜单里。
 - **深色模式**跟随系统。凌晨四点以前写的，算前一天。
-- **应用图标。** 在菜单栏点「Mejournal → 应用图标…」，点选任意一款即可切换，下次打开会记住选择。点「飞页（默认）」恢复原样。访达始终显示默认的分层图标。其他款式在 Mejournal 运行时显示于程序坞，在支持玻璃外观的系统上跟随图标的透明和着色设置。
+- **应用图标。** 在菜单栏点「Mejournal → 设置… → 应用图标」，点选任意一款即可切换，下次打开会记住选择。点「飞页（默认）」恢复原样。访达始终显示默认的分层图标。其他款式在 Mejournal 运行时显示于程序坞，在支持玻璃外观的系统上跟随图标的透明和着色设置。
 
 ![日历下方的日记摘录](Screenshots/calendar.png)
 
@@ -31,6 +35,7 @@
 
 | | |
 |---|---|
+| ⌘, | 设置 |
 | ⌘F | 搜索 |
 | ⌘G / ⇧⌘G | 下一处 / 上一处 |
 | ⌘T | 回到今天 |
@@ -40,7 +45,7 @@
 
 ## 数据
 
-全在自己的文件夹里，没有账号，不联网：
+写日记、查找和批注都能离线使用，无需账号。日记和图片只保存在自己的文件夹里。
 
 ```
 ~/Documents/Mejournal/
@@ -50,11 +55,19 @@
 
 空的一天不留文件。它不读也不改 MyJournal 的数据（那边在 `~/Documents/MyJournal/data`）。
 
+## 反馈
+
+在「Mejournal → 设置… → 反馈」里写下内容，标题、问题或建议、相关功能都可以不填。相关功能支持多选。没写标题时，会用第一句话生成标题。
+
+「发送」会以你的 GitHub 账号在 [Mejournal 的 Issues](https://github.com/taekchef/Mejournal/issues) 公开发布。只发送表单里的文字和所选分类，不附带日记、图片或日志。请勿在表单中填写私人信息。
+
+应用优先使用这台 Mac 上 GitHub CLI（`gh`）当前登录的账号。没有可用的登录时，可在发送窗口输入有权创建 Issue 的 GitHub 个人访问令牌。令牌仅用于本次发送，应用不会保存。发布成功后点「查看」打开对应的 Issue。未能确认结果时，先查看仓库以免重复发送，草稿会在本次运行中保留。
+
 ## 安装
 
 需要 macOS 12 或更新，Apple 芯片。从[官网](https://taekchef.github.io/Mejournal/)下载，或者在 [Releases](https://github.com/taekchef/Mejournal/releases) 里取 `Mejournal-macOS.zip`。
 
-解压，把 Mejournal 拖进「应用程序」。它没有经过 Apple 公证，第一次打开会被系统拦下：打开「系统设置 › 隐私与安全性」，在安全性一栏点「仍要打开」。或者在终端运行一次：
+如果正在使用旧版，先退出 Mejournal。解压后，把 Mejournal 拖进「应用程序」。此版本未经过 Apple 公证。如果首次打开时被系统拦下，请先确认安装包来自本项目的 GitHub 发布页，再到「系统设置 › 隐私与安全性」点「仍要打开」。或者在终端运行一次：
 
 ```sh
 xattr -dr com.apple.quarantine /Applications/Mejournal.app
@@ -77,7 +90,7 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 ## 它有多轻
 
-v1.0.7 的安装包约 3.5 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次启动到首帧的中位数为 0.23 秒，物理内存占用中位数为 21 MB。
+v1.0.8 的安装包约 5.6 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.14 秒，物理内存占用中位数为 21 MB。
 
 ## 和 MyJournal 的关系
 

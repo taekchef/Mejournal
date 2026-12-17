@@ -28,7 +28,7 @@ final class IconPicker: NSObject {
     private var appearance: IconAppearance?
     private var buttons: [AppIconButton] = []
     private(set) var selected: AppIcon = .mark
-    private(set) lazy var panel = makePanel()
+
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -86,10 +86,6 @@ final class IconPicker: NSObject {
         }
     }
 
-    @objc func show(_ sender: Any?) {
-        panel.makeKeyAndOrderFront(nil)
-    }
-
     @objc private func choose(_ button: AppIconButton) {
         selected = button.icon
         if selected == .mark {
@@ -102,31 +98,10 @@ final class IconPicker: NSObject {
         for choice in buttons { choice.state = choice.icon == selected ? .on : .off }
     }
 
-    private func makePanel() -> NSPanel {
-        let frame = NSRect(x: 0, y: 0, width: 438, height: 360)
-        let panel = NSPanel(contentRect: frame, styleMask: [.titled, .closable, .fullSizeContentView],
-                            backing: .buffered, defer: false)
-        panel.title = "应用图标"
-        panel.titleVisibility = .hidden
-        panel.titlebarAppearsTransparent = true
-        panel.backgroundColor = Theme.paper
-        panel.isReleasedWhenClosed = false
-        panel.isMovableByWindowBackground = true
-        panel.tabbingMode = .disallowed
-        let close = panel.standardWindowButton(.closeButton)
-        close?.keyEquivalent = "w"
-        close?.keyEquivalentModifierMask = .command
-        let content = panel.contentView!
-        let heading = NSTextField(labelWithString: panel.title)
-        heading.font = Face.bold(18)
-        heading.textColor = Theme.ink
-        heading.alignment = .center
-        heading.frame = NSRect(x: 0, y: 308, width: frame.width, height: 30)
-        content.addSubview(heading)
-
+    func populate(_ content: NSView) {
         for (index, icon) in AppIcon.allCases.enumerated() {
             let button = AppIconButton(icon)
-            button.frame = NSRect(x: 24 + index % 3 * 132, y: 176 - index / 3 * 128, width: 126, height: 120)
+            button.frame = NSRect(x: 26 + index % 3 * 132, y: 155 - index / 3 * 122, width: 126, height: 116)
             button.target = self
             button.action = #selector(choose(_:))
             content.addSubview(button)
@@ -136,11 +111,9 @@ final class IconPicker: NSObject {
         caption.font = .systemFont(ofSize: 12)
         caption.textColor = Theme.muted
         caption.alignment = .center
-        caption.frame = NSRect(x: 0, y: 17, width: frame.width, height: 18)
+        caption.frame = NSRect(x: 0, y: 6, width: 442, height: 18)
         content.addSubview(caption)
         refreshButtons()
-        panel.center()
-        return panel
     }
 }
 

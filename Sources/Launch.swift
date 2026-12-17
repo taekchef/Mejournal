@@ -28,6 +28,9 @@ enum Launch {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var journal: Journal!
     private let icons = IconPicker()
+    private lazy var settings = SettingsWindow(picker: icons)
+    private var welcome: LetterWindow?
+    private static let didStart = "MejournalDidStartWriting"
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let environment = ProcessInfo.processInfo.environment
@@ -39,7 +42,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let journal = Journal(store: store, now: Date.init)
         self.journal = journal
-        NSApp.mainMenu = MenuBar.build(for: journal, icons: icons)
+        NSApp.mainMenu = MenuBar.build(for: journal, delegate: self)
         if !measuring { icons.restore() }
         if !measuring { journal.window.setFrameAutosaveName("Page") }
         if !hadFrame, !measuring { journal.window.center() }
@@ -68,7 +71,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         // The system brings a normally launched app to the front by itself; one asked to open in
         // the background stays there.
+        if UserDefaults.standard.bool(forKey: Self.didStart) {
+            journal.window.makeKeyAndOrderFront(nil)
+        } else {
+            openLetter(nil)
+        }
+    }
+
+    @objc func openLetter(_ sender: Any?) {
+        if welcome == nil {
+            let letter = LetterWindow()
+            letter.onWrite = { [weak self] in self?.startWriting() }
+            welcome = letter
+        }
+        guard let letter = welcome else { return }
+        if !letter.window.isVisible { letter.window.center() }
+        letter.window.makeKeyAndOrderFront(nil)
+    }
+
+    private func startWriting() {
+        UserDefaults.standard.set(true, forKey: Self.didStart)
+        // Reopening the letter must not discard an unfinished margin note.
+        if journal.composing == nil {
+            journal.closeSearch()
+            if journal.day != journal.today { journal.show(journal.today) }
+            else { journal.closeCalendar() }
+        }
         journal.window.makeKeyAndOrderFront(nil)
+        journal.focusPage()
+    }
+
+    @objc func openSettings(_ sender: Any?) {
+        welcome?.guide.hide()
+        settings.present()
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
@@ -82,7 +117,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Clicking the Dock icon brings the page back after its window was closed.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        journal.reopen()
+        if let letter = welcome, letter.window.isVisible {
+            letter.window.makeKeyAndOrderFront(nil)
+        } else {
+            journal.reopen()
+        }
         return true
     }
 }
@@ -102,12 +141,13 @@ enum MenuBar {
         return item
     }
 
-    static func build(for journal: Journal, icons: IconPicker) -> NSMenu {
+    static func build(for journal: Journal, delegate: AppDelegate) -> NSMenu {
         let main = NSMenu()
 
         let app = NSMenu(title: "Mejournal")
         app.addItem(item("关于 Mejournal", "", [.command], #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
-        app.addItem(item("应用图标…", "", [], #selector(IconPicker.show(_:)), target: icons))
+        app.addItem(item("设置…", ",", [.command], #selector(AppDelegate.openSettings(_:)), target: delegate))
+        app.addItem(item("欢迎信…", "", [], #selector(AppDelegate.openLetter(_:)), target: delegate))
         app.addItem(.separator())
         let services = NSMenu(title: "服务")
         let servicesItem = submenu("服务", services)
@@ -176,6 +216,7 @@ extension Journal {
     var isWriting: Bool { window.firstResponder === editor && editor.isEditable }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
+        guard NSApp.keyWindow === window else { return false }
         switch menuItem.action {
         case #selector(findNextMenu(_:)), #selector(findPreviousMenu(_:)):
             return isSearching
