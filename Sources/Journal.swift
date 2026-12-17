@@ -35,6 +35,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     var searchTimer: Timer?
     private var rolloverTimer: Timer?
     private var needsSave = false
+    private(set) var editRevision = 0
     var isDecorating = false
     var outsideClick: Any?
     var excerptOrigin: (level: Almanac.Level, scrollY: CGFloat)?
@@ -269,11 +270,17 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         save(notes: savedNotes)
     }
 
+    func saveForRestart() -> Bool {
+        flush()
+        return !needsSave && notes == (entry?.notes ?? [])
+    }
+
     private func contentChanged() {
         guard !isDecorating else { return }
         if editor.isEditable {
             hoveredLine = nil
             noteTrigger.isHidden = true
+            editRevision &+= 1
             needsSave = true
             saveTimer?.invalidate()
             saveTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in self?.flush() }

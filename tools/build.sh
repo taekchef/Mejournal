@@ -8,7 +8,7 @@ app=build/Mejournal.app
 rm -rf "$app" build/icons
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 
-swiftc -O -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 Sources/*.swift -o "$app/Contents/MacOS/Mejournal"
+swiftc -Osize -whole-module-optimization -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 Sources/*.swift -o "$app/Contents/MacOS/Mejournal"
 
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -34,9 +34,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0.8</string>
+	<string>1.0.9</string>
 	<key>CFBundleVersion</key>
-	<string>11</string>
+	<string>13</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>LSMinimumSystemVersion</key>
@@ -47,7 +47,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 
-cp Resources/guide-{light,dark}.mp4 docs/brand/wordmark.svg "$app/Contents/Resources/"
+cp docs/brand/wordmark.svg "$app/Contents/Resources/"
 bash tools/build-icons.sh
 
 codesign --force --sign - --timestamp=none "$app"

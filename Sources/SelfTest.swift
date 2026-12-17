@@ -23,11 +23,25 @@ enum SelfTest {
         storage()
         search()
         calendarExcerpts()
+        updates()
         feedback()
         page()
         if Bundle.main.bundleURL.pathExtension == "app" { appIcons() }
         print(failures == 0 ? "passed \(total) checks" : "FAILED \(failures) of \(total) checks")
         return failures == 0
+    }
+
+    private static func updates() {
+        print("updates")
+        let archive = Data("Mejournal".utf8)
+        let next = UpdateManifest(version: "1.0.10", build: 14, size: archive.count,
+                                  sha256: UpdateManifest.digest(archive))
+        check(next.isNewer(than: "1.0.9", build: 13), "numeric release order crosses ten")
+        check(!next.isNewer(than: "1.1.0", build: 13) && !next.isNewer(than: "1.0.10", build: 14)
+              && !next.isNewer(than: "1.0.9", build: 15), "no rollback or reinstall of the current build")
+        check((try? UpdateManifest.read(JSONEncoder().encode(next))) == nil, "unsigned updates are rejected")
+        check((try? next.verify(archive)) != nil && (try? next.verify(Data("mejournal".utf8))) == nil
+              && (try? next.verify(archive.dropLast())) == nil, "detect altered or truncated archives")
     }
 
     private static func feedback() {

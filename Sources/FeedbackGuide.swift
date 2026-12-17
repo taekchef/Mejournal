@@ -1,4 +1,3 @@
-import AVFoundation
 import AppKit
 
 /// The word itself is part of the letter. Only its highlight is drawn here.
@@ -17,36 +16,12 @@ final class FeedbackWord: PlainButton {
     }
 }
 
-private final class MovieView: HoverView {
-    let video = AVPlayerLayer()
-    var replay: (() -> Void)?
-    override init(frame: NSRect) {
-        super.init(frame: frame)
-        wantsLayer = true
-        video.videoGravity = .resizeAspect
-        layer?.addSublayer(video)
-    }
-    required init?(coder: NSCoder) { fatalError() }
-    override func layout() {
-        super.layout()
-        video.frame = bounds.insetBy(dx: 1, dy: 1)
-    }
-    override func draw(_ dirtyRect: NSRect) {
-        Draw.frame(bounds, color: Theme.line, scale: window?.backingScaleFactor ?? 2)
-    }
-    override func mouseDown(with event: NSEvent) { replay?() }
-    override func resetCursorRects() { addCursorRect(bounds, cursor: .pointingHand) }
-}
-
 final class FeedbackGuide {
     private let word: FeedbackWord
-    private let surface = MovieView(frame: NSRect(x: 0, y: 0, width: 410, height: 291))
+    private let surface = FeedbackDemoView(frame: NSRect(x: 0, y: 0, width: 410, height: 291))
     private var pending: Timer?
-    private var source: URL?
     private(set) var panel: NSPanel?
     var visible: Bool { panel?.isVisible == true }
-    var ready: Bool { surface.video.isReadyForDisplay }
-    var playhead: Double { surface.video.player?.currentTime().seconds ?? 0 }
 
     init(anchor: FeedbackWord) {
         word = anchor
@@ -80,9 +55,6 @@ final class FeedbackGuide {
     private func show(manual: Bool) {
         pending?.invalidate()
         guard let window = word.window, window.isVisible, window.isKeyWindow else { return }
-        let dark = window.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        let name = dark ? "guide-dark" : "guide-light"
-        guard let url = Bundle.main.url(forResource: name, withExtension: "mp4") else { return }
         if panel == nil {
             let p = NSPanel(
                 contentRect: surface.frame, styleMask: [.borderless, .nonactivatingPanel],
@@ -96,13 +68,6 @@ final class FeedbackGuide {
             panel = p
         }
         guard let panel else { return }
-        if source != url {
-            let player = AVPlayer(url: url)
-            player.isMuted = true
-            player.actionAtItemEnd = .pause
-            surface.video.player = player
-            source = url
-        }
         if !visible {
             panel.appearance = window.effectiveAppearance
             place(panel, beside: window)
@@ -111,12 +76,7 @@ final class FeedbackGuide {
         }
         word.active = true
         let still = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion && !manual
-        let player = surface.video.player
-        player?.pause()
-        player?.seek(
-            to: CMTime(seconds: still ? 5 : 0, preferredTimescale: 600),
-            toleranceBefore: .zero, toleranceAfter: .zero)
-        if !still { player?.play() }
+        surface.play(still: still)
     }
 
     func reposition() {
@@ -158,12 +118,13 @@ final class FeedbackGuide {
     func hide() {
         pending?.invalidate()
         word.active = false
-        surface.video.player?.pause()
+        surface.stop()
         if let p = panel {
             p.parent?.removeChildWindow(p)
             p.orderOut(nil)
         }
         surface.isHovering = false
         pending?.invalidate()
+        pending = nil
     }
 }

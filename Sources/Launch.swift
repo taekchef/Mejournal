@@ -25,10 +25,12 @@ enum Launch {
     }
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var journal: Journal!
     private let icons = IconPicker()
     private lazy var settings = SettingsWindow(picker: icons)
+    let updates = Updates()
     private var welcome: LetterWindow?
     private static let didStart = "MejournalDidStartWriting"
 
@@ -69,6 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             journal.page.cacheDisplay(in: journal.page.bounds, to: bitmap)
             return
         }
+        updates.start(journal)
         // The system brings a normally launched app to the front by itself; one asked to open in
         // the background stays there.
         if UserDefaults.standard.bool(forKey: Self.didStart) {
@@ -79,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func openLetter(_ sender: Any?) {
+        guard !updates.restarting else { return }
         if welcome == nil {
             let letter = LetterWindow()
             letter.onWrite = { [weak self] in self?.startWriting() }
@@ -102,11 +106,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func openSettings(_ sender: Any?) {
+        guard !updates.restarting else { return }
         welcome?.guide.hide()
+        updates.feedback = settings
         settings.present()
     }
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if updates.restarting { return .terminateCancel }
         journal.flush()
         return .terminateNow
     }
@@ -117,6 +124,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Clicking the Dock icon brings the page back after its window was closed.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        guard !updates.restarting else { return false }
         if let letter = welcome, letter.window.isVisible {
             letter.window.makeKeyAndOrderFront(nil)
         } else {
@@ -141,6 +149,7 @@ enum MenuBar {
         return item
     }
 
+    @MainActor
     static func build(for journal: Journal, delegate: AppDelegate) -> NSMenu {
         let main = NSMenu()
 
@@ -148,6 +157,8 @@ enum MenuBar {
         app.addItem(item("关于 Mejournal", "", [.command], #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
         app.addItem(item("设置…", ",", [.command], #selector(AppDelegate.openSettings(_:)), target: delegate))
         app.addItem(item("欢迎信…", "", [], #selector(AppDelegate.openLetter(_:)), target: delegate))
+        app.addItem(.separator())
+        delegate.updates.addItems(to: app)
         app.addItem(.separator())
         let services = NSMenu(title: "服务")
         let servicesItem = submenu("服务", services)

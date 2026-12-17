@@ -4,7 +4,7 @@
 
 改自 linzifeng 的 MyJournal。
 
-[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip) · [v1.0.8 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.8)
+[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.zip) · [v1.0.9 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.9)
 
 ![页面](Screenshots/page.png)
 
@@ -67,11 +67,16 @@
 
 需要 macOS 12 或更新，Apple 芯片。从[官网](https://taekchef.github.io/Mejournal/)下载，或者在 [Releases](https://github.com/taekchef/Mejournal/releases) 里取 `Mejournal-macOS.zip`。
 
-如果正在使用旧版，先退出 Mejournal。解压后，把 Mejournal 拖进「应用程序」。此版本未经过 Apple 公证。如果首次打开时被系统拦下，请先确认安装包来自本项目的 GitHub 发布页，再到「系统设置 › 隐私与安全性」点「仍要打开」。或者在终端运行一次：
+从 v1.0.8 或更早版本升级，需要先手动安装这一次。退出 Mejournal，解压后把新版拖进「应用程序」，替换原来的应用。此版本未经过 Apple 公证。如果系统阻止打开，请先核对下载来源，再参阅 [Apple 的说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
 
-```sh
-xattr -dr com.apple.quarantine /Applications/Mejournal.app
-```
+## 更新
+
+从 v1.0.9 起，Mejournal 默认每天在后台检查一次更新。发现新版时，日记窗口右上角会出现版本号。点击「更新至 … 并重启」才会下载。下载期间可以继续写，等你写完再点「重启以完成更新」。批注和反馈草稿未处理、日记无法保存时，应用会暂缓重启。
+
+- 想立即检查，在菜单栏点「Mejournal → 检查更新…」。
+- 想关闭后台检查，取消勾选「Mejournal → 自动检查更新」。随时可以手动检查。
+
+检查时只读取官网的[版本清单](https://taekchef.github.io/Mejournal/update.json)，不上传日记、图片或反馈。安装包来自本项目的 GitHub Releases。应用会验证清单签名和安装包的 SHA-256，解压后再核对应用标识、版本和代码签名。
 
 ## 自己编译
 
@@ -88,9 +93,20 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 官网由 GitHub Pages 从 `docs/` 发布，`site.js` 控制首页图标收进玻璃栏的动效。
 
+### 发布应用内更新
+
+发布者需同时递增 `tools/build.sh` 中的版本号和构建号。将构建好的应用打包，再用原来的发布私钥生成签名清单。
+
+```sh
+ditto -c -k --keepParent --norsrc build/Mejournal.app build/Mejournal-macOS.zip
+tools/sign-update.sh build/Mejournal-macOS.zip
+```
+
+将同一份 ZIP 上传至对应版本标签（如 `v1.0.9`）的 GitHub Release，随官网提交 `docs/update.json`。签名工具会比对应用内置的公钥。私钥只保存在发布机上，请单独加密备份。丢失原私钥后，已安装的应用无法验证用新密钥签名的更新。
+
 ## 它有多轻
 
-v1.0.8 的安装包约 5.6 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.14 秒，物理内存占用中位数为 21 MB。
+v1.0.9 的安装包约 2.4 MB，比 v1.0.8 缩小约 56%。欢迎信的反馈演示改为现场绘制，保留了六款图标。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.22 秒，物理内存占用中位数为 22 MB。
 
 ## 和 MyJournal 的关系
 
