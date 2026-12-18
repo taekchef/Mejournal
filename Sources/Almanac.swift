@@ -8,7 +8,7 @@ import AppKit
 final class Almanac {
     enum Level { case days, months, years }
 
-    fileprivate static let weekdays = ["一", "二", "三", "四", "五", "六", "日"]
+    fileprivate static let weekdays = LocalizedDate.gridWeekdays
     static let weekdayRow: CGFloat = 28
 
     let grid = AlmanacGrid()
@@ -164,16 +164,16 @@ final class Almanac {
         switch level {
         case .days:
             title.text = month.title
-            previous.label = "上一个月"
-            next.label = "下一个月"
+            previous.label = tr("prevMonth")
+            next.label = tr("nextMonth")
         case .months:
-            title.text = "\(month.year)年"
-            previous.label = "上一年"
-            next.label = "下一年"
+            title.text = Day(year: month.year, month: 1, day: 1).yearTitle
+            previous.label = tr("prevYear")
+            next.label = tr("nextYear")
         case .years:
             title.text = "\(decade) – \(decade + 9)"
-            previous.label = "往前十年"
-            next.label = "往后十年"
+            previous.label = tr("prevDecade")
+            next.label = tr("nextDecade")
         }
         previous.isEnabled = canStepBack
         next.isEnabled = canStepForward
@@ -247,7 +247,7 @@ final class Almanac {
             let day = dayAt(index)!
             return (String(day.day), day == today)
         case .months:
-            return ("\(index + 1)月", month.year == today.year && index + 1 == today.month)
+            return (LocalizedDate.shortMonths[index], month.year == today.year && index + 1 == today.month)
         case .years:
             return (String(decade + index), decade + index == today.year)
         }

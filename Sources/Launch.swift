@@ -5,6 +5,7 @@ enum LaunchClock {
     static var start = Date()
 }
 
+#if !SITE_SHOTS
 @main
 enum Launch {
     static func main() {
@@ -24,6 +25,8 @@ enum Launch {
         application.run()
     }
 }
+
+#endif
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -154,56 +157,56 @@ enum MenuBar {
         let main = NSMenu()
 
         let app = NSMenu(title: "Mejournal")
-        app.addItem(item("关于 Mejournal", "", [.command], #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
-        app.addItem(item("设置…", ",", [.command], #selector(AppDelegate.openSettings(_:)), target: delegate))
-        app.addItem(item("欢迎信…", "", [], #selector(AppDelegate.openLetter(_:)), target: delegate))
+        app.addItem(item(tr("about"), "", [.command], #selector(NSApplication.orderFrontStandardAboutPanel(_:))))
+        app.addItem(item(tr("settingsMenu"), ",", [.command], #selector(AppDelegate.openSettings(_:)), target: delegate))
+        app.addItem(item(tr("letterMenu"), "", [], #selector(AppDelegate.openLetter(_:)), target: delegate))
         app.addItem(.separator())
         delegate.updates.addItems(to: app)
         app.addItem(.separator())
-        let services = NSMenu(title: "服务")
-        let servicesItem = submenu("服务", services)
+        let services = NSMenu(title: tr("services"))
+        let servicesItem = submenu(tr("services"), services)
         app.addItem(servicesItem)
         NSApp.servicesMenu = services
         app.addItem(.separator())
-        app.addItem(item("隐藏 Mejournal", "h", [.command], #selector(NSApplication.hide(_:))))
-        app.addItem(item("隐藏其他", "h", [.command, .option], #selector(NSApplication.hideOtherApplications(_:))))
-        app.addItem(item("显示全部", "", [.command], #selector(NSApplication.unhideAllApplications(_:))))
+        app.addItem(item(tr("hide"), "h", [.command], #selector(NSApplication.hide(_:))))
+        app.addItem(item(tr("hideOthers"), "h", [.command, .option], #selector(NSApplication.hideOtherApplications(_:))))
+        app.addItem(item(tr("showAll"), "", [.command], #selector(NSApplication.unhideAllApplications(_:))))
         app.addItem(.separator())
-        app.addItem(item("退出 Mejournal", "q", [.command], #selector(NSApplication.terminate(_:))))
+        app.addItem(item(tr("quit"), "q", [.command], #selector(NSApplication.terminate(_:))))
         main.addItem(submenu("Mejournal", app))
 
-        let edit = NSMenu(title: "编辑")
-        edit.addItem(item("撤销", "z", [.command], Selector(("undo:"))))
-        edit.addItem(item("重做", "z", [.command, .shift], Selector(("redo:"))))
+        let edit = NSMenu(title: tr("edit"))
+        edit.addItem(item(tr("undo"), "z", [.command], Selector(("undo:"))))
+        edit.addItem(item(tr("redo"), "z", [.command, .shift], Selector(("redo:"))))
         edit.addItem(.separator())
-        edit.addItem(item("剪切", "x", [.command], #selector(NSText.cut(_:))))
-        edit.addItem(item("拷贝", "c", [.command], #selector(NSText.copy(_:))))
-        edit.addItem(item("粘贴", "v", [.command], #selector(NSText.paste(_:))))
-        edit.addItem(item("全选", "a", [.command], #selector(NSText.selectAll(_:))))
+        edit.addItem(item(tr("cut"), "x", [.command], #selector(NSText.cut(_:))))
+        edit.addItem(item(tr("copy"), "c", [.command], #selector(NSText.copy(_:))))
+        edit.addItem(item(tr("paste"), "v", [.command], #selector(NSText.paste(_:))))
+        edit.addItem(item(tr("selectAll"), "a", [.command], #selector(NSText.selectAll(_:))))
         edit.addItem(.separator())
-        edit.addItem(item("搜索…", "f", [.command], #selector(Journal.findMenu(_:)), target: journal))
-        edit.addItem(item("下一处", "g", [.command], #selector(Journal.findNextMenu(_:)), target: journal))
-        edit.addItem(item("上一处", "g", [.command, .shift], #selector(Journal.findPreviousMenu(_:)), target: journal))
+        edit.addItem(item(tr("findMenu"), "f", [.command], #selector(Journal.findMenu(_:)), target: journal))
+        edit.addItem(item(tr("nextHit"), "g", [.command], #selector(Journal.findNextMenu(_:)), target: journal))
+        edit.addItem(item(tr("prevHit"), "g", [.command, .shift], #selector(Journal.findPreviousMenu(_:)), target: journal))
         edit.addItem(.separator())
-        edit.addItem(item("插入图片…", "", [.command], #selector(Journal.insertPictureMenu(_:)), target: journal))
-        main.addItem(submenu("编辑", edit))
+        edit.addItem(item(tr("insert"), "", [.command], #selector(Journal.insertPictureMenu(_:)), target: journal))
+        main.addItem(submenu(tr("edit"), edit))
 
-        let format = NSMenu(title: "格式")
-        format.addItem(item("加粗", "b", [.command], #selector(Journal.boldMenu(_:)), target: journal))
-        format.addItem(item("斜体", "i", [.command], #selector(Journal.italicMenu(_:)), target: journal))
-        format.addItem(item("下划线", "u", [.command], #selector(Journal.underlineMenu(_:)), target: journal))
-        format.addItem(item("删除线", "", [.command], #selector(Journal.strikeMenu(_:)), target: journal))
+        let format = NSMenu(title: tr("format"))
+        format.addItem(item(tr("bold"), "b", [.command], #selector(Journal.boldMenu(_:)), target: journal))
+        format.addItem(item(tr("italic"), "i", [.command], #selector(Journal.italicMenu(_:)), target: journal))
+        format.addItem(item(tr("underline"), "u", [.command], #selector(Journal.underlineMenu(_:)), target: journal))
+        format.addItem(item(tr("strike"), "", [.command], #selector(Journal.strikeMenu(_:)), target: journal))
         format.addItem(.separator())
-        format.addItem(item("墨黑", "", [.command], #selector(Journal.inkMenu(_:)), target: journal))
-        format.addItem(item("丹红", "", [.command], #selector(Journal.redInkMenu(_:)), target: journal))
-        main.addItem(submenu("格式", format))
+        format.addItem(item(tr("black"), "", [.command], #selector(Journal.inkMenu(_:)), target: journal))
+        format.addItem(item(tr("red"), "", [.command], #selector(Journal.redInkMenu(_:)), target: journal))
+        main.addItem(submenu(tr("format"), format))
 
-        let diary = NSMenu(title: "日记")
-        diary.addItem(item("回到今天", "t", [.command], #selector(Journal.showTodayMenu(_:)), target: journal))
-        diary.addItem(item("前一天", "[", [.command], #selector(Journal.dayBeforeMenu(_:)), target: journal))
-        diary.addItem(item("后一天", "]", [.command], #selector(Journal.dayAfterMenu(_:)), target: journal))
-        diary.addItem(item("选择日期…", "d", [.command], #selector(Journal.calendarMenu(_:)), target: journal))
-        main.addItem(submenu("日记", diary))
+        let diary = NSMenu(title: tr("journal"))
+        diary.addItem(item(tr("today"), "t", [.command], #selector(Journal.showTodayMenu(_:)), target: journal))
+        diary.addItem(item(tr("prevDay"), "[", [.command], #selector(Journal.dayBeforeMenu(_:)), target: journal))
+        diary.addItem(item(tr("nextDay"), "]", [.command], #selector(Journal.dayAfterMenu(_:)), target: journal))
+        diary.addItem(item(tr("pickDay"), "d", [.command], #selector(Journal.calendarMenu(_:)), target: journal))
+        main.addItem(submenu(tr("journal"), diary))
         return main
     }
 }

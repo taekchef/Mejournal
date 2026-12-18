@@ -134,7 +134,7 @@ extension Journal: NSTextFieldDelegate {
             case .month(let month):
                 rows.append(scope(month.title, to: .month(month)))
             case .year(let year):
-                rows.append(scope("\(year)年", to: .year(year)))
+                rows.append(scope(Day(year: year, month: 1, day: 1).yearTitle, to: .year(year)))
             case .day, .date, .dayNumber, .weekday:
                 let days = candidate.days(today: today, written: written)
                 found.append((days.first ?? Day(year: 1, month: 1, day: 1), days))
@@ -150,7 +150,7 @@ extension Journal: NSTextFieldDelegate {
         for match in matches where !rows.contains(where: { $0.target == .day(match.day) }) {
             rows.append(dayRow(match.day, in: documents))
         }
-        sheet.resultsList.message = rows.isEmpty ? "没有找到「\(words)」" : ""
+        sheet.resultsList.message = rows.isEmpty ? tr("noResults", words) : ""
         return rows
     }
 
@@ -161,9 +161,9 @@ extension Journal: NSTextFieldDelegate {
     /// A day, and the words on it around the first hit. A day with nothing on it yet says what an
     /// empty page says; a day that has not come yet says nothing at all.
     private func dayRow(_ day: Day, in documents: [Document]) -> ResultsList.Row {
-        let name = day.year == today.year ? "\(day.month)月\(day.day)日" : "\(day.year)年\(day.month)月\(day.day)日"
+        let name = day.year == today.year ? day.previewTitle : day.title
         let tint = day > today ? Theme.muted.withAlphaComponent(0.55) : Theme.muted
-        let caption = Draw.text("\(name)  \(day.weekdayName)", size: 11, color: tint, kern: Face.kern(0.09, of: 11))
+        let caption = Draw.text(name, size: 11, color: tint, kern: Face.kern(0.09, of: 11))
         guard let document = documents.first(where: { $0.day == day }) else {
             return ResultsList.Row(target: .day(day), caption: caption,
                                    detail: day > today ? NSAttributedString(string: "") : Draw.text(SheetView.idleWords(for: day, today: today), size: 14, color: Theme.faint))

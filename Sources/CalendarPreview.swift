@@ -53,11 +53,11 @@ final class CalendarPreview: NSView {
                 self.request = nil
                 guard let selection, let first = excerpts.first?.0 else { self.dismiss(); return }
                 switch selection.level {
-                case .days: self.heading = first.shortTitle() + "　" + first.weekdayName
-                case .months: self.heading = "\(first.month)月"
-                case .years: self.heading = "\(first.year)年"
+                case .days: self.heading = first.previewTitle
+                case .months: self.heading = LocalizedDate.monthNames[first.month - 1]
+                case .years: self.heading = first.yearTitle
                 }
-                self.count = selection.level == .days ? "" : "\(selection.count) 篇日记"
+                self.count = selection.level == .days ? "" : tr("entryCount", String(selection.count))
                 self.rows.forEach { $0.removeFromSuperview() }
                 self.rows = excerpts.map { day, text in
                     let row = Row(day: day, text: text, level: selection.level)
@@ -83,10 +83,10 @@ final class CalendarPreview: NSView {
             return nil
         }
         if let text = paragraph(RichText.plainText(entry.body)) {
-            return text.replacingOccurrences(of: RichText.objectReplacement, with: "〔图片〕")
+            return text.replacingOccurrences(of: RichText.objectReplacement, with: tr("picture"))
         }
         for note in entry.notes {
-            if let text = paragraph(note.text) { return "批注 · " + text }
+            if let text = paragraph(note.text) { return tr("note") + " · " + text }
         }
         return nil
     }
@@ -192,7 +192,7 @@ final class CalendarPreview: NSView {
         private var limit = 0
         private var spacing: CGFloat = 0
         private var center: CGFloat = 0
-        private var inset: CGFloat { level == .days ? 0 : 74 }
+        private var inset: CGFloat { level == .days ? 0 : 82 }
 
         init(day: Day, text: String, level: Almanac.Level) {
             self.day = day
@@ -216,7 +216,7 @@ final class CalendarPreview: NSView {
             needsDisplay = true
         }
 
-        override func accessibilityLabel() -> String? { "打开\(day.title)，\(lines.joined())" }
+        override func accessibilityLabel() -> String? { tr("openEntry", day.title, lines.joined()) }
         override func accessibilityPerformPress() -> Bool { action?(); return true }
         override func resetCursorRects() { addCursorRect(bounds, cursor: .pointingHand) }
         override func mouseDown(with event: NSEvent) { action?() }
@@ -224,10 +224,10 @@ final class CalendarPreview: NSView {
         override func draw(_ dirtyRect: NSRect) {
             let label = isHovering ? Theme.accent : Theme.muted
             if level != .days {
-                let date = level == .years ? day.shortTitle() : "\(day.day)日"
+                let date = level == .years ? day.shortTitle() : LocalizedDate.day.string(from: day.noon)
                 Draw.draw(Draw.text(date, size: 12, color: label, kern: 0.2), leftAlignedAt: 0, centerY: center)
                 if level == .months {
-                    let weekday = "周" + Day.glyphs[day.weekday]
+                    let weekday = LocalizedDate.shortWeekdays[day.weekday - 1]
                     Draw.draw(Draw.text(weekday, size: 12, color: label, kern: 0.2), leftAlignedAt: 32, centerY: center)
                 }
             }

@@ -2,7 +2,10 @@ import AppKit
 
 enum MessageFace {
     static func body(_ size: CGFloat, medium: Bool = false) -> NSFont {
-        NSFont(name: medium ? "PingFangSC-Medium" : "PingFangSC-Regular", size: size)
+        if LocalizedDate.language != "zh-Hans" {
+            return NSFont.systemFont(ofSize: size, weight: medium ? .medium : .regular)
+        }
+        return NSFont(name: medium ? "PingFangSC-Medium" : "PingFangSC-Regular", size: size)
             ?? NSFont.systemFont(ofSize: size, weight: medium ? .medium : .regular)
     }
 }

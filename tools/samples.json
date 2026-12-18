@@ -1,0 +1,418 @@
+{
+  "zh-Hans": {
+    "region": "zh_CN",
+    "query": "海边",
+    "today": [
+      "早上被楼上的电钻吵醒，索性起来把攒了一周的碗洗了。阳光很好，晒到地板上的时候猫会跟着那块光斑挪位置，像在追一个很慢的球。",
+      "<strong>下午</strong>去了一趟菜市场，买了<span data-ink=\"red\">三斤橘子</span>。老板说今年的橘子甜，确实甜。",
+      "晚上想写点东西，坐下来又不知道写什么。就这样吧。"
+    ],
+    "yesterday": [
+      "下班路上去了海边。风比想象里大，外套被吹得啪啪响，只有我一个人站了半个小时。",
+      "回来的地铁上想明白一件事。不是工作太多，是我一直把不重要的事排在前面。"
+    ],
+    "notes": [
+      "现在回头看，那半个小时是这一周里最安静的时候。",
+      "这句话后来贴在了工位上。"
+    ],
+    "first": "下了整天的雨。在家把《海边的房间》看完了。",
+    "fourth": "陪妈妈复查，结果都好。",
+    "quarters": [
+      "门口那副春联，爸还是贴歪了。",
+      "妈妈寄来的枇杷，刚好装满一只碗。",
+      "夜里停了电，整栋楼的人都在阳台上。",
+      "大衣口袋里摸到一张去年的电影票。"
+    ],
+    "fifth": "楼下的面馆还开着，要了一碗牛肉面。"
+  },
+  "zh-Hant": {
+    "region": "zh_TW",
+    "query": "海邊",
+    "today": [
+      "早上被樓上的電鑽吵醒，索性起來把堆了一週的碗洗了。陽光很好，貓跟著地板上的光斑挪位置，像在追一顆很慢的球。",
+      "<strong>下午</strong>去了市場，買了<span data-ink=\"red\">一袋橘子</span>。老闆說今年的橘子很甜，真的很甜。",
+      "晚上想寫點東西，坐下來又不知道該寫什麼。就這樣吧。"
+    ],
+    "yesterday": [
+      "下班去了海邊。風比想像中大，外套被吹得啪啪響，我一個人站了半小時。",
+      "回家的捷運上想通了一件事。我總是先做那些不重要的事。"
+    ],
+    "notes": [
+      "回頭看，那半小時是這週最安靜的時候。",
+      "後來把這句話貼在了辦公桌上。"
+    ],
+    "first": "下了一整天的雨。在家看完了《海邊的房間》。",
+    "fourth": "陪媽媽回診，一切都好。",
+    "quarters": [
+      "門口那副春聯，爸還是貼歪了。",
+      "媽媽寄來的枇杷，剛好裝滿一碗。",
+      "夜裡停電，整棟樓的人都在陽台上。",
+      "大衣口袋裡摸到一張去年的電影票。"
+    ],
+    "fifth": "樓下的麵店還開著，點了一碗牛肉麵。"
+  },
+  "en": {
+    "region": "en_US",
+    "query": "sea",
+    "today": [
+      "The drill upstairs woke me early. I got up and washed a week’s worth of dishes. The cat kept moving across the floor with a patch of sun, as if chasing a very slow ball.",
+      "<strong>This afternoon</strong> I bought <span data-ink=\"red\">a bag of oranges</span> at the market. The grocer said they were sweet this year. He was right.",
+      "I sat down to write something tonight and forgot what it was. This will do."
+    ],
+    "yesterday": [
+      "I walked down to the sea after work. The wind tugged at my coat. I stood there for half an hour, all on my own.",
+      "On the train home I realised how often I put the least important things first."
+    ],
+    "notes": [
+      "That half hour was the quietest part of my week.",
+      "I put this sentence up above my desk."
+    ],
+    "first": "Rain all day. I finished reading The House by the sea.",
+    "fourth": "Mum’s checkup went well.",
+    "quarters": [
+      "Dad hung the picture crooked again.",
+      "The apricots Mum sent filled one bowl.",
+      "A power cut brought everyone out onto the balconies.",
+      "I found an old cinema ticket in my coat."
+    ],
+    "fifth": "The noodle shop was still open when I got home."
+  },
+  "ja": {
+    "region": "ja_JP",
+    "query": "海",
+    "today": [
+      "朝、上の階のドリルの音で目が覚めた。ついでに一週間分のお皿を洗った。猫が床の日だまりに合わせて少しずつ動く。ゆっくり転がるボールを追いかけるみたいに。",
+      "<strong>午後</strong>、市場で<span data-ink=\"red\">みかんをひと袋</span>買った。今年は甘いよ、とお店の人。ほんとうに甘かった。",
+      "夜、何か書こうと座ったら忘れてしまった。今日はここまで。"
+    ],
+    "yesterday": [
+      "仕事帰りに海まで歩いた。風に上着をはためかせながら、ひとりで三十分も立っていた。",
+      "帰りの電車で、いつも大事なことを後回しにしているのに気づいた。"
+    ],
+    "notes": [
+      "思えば、あの三十分が今週いちばん静かな時間だった。",
+      "この一文を机の前に貼った。"
+    ],
+    "first": "一日中雨。海辺の家の話を読み終えた。",
+    "fourth": "母の検査は異常なし。",
+    "quarters": [
+      "父が掛けた絵はまた傾いている。",
+      "母から届いたびわが器にぴったり収まった。",
+      "停電でみんなベランダに出てきた。",
+      "コートから去年の映画の半券が出てきた。"
+    ],
+    "fifth": "帰り道、まだ開いていた店でラーメンを食べた。"
+  },
+  "ko": {
+    "region": "ko_KR",
+    "query": "바다",
+    "today": [
+      "아침에 윗집 드릴 소리에 잠이 깼다. 일어난 김에 밀린 설거지를 했다. 고양이는 마룻바닥에 비친 햇살을 따라 조금씩 자리를 옮겼다. 아주 느린 공을 쫓듯이.",
+      "<strong>오후에는</strong> 시장에서 <span data-ink=\"red\">귤 한 봉지</span>를 샀다. 올해 귤이 달다더니 정말 달았다.",
+      "밤에 뭔가 쓰려고 앉았는데 잊어버렸다. 오늘은 여기까지."
+    ],
+    "yesterday": [
+      "퇴근길에 바다를 보러 갔다. 바람에 옷자락이 펄럭였다. 혼자서 삼십 분이나 서 있었다.",
+      "돌아오는 전철에서 늘 덜 중요한 일부터 해 왔다는 걸 깨달았다."
+    ],
+    "notes": [
+      "돌이켜 보니 그 삼십 분이 이번 주에 제일 고요했다.",
+      "이 문장을 책상 앞에 붙여 뒀다."
+    ],
+    "first": "하루 종일 비가 왔다. 바다가 나오는 소설을 다 읽었다.",
+    "fourth": "엄마의 검사 결과가 좋았다.",
+    "quarters": [
+      "아버지가 건 그림이 또 기울었다.",
+      "엄마가 보낸 과일이 한 그릇 가득 찼다.",
+      "정전이 되자 다들 베란다로 나왔다.",
+      "코트 주머니에서 작년 영화 표를 찾았다."
+    ],
+    "fifth": "집 앞 국숫집이 아직 열려 있었다."
+  },
+  "de": {
+    "region": "de_DE",
+    "query": "Meer",
+    "today": [
+      "Die Bohrmaschine über mir hat mich geweckt. Da habe ich gleich den Abwasch der ganzen Woche erledigt. Die Katze rückte mit dem Sonnenfleck auf dem Boden weiter, als jagte sie einen sehr langsamen Ball.",
+      "<strong>Am Nachmittag</strong> kaufte ich <span data-ink=\"red\">ein Netz Orangen</span> auf dem Markt. Dieses Jahr seien sie süß, sagte der Händler. Stimmt.",
+      "Heute Abend wollte ich etwas schreiben. Jetzt fällt es mir nicht mehr ein."
+    ],
+    "yesterday": [
+      "Nach der Arbeit ging ich ans Meer. Der Wind zerrte an meiner Jacke. Eine halbe Stunde stand ich ganz allein da.",
+      "Auf der Rückfahrt fiel mir auf, wie oft ich das Unwichtigste zuerst erledige."
+    ],
+    "notes": [
+      "Das war die ruhigste halbe Stunde der Woche.",
+      "Der Satz hängt jetzt über meinem Schreibtisch."
+    ],
+    "first": "Den ganzen Tag Regen. Das Buch über das Haus am Meer ist ausgelesen.",
+    "fourth": "Bei Mamas Untersuchung war alles in Ordnung.",
+    "quarters": [
+      "Papa hat das Bild wieder schief aufgehängt.",
+      "Die Aprikosen füllten genau eine Schale.",
+      "Beim Stromausfall standen alle auf dem Balkon.",
+      "Im Mantel steckte eine alte Kinokarte."
+    ],
+    "fifth": "Der Nudelladen hatte noch offen."
+  },
+  "es": {
+    "region": "es_ES",
+    "query": "mar",
+    "today": [
+      "El taladro del vecino me despertó temprano. Aproveché para lavar los platos de toda la semana. El gato seguía una mancha de sol por el suelo, como si persiguiera una pelota muy lenta.",
+      "<strong>Por la tarde</strong> compré <span data-ink=\"red\">una bolsa de naranjas</span> en el mercado. El frutero dijo que este año estaban dulces. Tenía razón.",
+      "Me senté a escribir y olvidé qué iba a decir. Por hoy basta."
+    ],
+    "yesterday": [
+      "Después del trabajo bajé al mar. El viento me sacudía el abrigo. Me quedé allí media hora a solas.",
+      "En el metro me di cuenta de que siempre empiezo por lo menos importante."
+    ],
+    "notes": [
+      "Fue la media hora más tranquila de la semana.",
+      "Ahora tengo esta frase sobre el escritorio."
+    ],
+    "first": "Llovió todo el día. Terminé el libro sobre la casa junto al mar.",
+    "fourth": "La revisión de mamá salió bien.",
+    "quarters": [
+      "Papá volvió a colgar el cuadro torcido.",
+      "Los albaricoques llenaron un cuenco.",
+      "Se fue la luz y todos salieron al balcón.",
+      "Encontré una vieja entrada de cine en el abrigo."
+    ],
+    "fifth": "La tienda de fideos seguía abierta."
+  },
+  "fr": {
+    "region": "fr_FR",
+    "query": "mer",
+    "today": [
+      "La perceuse du voisin m’a réveillé tôt. J’en ai profité pour faire la vaisselle de la semaine. Le chat suivait une tache de soleil sur le parquet, comme une balle qui roule au ralenti.",
+      "<strong>Cet après-midi</strong>, j’ai acheté <span data-ink=\"red\">un filet d’oranges</span> au marché. Le marchand les disait sucrées cette année. Il avait raison.",
+      "Ce soir, j’ai oublié ce que je voulais écrire. Ce sera tout."
+    ],
+    "yesterday": [
+      "Après le travail, j’ai marché jusqu’à la mer. Le vent secouait mon manteau. Je suis resté seul une demi-heure.",
+      "Dans le métro, j’ai compris que je commençais toujours par le moins important."
+    ],
+    "notes": [
+      "La demi-heure la plus calme de la semaine.",
+      "J’ai affiché cette phrase au-dessus du bureau."
+    ],
+    "first": "Pluie toute la journée. J’ai fini le roman sur la maison au bord de la mer.",
+    "fourth": "Le bilan de maman est bon.",
+    "quarters": [
+      "Papa a encore accroché le tableau de travers.",
+      "Les abricots ont rempli un bol.",
+      "La panne de courant a fait sortir tout le monde sur les balcons.",
+      "Un vieux ticket de cinéma dans mon manteau."
+    ],
+    "fifth": "Le restaurant était encore ouvert à mon retour."
+  },
+  "it": {
+    "region": "it_IT",
+    "query": "mare",
+    "today": [
+      "Mi ha svegliato il trapano del piano di sopra. Ne ho approfittato per lavare i piatti della settimana. Il gatto seguiva una chiazza di sole sul pavimento come una palla lentissima.",
+      "<strong>Nel pomeriggio</strong> ho comprato <span data-ink=\"red\">un sacchetto di arance</span> al mercato. Il fruttivendolo diceva che quest’anno erano dolci. Aveva ragione.",
+      "Stasera ho dimenticato cosa volevo scrivere. Per oggi basta così."
+    ],
+    "yesterday": [
+      "Dopo il lavoro sono andato al mare. Il vento mi scuoteva il cappotto. Sono rimasto lì da solo per mezz’ora.",
+      "In treno ho capito che inizio sempre dalle cose meno importanti."
+    ],
+    "notes": [
+      "La mezz’ora più tranquilla della settimana.",
+      "Ora la frase è sopra la scrivania."
+    ],
+    "first": "Pioggia tutto il giorno. Ho finito il libro sulla casa al mare.",
+    "fourth": "La visita della mamma è andata bene.",
+    "quarters": [
+      "Papà ha appeso di nuovo il quadro storto.",
+      "Le albicocche hanno riempito una ciotola.",
+      "È mancata la luce e siamo usciti tutti sul balcone.",
+      "Ho trovato un vecchio biglietto del cinema nella tasca."
+    ],
+    "fifth": "Il ristorante era ancora aperto."
+  },
+  "nl": {
+    "region": "nl_NL",
+    "query": "zee",
+    "today": [
+      "Ik werd wakker van de boor van de bovenbuurman en deed de afwas van de hele week. De kat schoof met een zonnevlek over de vloer mee, alsof hij achter een heel trage bal aan zat.",
+      "<strong>Vanmiddag</strong> kocht ik <span data-ink=\"red\">een net sinaasappels</span> op de markt. Ze waren zoet dit jaar, zei de groenteboer. Hij had gelijk.",
+      "Ik ging zitten om iets te schrijven en vergat wat. Genoeg voor vandaag."
+    ],
+    "yesterday": [
+      "Na het werk liep ik naar zee. De wind rukte aan mijn jas. Ik stond er een halfuur in mijn eentje.",
+      "In de trein bedacht ik dat ik altijd eerst de minst belangrijke dingen doe."
+    ],
+    "notes": [
+      "Het rustigste halfuur van de week.",
+      "Die zin hangt nu boven mijn bureau."
+    ],
+    "first": "De hele dag regen. Ik las het boek over het huis aan zee uit.",
+    "fourth": "De controle van mam ging goed.",
+    "quarters": [
+      "Pap heeft de lijst weer scheef opgehangen.",
+      "De abrikozen vulden precies één kom.",
+      "Toen de stroom uitviel, stond iedereen op het balkon.",
+      "Ik vond een oud bioscoopkaartje in mijn jas."
+    ],
+    "fifth": "De noedelbar was nog open."
+  },
+  "pt-BR": {
+    "region": "pt_BR",
+    "query": "mar",
+    "today": [
+      "A furadeira do vizinho me acordou cedo. Aproveitei para lavar a louça da semana. O gato seguia a mancha de sol no chão, como se corresse atrás de uma bola bem lenta.",
+      "<strong>À tarde</strong> comprei <span data-ink=\"red\">um saco de laranjas</span> na feira. O feirante disse que estavam doces este ano. Tinha razão.",
+      "Sentei para escrever e esqueci o que ia dizer. Por hoje é só."
+    ],
+    "yesterday": [
+      "Depois do trabalho fui ver o mar. O vento sacudia meu casaco. Fiquei ali meia hora, sem ninguém por perto.",
+      "No metrô percebi que sempre começo pelas coisas menos importantes."
+    ],
+    "notes": [
+      "Foi a meia hora mais tranquila da semana.",
+      "Colei a frase acima da escrivaninha."
+    ],
+    "first": "Choveu o dia inteiro. Terminei o livro sobre a casa à beira-mar.",
+    "fourth": "Deu tudo certo na consulta da mãe.",
+    "quarters": [
+      "Papai pendurou o quadro torto de novo.",
+      "As frutas encheram uma tigela.",
+      "Faltou luz e todos foram para a varanda.",
+      "Achei um ingresso de cinema no bolso do casaco."
+    ],
+    "fifth": "O restaurante ainda estava aberto."
+  },
+  "ru": {
+    "region": "ru_RU",
+    "query": "море",
+    "today": [
+      "Утром меня разбудила дрель у соседей. Заодно перемыл посуду за всю неделю. Кот двигался за солнечным пятном по полу, будто ловил очень медленный мяч.",
+      "<strong>Днём</strong> купил на рынке <span data-ink=\"red\">пакет апельсинов</span>. Продавец сказал, что в этом году они сладкие. И правда.",
+      "Сел писать и забыл о чём. На сегодня хватит."
+    ],
+    "yesterday": [
+      "После работы пошёл посмотреть на море. Ветер трепал пальто. Полчаса стоял там в одиночестве.",
+      "В метро понял, что всегда начинаю с самых неважных дел."
+    ],
+    "notes": [
+      "Самые тихие полчаса за всю неделю.",
+      "Эта фраза теперь висит над столом."
+    ],
+    "first": "Весь день дождь. Дочитал книгу про море.",
+    "fourth": "У мамы всё хорошо по результатам осмотра.",
+    "quarters": [
+      "Папа опять повесил картину криво.",
+      "Абрикосы как раз уместились в миске.",
+      "Выключили свет, и все вышли на балконы.",
+      "В кармане пальто нашёл старый билет в кино."
+    ],
+    "fifth": "Лапшичная ещё работала."
+  },
+  "id": {
+    "region": "id_ID",
+    "query": "laut",
+    "today": [
+      "Aku terbangun oleh suara bor dari lantai atas. Sekalian saja kucuci piring yang menumpuk seminggu. Kucingku mengikuti bercak cahaya di lantai, seperti mengejar bola yang menggelinding pelan.",
+      "<strong>Sore tadi</strong> aku membeli <span data-ink=\"red\">sekantong jeruk</span> di pasar. Kata penjualnya, jeruk tahun ini manis. Ternyata benar.",
+      "Malam ini aku duduk untuk menulis dan lupa mau menulis apa. Cukup sekian."
+    ],
+    "yesterday": [
+      "Sepulang kerja aku berjalan ke tepi laut. Angin menarik jaketku. Aku berdiri sendirian di sana selama setengah jam.",
+      "Di kereta aku sadar betapa seringnya aku mendahulukan hal yang kurang penting."
+    ],
+    "notes": [
+      "Itu setengah jam paling tenang dalam minggu ini.",
+      "Kalimat ini kutempel di atas meja kerja."
+    ],
+    "first": "Hujan seharian. Aku selesai membaca buku tentang rumah di tepi laut.",
+    "fourth": "Hasil pemeriksaan Ibu baik.",
+    "quarters": [
+      "Ayah memasang lukisan itu miring lagi.",
+      "Buah kiriman Ibu mengisi satu mangkuk.",
+      "Saat listrik padam semua orang keluar ke balkon.",
+      "Kutemukan tiket bioskop lama di saku jaket."
+    ],
+    "fifth": "Warung mi masih buka."
+  },
+  "vi": {
+    "region": "vi_VN",
+    "query": "biển",
+    "today": [
+      "Sáng nay tiếng khoan trên tầng đánh thức mình. Tiện thể rửa luôn đống bát cả tuần. Con mèo cứ nhích theo vệt nắng trên sàn như đang đuổi theo một quả bóng lăn thật chậm.",
+      "<strong>Buổi chiều</strong> mình mua <span data-ink=\"red\">một túi quýt</span> ở chợ. Cô bán hàng bảo quýt năm nay ngọt. Đúng là ngọt thật.",
+      "Tối ngồi xuống định viết gì đó rồi lại quên. Hôm nay thế thôi."
+    ],
+    "yesterday": [
+      "Tan làm, mình đi bộ ra biển. Gió thổi áo khoác bay phần phật. Mình đứng đó một mình suốt nửa tiếng.",
+      "Trên tàu về nhà mình nhận ra mình hay làm những việc ít quan trọng nhất trước."
+    ],
+    "notes": [
+      "Nửa tiếng yên tĩnh nhất trong tuần.",
+      "Giờ câu này được dán trên bàn làm việc."
+    ],
+    "first": "Mưa cả ngày. Đọc xong cuốn sách về ngôi nhà bên biển.",
+    "fourth": "Kết quả khám của mẹ đều tốt.",
+    "quarters": [
+      "Bố lại treo tranh lệch rồi.",
+      "Quả mẹ gửi vừa đầy một bát.",
+      "Mất điện nên ai cũng ra ban công.",
+      "Tìm được vé xem phim cũ trong túi áo."
+    ],
+    "fifth": "Quán mì vẫn còn mở."
+  },
+  "tr": {
+    "region": "tr_TR",
+    "query": "deniz",
+    "today": [
+      "Üst kattan gelen matkap sesiyle erkenden uyandım. Kalkmışken bir haftalık bulaşığı yıkadım. Kedi yerdeki güneş lekesini çok yavaş yuvarlanan bir top gibi takip ediyordu.",
+      "<strong>Öğleden sonra</strong> pazardan <span data-ink=\"red\">bir torba mandalina</span> aldım. Satıcı bu yıl tatlı olduklarını söyledi. Haklıymış.",
+      "Akşam yazmak için oturdum ve ne yazacağımı unuttum. Bugünlük bu kadar."
+    ],
+    "yesterday": [
+      "İşten sonra deniz kıyısına yürüdüm. Rüzgâr montumu savuruyordu. Orada yarım saat tek başıma durdum.",
+      "Eve dönerken hep en önemsiz işleri öne aldığımı fark ettim."
+    ],
+    "notes": [
+      "Haftanın en sessiz yarım saatiydi.",
+      "Bu cümleyi masamın üstüne astım."
+    ],
+    "first": "Bütün gün yağmur yağdı. Kitaptaki deniz kıyısındaki eve veda ettim.",
+    "fourth": "Annemin sonuçları iyi çıktı.",
+    "quarters": [
+      "Babam tabloyu yine eğri asmış.",
+      "Kayısılar bir kâseyi tam doldurdu.",
+      "Elektrikler kesilince herkes balkona çıktı.",
+      "Cebimde eski bir sinema bileti buldum."
+    ],
+    "fifth": "Çorbacı hâlâ açıktı."
+  },
+  "pl": {
+    "region": "pl_PL",
+    "query": "morze",
+    "today": [
+      "Obudziła mnie wiertarka piętro wyżej. Skoro już wstałem, pozmywałem naczynia z całego tygodnia. Kot wędrował za plamką słońca na podłodze, jakby gonił bardzo powolną piłkę.",
+      "<strong>Po południu</strong> kupiłem na targu <span data-ink=\"red\">torbę mandarynek</span>. Sprzedawca mówił, że w tym roku są słodkie. Miał rację.",
+      "Wieczorem usiadłem do pisania i zapomniałem, co chciałem napisać. Na dziś wystarczy."
+    ],
+    "yesterday": [
+      "Po pracy poszedłem nad morze. Wiatr szarpał mi płaszcz. Stałem tam sam przez pół godziny.",
+      "W drodze do domu dotarło do mnie, że zaczynam zawsze od najmniej ważnych rzeczy."
+    ],
+    "notes": [
+      "Najspokojniejsze pół godziny tego tygodnia.",
+      "To zdanie wisi teraz nad biurkiem."
+    ],
+    "first": "Cały dzień padało. Skończyłem książkę o domu z widokiem na morze.",
+    "fourth": "Wyniki mamy są dobre.",
+    "quarters": [
+      "Tata znów krzywo powiesił obraz.",
+      "Morele wypełniły całą miskę.",
+      "Zgasło światło i wszyscy wyszli na balkony.",
+      "W kieszeni płaszcza znalazłem stary bilet do kina."
+    ],
+    "fifth": "Bar był jeszcze otwarty."
+  }
+}

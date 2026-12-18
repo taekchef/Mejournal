@@ -5,8 +5,8 @@ enum AppIcon: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .mark: return "飞页（默认）"
-        case .signature: return "飞页与字标"
+        case .mark: return tr("mark")
+        case .signature: return tr("signature")
         default: return rawValue
         }
     }
@@ -107,11 +107,11 @@ final class IconPicker: NSObject {
             content.addSubview(button)
             buttons.append(button)
         }
-        let caption = NSTextField(labelWithString: "打开 Mejournal 时，程序坞会显示所选图标。访达保持不变。")
+        let caption = NSTextField(wrappingLabelWithString: tr("dockInfo"))
         caption.font = .systemFont(ofSize: 12)
         caption.textColor = Theme.muted
         caption.alignment = .center
-        caption.frame = NSRect(x: 0, y: 6, width: 442, height: 18)
+        caption.frame = NSRect(x: 16, y: 0, width: 410, height: 30)
         content.addSubview(caption)
         refreshButtons()
     }

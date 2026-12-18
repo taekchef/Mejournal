@@ -58,8 +58,8 @@ private final class FeedbackDemo {
     private let tab: NSPoint
     private let windowOrigin = NSPoint(x: 97, y: 58)
     private let width: CGFloat = 636, height: CGFloat = 450
-    private let sample = "希望日历可以从周日开始。"
-    private let heading = "日历起始日"
+    private let sample = tr("demoText")
+    private let heading = tr("demoTitle")
     private var settings: NSImage?
     private var time: TimeInterval = 0
 
@@ -126,7 +126,7 @@ private final class FeedbackDemo {
             prefs.select(true)
             changed = true
         }
-        let titleCount = min(heading.count, max(0, Int(floor((t - 4.73) * 7.5)) + 1))
+        let titleCount = min(heading.count, max(0, Int(floor((t - 4.73) * Double(heading.count))) + 1))
         if prefs.titleField.stringValue.count != titleCount {
             prefs.titleField.stringValue = String(heading.prefix(titleCount))
             changed = true
@@ -140,7 +140,7 @@ private final class FeedbackDemo {
             changed = true
         }
         if crossed(7.50) {
-            prefs.list.choices.first(where: { $0.title == "日历" })?.selected = true
+            prefs.list.calendarChoice.selected = true
             prefs.list.onChange?()
             changed = true
         }
@@ -148,7 +148,7 @@ private final class FeedbackDemo {
             prefs.list.hide()
             changed = true
         }
-        let count = min(sample.count, max(0, Int(floor((t - 9.4) * 10)) + 1))
+        let count = min(sample.count, max(0, Int(floor((t - 9.4) * Double(sample.count) / 1.2)) + 1))
         if prefs.editor.string.count != count {
             prefs.editor.string = String(sample.prefix(count))
             prefs.editor.didChangeText()
@@ -227,31 +227,34 @@ private final class FeedbackDemo {
         var x: CGFloat = 143
         for m in (NSApp.mainMenu?.items ?? []).dropFirst() {
             line(m.title, x, 15, 14)
-            x += 56
+            x += ceil((m.title as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 14)]).width) + 22
         }
         var itemY: CGFloat = menuY + 7
         var hoverY: CGFloat = 0
         if open {
-            let panel = NSRect(x: 39, y: menuY, width: 212, height: menuHeight)
+            let panelWidth = menu.items.map { item in
+                ceil((item.title as NSString).size(withAttributes: [.font: NSFont.systemFont(ofSize: 14)]).width) + 76
+            }.max() ?? 212
+            let panel = NSRect(x: 39, y: menuY, width: panelWidth, height: menuHeight)
             shadow(panel, bg, 11, 13)
             for (i, item) in menu.items.enumerated() {
                 if item.isSeparatorItem {
-                    rect(NSRect(x: 55, y: itemY + 4, width: 179, height: 0.6), NSColor.separatorColor)
+                    rect(NSRect(x: 55, y: itemY + 4, width: panelWidth - 33, height: 0.6), NSColor.separatorColor)
                     itemY += 9
                     continue
                 }
                 let chosen = (i == selected && t >= 1.66 && !(2.16..<2.23).contains(t))
                 if chosen {
-                    rect(NSRect(x: 44, y: itemY, width: 202, height: 25), NSColor.selectedContentBackgroundColor, 6)
+                    rect(NSRect(x: 44, y: itemY, width: panelWidth - 10, height: 25), NSColor.selectedContentBackgroundColor, 6)
                 }
-                let color: NSColor = chosen ? .white : (item.title == "显示全部" ? .tertiaryLabelColor : .labelColor)
+                let color: NSColor = chosen ? .white : (item.action == #selector(NSApplication.unhideAllApplications(_:)) ? .tertiaryLabelColor : .labelColor)
                 if item.state == .on { line("✓", 44, itemY + 12.5, 12, true, color) }
                 line(item.title, 57, itemY + 12.5, 14, false, color)
-                if item.hasSubmenu { line("›", 229, itemY + 11, 18, true, color) }
+                if item.hasSubmenu { line("›", panel.maxX - 22, itemY + 11, 18, true, color) }
                 if !item.keyEquivalent.isEmpty {
                     let opt = item.keyEquivalentModifierMask.contains(.option)
                     line(
-                        (opt ? "⌥" : "") + "⌘" + item.keyEquivalent.uppercased(), opt ? 193 : 209, itemY + 12, 13,
+                        (opt ? "⌥" : "") + "⌘" + item.keyEquivalent.uppercased(), panel.maxX - (opt ? 58 : 42), itemY + 12, 13,
                         false, chosen ? .white : .secondaryLabelColor)
                 }
                 if i == selected { hoverY = itemY + 12.5 }
@@ -264,10 +267,11 @@ private final class FeedbackDemo {
             window(settings, at: NSPoint(x: windowOrigin.x, y: windowOrigin.y + 6 * (1 - f)), alpha: f)
             if t >= 3.86 && (t < 5.8 || t >= 275.0 / 30) && (t < 10.6 || Int(t * 2) % 2 == 0) {
                 let inTitle = t >= 4.5 && t < 175.0 / 30
-                let letters = inTitle ? prefs.titleField.stringValue.count : prefs.editor.string.count
+                let typed = inTitle ? prefs.titleField.stringValue : prefs.editor.string
+                let advance = (typed as NSString).size(withAttributes: [.font: MessageFace.body(15)]).width
                 rect(
                     NSRect(
-                        x: windowOrigin.x + 96 + CGFloat(letters) * 15, y: windowOrigin.y + (inTitle ? 94 : 193),
+                        x: windowOrigin.x + 96 + advance, y: windowOrigin.y + (inTitle ? 94 : 193),
                         width: 1.15, height: 19), Theme.accent)
             }
         }
@@ -287,10 +291,14 @@ private final class FeedbackDemo {
         func to(_ x: CGFloat, _ y: CGFloat, _ a: CGFloat, _ b: CGFloat, _ arc: CGFloat) {
             glide(NSPoint(x: x + windowOrigin.x, y: y + windowOrigin.y), a, b, arc)
         }
-        to(184, 158, 5.21, 5.77, 3)
-        to(379, 156, 5.98, 6.58, -7)
-        to(188, 221, 6.85, 7.42, 5)
-        to(382, 338, 7.63, 8.31, -10)
+        func clickTarget(_ button: NSButton, _ a: CGFloat, _ b: CGFloat, _ arc: CGFloat) {
+            let p = button.convert(NSPoint(x: button.bounds.midX, y: button.bounds.midY), to: nil)
+            to(p.x, prefs.window.frame.height - p.y, a, b, arc)
+        }
+        clickTarget(prefs.suggestion, 5.21, 5.77, 3)
+        clickTarget(prefs.related, 5.98, 6.58, -7)
+        clickTarget(prefs.list.calendarChoice, 6.85, 7.42, 5)
+        clickTarget(prefs.list.done, 7.63, 8.31, -10)
         to(179, 205, 8.51, 9.1, 9)
         to(318, 235, 9.28, 9.83, 8)
         let cursor: NSCursor = ((4.32..<5.41).contains(t) || t > 8.99) ? .iBeam : .arrow

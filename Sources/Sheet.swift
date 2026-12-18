@@ -13,10 +13,15 @@ final class DateButton: HoverView {
 
     private var rendered: NSAttributedString?
     // The steps stay under the pointer even when a month or day loses a digit.
-    private static let fullDateWidth = ceil(label("0000年00月00日  星期日").size().width)
+    private static let fullDateWidth: CGFloat = (1...12).flatMap { month in
+        (20...26).map { day in
+            let title = Day(year: 2000, month: month, day: day).title
+            return ceil(label(title).size().width)
+        }
+    }.max() ?? 0
 
     private static func label(_ text: String) -> NSAttributedString {
-        Draw.text(text, size: 12, color: Theme.muted, kern: Face.kern(0.09, of: 12))
+        Draw.text(text, size: 12, color: Theme.muted, kern: Face.kern(LocalizedDate.chinese ? 0.09 : 0.035, of: 12))
     }
 
     override var intrinsicContentSize: NSSize {
@@ -26,8 +31,7 @@ final class DateButton: HoverView {
 
     private var title: NSAttributedString {
         if let rendered = rendered { return rendered }
-        // A wider step before the weekday keeps it from crowding the date.
-        let made = Self.label(date.title.replacingOccurrences(of: " ", with: "  "))
+        let made = Self.label(date.title)
         rendered = made
         return made
     }
@@ -45,7 +49,7 @@ final class DateButton: HoverView {
     var action: (() -> Void)?
 
     override func accessibilityRole() -> NSAccessibility.Role? { .button }
-    override func accessibilityLabel() -> String? { "看日历" }
+    override func accessibilityLabel() -> String? { tr("openCalendar") }
     override func accessibilityPerformPress() -> Bool {
         action?()
         return true
@@ -92,8 +96,8 @@ final class DayHeader: NSView {
     init() {
         super.init(frame: .zero)
         for view in [dateButton, previous, next] as [NSView] { addSubview(view) }
-        previous.label = "前一天"
-        next.label = "后一天"
+        previous.label = tr("prevDay")
+        next.label = tr("nextDay")
         previous.action = { [weak self] in self?.onDay?(-1) }
         next.action = { [weak self] in self?.onDay?(1) }
         previous.frame = NSRect(x: 0, y: 0, width: 22, height: 22)
@@ -151,15 +155,18 @@ final class SheetView: NSView {
     static let bottomInset: CGFloat = 126
     /// What a day with nothing on it says: today in its own words, any other day in its.
     /// It is shown, and never stored.
-    static func idleWords(for day: Day, today: Day) -> String { day == today ? "今日无事。" : "这一天无事。" }
+    static func idleWords(for day: Day, today: Day) -> String { day == today ? tr("quietToday") : tr("quietPast") }
 
     let dayHeader = DayHeader()
     var dateButton: DateButton { dayHeader.dateButton }
     var previousDay: IconButton { dayHeader.previous }
     var nextDay: IconButton { dayHeader.next }
     /// Brings today back, from another day or from another month.
+    private static let actionWidth = [tr("today"), tr("thisMonth")].map {
+        ceil(Draw.text($0, size: 12, color: Theme.accent, kern: Face.kern(0.05, of: 12)).size().width) + 6
+    }.max()!
     let todayButton = TextButton("")
-    let returnButton = TextButton("返回日历")
+    let returnButton = TextButton(tr("backCalendar"))
     let search = SearchControl()
     let almanac = Almanac()
     /// What an empty page shows while it is open for writing. It only paints.
@@ -256,7 +263,7 @@ final class SheetView: NSView {
 
     private func showMode() {
         let calendar = mode == .calendar
-        todayButton.text = calendar ? "回到本月" : "回到今天"
+        todayButton.text = calendar ? tr("thisMonth") : tr("today")
         dayHeader.isHidden = calendar
         almanac.show(calendar)
         // The results stand where the grid was; the grid itself must be gone from under them.
@@ -335,7 +342,7 @@ final class SheetView: NSView {
         // Reserve the full date and action even when hidden, so searching
         // across days keeps the field and its controls in place.
         if !search.isHidden {
-            let room = column - dayHeader.fittingWidth - ceil(todayButton.intrinsicContentSize.width) - 2 * gap
+            let room = column - dayHeader.fittingWidth - Self.actionWidth - 2 * gap
             let fieldWidth = min(search.intrinsicContentSize.width, room)
             put(search, at: right - fieldWidth, width: fieldWidth)
         }

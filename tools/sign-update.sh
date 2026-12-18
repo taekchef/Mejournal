@@ -3,7 +3,7 @@
 set -euo pipefail
 test "$#" -eq 1 || { echo "Usage: tools/sign-update.sh Mejournal-macOS.zip" >&2; exit 1; }
 mkdir -p build
-swiftc -parse-as-library -swift-version 5 Sources/UpdateManifest.swift tools/sign-update.swift -o build/sign-update
+swiftc -parse-as-library -swift-version 5 Sources/Localization.swift Sources/UpdateManifest.swift tools/sign-update.swift -o build/sign-update
 if [ "$1" = --initialize ]; then
     exec build/sign-update --initialize
 fi

@@ -10,6 +10,7 @@ final class SearchControl: NSView {
     private let previous = IconButton(.chevronLeft)
     private let next = IconButton(.chevronRight)
     private let clearButton = IconButton(.close)
+    private var showsCount = false
     private var counter: NSAttributedString?
 
     /// Where the reader is among all the hits.
@@ -49,10 +50,10 @@ final class SearchControl: NSView {
         field.cell?.usesSingleLineMode = true
         field.cell?.isScrollable = true
         field.cell?.lineBreakMode = .byTruncatingTail
-        field.setAccessibilityLabel("搜索日期或文字")
-        previous.label = "上一处"
-        next.label = "下一处"
-        clearButton.label = "清除"
+        field.setAccessibilityLabel(tr("searchHint"))
+        previous.label = tr("prevHit")
+        next.label = tr("nextHit")
+        clearButton.label = tr("clear")
         // Until there is something to step through, the steps stay out of sight.
         previous.isEnabled = false
         next.isEnabled = false
@@ -95,7 +96,9 @@ final class SearchControl: NSView {
             edge = control.frame.minX - 1
         }
         let count = previous.isHidden ? 0 : ceil(counter?.size().width ?? 0) + 14
-        field.frame.size.width = edge - count - 7 - field.frame.minX
+        let room = edge - 7 - field.frame.minX
+        showsCount = !previous.isHidden && room - count >= 30
+        field.frame.size.width = max(0, room - (showsCount ? count : 0))
         needsDisplay = true
     }
 
@@ -106,7 +109,7 @@ final class SearchControl: NSView {
         bounds.fill()
         Draw.frame(bounds, color: Theme.line, scale: window?.backingScaleFactor ?? 2)
         Symbol.magnifier.stroke(in: NSRect(x: 9, y: 8, width: 14, height: 14), color: Theme.muted, width: 1.4)
-        if let counter = counter, !previous.isHidden {
+        if let counter = counter, showsCount {
             Draw.draw(counter, rightAlignedTo: previous.frame.minX - 7, centerY: 15)
         }
     }

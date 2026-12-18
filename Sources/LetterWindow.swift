@@ -21,7 +21,7 @@ final class LetterWindow: NSObject, NSWindowDelegate {
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: .borderless, backing: .buffered, defer: false)
         window = w
-        w.title = "欢迎信"
+        w.title = tr("letter")
         w.isRestorable = false
         w.isReleasedWhenClosed = false
         w.isMovableByWindowBackground = true
@@ -32,27 +32,27 @@ final class LetterWindow: NSObject, NSWindowDelegate {
         let page = w.contentView!
         let inset: CGFloat = 60
         let measure = size.width - 2 * inset
-        let letterFont = NSFont(name: "SongtiSC-Regular", size: 17) ?? Face.regular(17)
+        let letterFont = Face.regular(17)
         let paragraph = NSMutableParagraphStyle()
         paragraph.minimumLineHeight = 32
         paragraph.maximumLineHeight = 32
         paragraph.paragraphSpacing = 17
-        let text = """
-            你好，感谢你使用 Mejournal。
-            如果在使用过程中遇到了任何问题，或是有各种建议，\u{2028}欢迎随时在设置里向我们反馈。
-            希望你喜欢。
-            """
+        // The translator marks the word in place, so casing and word order may vary.
+        let parts = tr("invitation").components(separatedBy: CharacterSet(charactersIn: "[]"))
+        let prefix = tr("hello") + "\n" + parts[0]
+        let link = parts[1]
+        let text = prefix + link + parts[2] + "\n" + tr("closing")
         let body = NSMutableAttributedString(
             string: text,
             attributes: [
                 .font: letterFont, .foregroundColor: Theme.ink,
                 .paragraphStyle: paragraph, .kern: 0.4,
             ])
-        let word = (text as NSString).range(of: "反馈")
+        var word = NSRange(location: prefix.utf16.count, length: link.utf16.count)
         body.addAttribute(.foregroundColor, value: Theme.accent, range: word)
         // Balance the visible text and signature together, independently of Start.
         let margin: CGFloat = 70
-        let letter = NSTextView(frame: NSRect(x: inset, y: margin + 32, width: measure, height: 168))
+        let letter = NSTextView(frame: NSRect(x: inset, y: margin + 32, width: measure, height: 244))
         self.letter = letter
         letter.isEditable = false
         letter.isSelectable = false
@@ -66,13 +66,28 @@ final class LetterWindow: NSObject, NSWindowDelegate {
         let layout = letter.layoutManager!
         let container = letter.textContainer!
         layout.ensureLayout(for: container)
+        var lineRange = NSRange()
+        _ = layout.lineFragmentRect(forGlyphAt: layout.glyphIndexForCharacter(at: word.location),
+                                    effectiveRange: &lineRange)
+        if NSMaxRange(layout.characterRange(forGlyphRange: lineRange, actualGlyphRange: nil)) < NSMaxRange(word) {
+            // A CJK line may wrap inside the link. Keep the entire hit target on one line.
+            body.insert(NSAttributedString(string: "\u{2028}", attributes: body.attributes(
+                at: word.location - 1, effectiveRange: nil)), at: word.location)
+            word.location += 1
+            letter.textStorage!.setAttributedString(body)
+            layout.ensureLayout(for: container)
+        }
+        let textHeight = ceil(layout.usedRect(for: container).height)
+        let height = max(size.height, textHeight + 166)
+        w.setContentSize(NSSize(width: size.width, height: height))
+        letter.frame = NSRect(x: inset, y: margin + 32, width: measure, height: textHeight + 2)
         let glyphs = layout.glyphRange(forCharacterRange: word, actualCharacterRange: nil)
         let box = layout.boundingRect(forGlyphRange: glyphs, in: container)
         let line = layout.lineFragmentRect(forGlyphAt: glyphs.location, effectiveRange: nil)
         let baseline = line.minY + layout.location(forGlyphAt: glyphs.location).y
         let target = NSRect(x: box.minX - 3, y: baseline - 19, width: box.width + 6, height: 26)
-        feedback = FeedbackWord("反馈", page.convert(target, from: letter))
-        feedback.setAccessibilityHelp("停留或点按观看演示。在 Mejournal 菜单打开设置，选择反馈。")
+        feedback = FeedbackWord(link, page.convert(target, from: letter))
+        feedback.setAccessibilityHelp(tr("demoHelp"))
         page.addSubview(feedback)
         guide = FeedbackGuide(anchor: feedback)
 
@@ -87,12 +102,14 @@ final class LetterWindow: NSObject, NSWindowDelegate {
             sign.setAccessibilityLabel("Mejournal")
             page.addSubview(sign)
         }
-        start = PlainButton("开始", NSRect(x: size.width - 78, y: 14, width: 60, height: 40))
-        start.font = NSFontManager.shared.convert(letterFont, toSize: 16)
+        let buttonFont = NSFontManager.shared.convert(letterFont, toSize: 16)
+        let buttonWidth = ceil((tr("begin") as NSString).size(withAttributes: [.font: buttonFont]).width) + 28
+        start = PlainButton(tr("begin"), NSRect(x: size.width - 18 - buttonWidth, y: 14, width: buttonWidth, height: 40))
+        start.font = buttonFont
         start.active = true
         start.keyEquivalent = "\r"
         start.keyEquivalentModifierMask = []
-        start.setAccessibilityHelp("写今天的日记")
+        start.setAccessibilityHelp(tr("writeToday"))
         page.addSubview(start)
         super.init()
         w.delegate = self

@@ -172,7 +172,7 @@ enum Snapshot {
 
     // MARK: - States
 
-    private static func enter(_ state: String, journal: Journal, today: Day) {
+    static func enter(_ state: String, journal: Journal, today: Day, searchTerm: String = "海边") {
         let editor = journal.editor
         let selfShown = ["late", "notes", "note-hover", "compose", "image", "first-late"].contains(state)
         if !selfShown { journal.show(today) }
@@ -243,7 +243,7 @@ enum Snapshot {
                 }
             }
         case "search", "hit":
-            look(for: "海边")
+            look(for: searchTerm)
             if state == "hit" { journal.step(1) }
             journal.scroll(toTop: true)
         // A date as it is typed, in a diary that has something and in one that has nothing.

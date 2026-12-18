@@ -1,6 +1,8 @@
 import AppKit
 
 // Render the text and arrow only. Finder supplies the real, draggable items.
+let resource = URL(fileURLWithPath: CommandLine.arguments[1])
+let strings = try PropertyListSerialization.propertyList(from: Data(contentsOf: resource), format: nil) as! [String: String]
 let window = NSSize(width: 600, height: 378)
 let app = NSApplication.shared
 app.setActivationPolicy(.prohibited)
@@ -17,7 +19,10 @@ let green = color(0x365E50)
 let muted = color(0x53635B)
 
 func serif(_ size: CGFloat, bold: Bool = false) -> NSFont {
-    NSFont(name: bold ? "STSongti-SC-Bold" : "STSongti-SC-Regular", size: size) ?? .systemFont(ofSize: size)
+    if !resource.lastPathComponent.hasPrefix("zh") {
+        return NSFont(name: bold ? "Georgia-Bold" : "Georgia", size: size) ?? .systemFont(ofSize: size)
+    }
+    return NSFont(name: bold ? "STSongti-SC-Bold" : "STSongti-SC-Regular", size: size) ?? .systemFont(ofSize: size)
 }
 
 func line(_ text: String, y: CGFloat, font: NSFont, tint: NSColor = ink, highlight: String? = nil) {
@@ -27,7 +32,7 @@ func line(_ text: String, y: CGFloat, font: NSFont, tint: NSColor = ink, highlig
                              range: (text as NSString).range(of: highlight))
     }
     let size = string.size()
-    precondition(size.width < window.width)
+    precondition(size.width <= window.width - 32, "Too wide: " + text)
     string.draw(at: NSPoint(x: ((window.width - size.width) / 2).rounded(), y: (y - size.height / 2).rounded()))
 }
 
@@ -48,11 +53,12 @@ func drawGuide() {
     green.setStroke()
     arrow.stroke()
 
-    line("将 Mejournal 拖入「应用程序」，然后打开。", y: 169, font: serif(17))
-    line("如果 Mac 提示无法验证开发者", y: 226, font: serif(18, bold: true))
-    line("确认下载来源可信后，前往", y: 257, font: .systemFont(ofSize: 14), tint: muted)
-    line("  →  系统设置  →  隐私与安全性", y: 290, font: .systemFont(ofSize: 16, weight: .medium), tint: green)
-    line("向下找到 Mejournal，点击「仍要打开」。", y: 324, font: .systemFont(ofSize: 15), highlight: "仍要打开")
+    line(strings["drag"]!, y: 169, font: serif(17))
+    line(strings["blocked"]!, y: 226, font: serif(18, bold: true))
+    line(strings["trust"]!, y: 257, font: .systemFont(ofSize: 14), tint: muted)
+    line("  →  " + strings["path"]!, y: 290, font: .systemFont(ofSize: 16, weight: .medium), tint: green)
+    let button = strings["openAnyway"]!
+    line(String(format: strings["action"]!, button), y: 324, font: .systemFont(ofSize: 15), highlight: button)
 }
 
 for scale in 1...2 {

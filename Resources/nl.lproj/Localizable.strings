@@ -1,0 +1,167 @@
+"about" = "Over Mejournal";
+"settingsMenu" = "Instellingen…";
+"letterMenu" = "Welkomstbrief…";
+"services" = "Voorzieningen";
+"hide" = "Verberg Mejournal";
+"hideOthers" = "Verberg andere";
+"showAll" = "Toon alles";
+"quit" = "Stop Mejournal";
+
+"edit" = "Wijzig";
+"undo" = "Herstel";
+"redo" = "Opnieuw";
+"cut" = "Knip";
+"copy" = "Kopieer";
+"paste" = "Plak";
+"selectAll" = "Selecteer alles";
+"findMenu" = "Zoek…";
+"nextHit" = "Zoek volgende";
+"prevHit" = "Zoek vorige";
+"insert" = "Voeg afbeelding in…";
+
+"format" = "Opmaak";
+"bold" = "Vet";
+"italic" = "Cursief";
+"underline" = "Onderstreept";
+"strike" = "Doorgehaald";
+"black" = "Zwart";
+"red" = "Vermiljoen";
+"journal" = "Dagboek";
+"today" = "Naar vandaag";
+"prevDay" = "Vorige dag";
+"nextDay" = "Volgende dag";
+"pickDay" = "Kies datum…";
+
+"openCalendar" = "Open agenda";
+"backCalendar" = "Naar agenda";
+"thisMonth" = "Deze maand";
+"quietToday" = "Een rustige dag.";
+"quietPast" = "Het was een rustige dag.";
+"writtenOn" = "Geschreven op %@";
+"chooseImage" = "Kies een afbeelding voor deze dag";
+"badImage" = "Kan afbeelding niet lezen.";
+"failed" = "Actie mislukt. %@";
+
+"prevMonth" = "Vorige maand";
+"nextMonth" = "Volgende maand";
+"prevYear" = "Vorig jaar";
+"nextYear" = "Volgend jaar";
+"prevDecade" = "Tien jaar terug";
+"nextDecade" = "Tien jaar verder";
+"entryCount" = "Pagina’s · %@";
+"picture" = "[Afbeelding]";
+"openEntry" = "Open %@, %@";
+
+"searchHint" = "Zoek op datum of tekst";
+"clear" = "Wis";
+"noResults" = "Geen resultaten voor ‘%@’";
+"note" = "Notitie";
+"notes" = "Notities";
+"newNote" = "Voeg notitie toe";
+"noteText" = "Notitietekst";
+"noteHint" = "Schrijf een notitie…";
+"detached" = "Tekst verwijderd";
+"delete" = "Verwijder";
+"cancel" = "Annuleer";
+"add" = "Voeg toe";
+"save" = "Bewaar";
+
+"letter" = "Welkomstbrief";
+"hello" = "Hallo, bedankt dat je Mejournal gebruikt.";
+"invitation" = "Loop je ergens tegenaan of heb je een idee? Via Instellingen kun je ons altijd [feedback] sturen.";
+"closing" = "Veel schrijfplezier!";
+"demoHelp" = "Ga hier met de aanwijzer naartoe of klik om te zien waar je feedback kunt geven.";
+"begin" = "Begin";
+"writeToday" = "Schrijf over vandaag";
+
+"icon" = "Appsymbool";
+"feedback" = "Feedback";
+"send" = "Verstuur";
+"problem" = "Probleem";
+"idea" = "Idee";
+"related" = "Functies";
+"settings" = "Instellingen";
+"subject" = "Titel";
+"message" = "Bericht";
+"category" = "Soort";
+"optional" = "Optioneel";
+"subjectHint" = "Korte samenvatting (optioneel)";
+"subjectLabel" = "Titel, optioneel";
+"bodyHint" = "Wat ging er mis of wat stel je voor?";
+"bodyLabel" = "Bericht, verplicht";
+
+"writing" = "Schrijven";
+"calendar" = "Agenda";
+"search" = "Zoeken";
+"images" = "Afbeeldingen";
+"formatting" = "Opmaak";
+"theme" = "Weergave";
+"installation" = "Installatie en updates";
+"other" = "Overig";
+"reset" = "Wis";
+"done" = "Gereed";
+"chooseTopics" = "Kies een of meer functies";
+"selected" = "Gekozen · %@";
+
+"public" = "Openbaar via je GitHub-account, zonder je dagboek.";
+"postedThanks" = "Bedankt voor je feedback.";
+"submitted" = "Geplaatst op %@ · Issue #%@";
+"submitting" = "Versturen naar %@…";
+"sending" = "Bezig…";
+"view" = "Bekijk";
+"enterWhenSending" = "Token bij versturen";
+"cli" = "GitHub CLI-account";
+"tokenTitle" = "Verstuur met je GitHub-account";
+"tokenInfo" = "Je bericht verschijnt openbaar op taekchef/Mejournal. Gebruik een persoonlijk toegangstoken dat issues mag aanmaken. Het wordt één keer gebruikt en niet bewaard.";
+"token" = "Persoonlijk GitHub-token";
+"manage" = "Beheer tokens…";
+
+"signIn" = "Probeer het opnieuw met een geldig GitHub-token.";
+"denied" = "Geen toegang. Controleer je rechten op GitHub.";
+"disabled" = "Issues zijn uitgeschakeld.";
+"invalid" = "Controleer de titel en het bericht.";
+"limited" = "Te veel verzoeken. Probeer het later opnieuw.";
+"uncertain" = "Verzending onzeker. Controleer GitHub voordat je het opnieuw probeert.";
+
+"mark" = "Blad (standaard)";
+"signature" = "Blad en naam";
+"dockInfo" = "Het symbool verandert in het Dock als de app open is. Finder blijft gelijk.";
+"demoTitle" = "Begin van de week";
+"demoText" = "Kan de week op zondag beginnen?";
+
+"checkUpdates" = "Zoek naar updates…";
+"autoUpdates" = "Zoek automatisch naar updates";
+"checking" = "Zoeken naar updates…";
+"available" = "Mejournal %@ is beschikbaar";
+"updateHelp" = "Mejournal downloadt de update, bewaart je dagboek en start opnieuw.";
+"restart" = "Werk bij en herstart";
+"later" = "Later";
+"current" = "Je bent up-to-date";
+"version" = "Je gebruikt Mejournal %@.";
+"downloading" = "Downloaden…";
+"finish" = "Herstart om te voltooien";
+"upgrade" = "Installeer %@ en herstart";
+"paused" = "Update gepauzeerd";
+
+"closeDialog" = "Sluit eerst het dialoogvenster.";
+"draft" = "Bewaar of annuleer eerst je notitie.";
+"composing" = "Rond de tekstinvoer eerst af.";
+"unsent" = "Verstuur of wis eerst je conceptbericht.";
+"unsaved" = "Dagboek niet bewaard. Controleer de vrije ruimte en de maprechten.";
+"ok" = "OK";
+"updateFailed" = "Mejournal bijwerken mislukt";
+"website" = "Naar website";
+
+"invalidUpdate" = "Verificatie mislukt. Installatie gestopt. Probeer het later opnieuw.";
+"offline" = "Controleer je verbinding en probeer het opnieuw.";
+"location" = "Verplaats Mejournal naar een beschrijfbare map Apps of werk de app bij via de website.";
+"restartFailed" = "Openen mislukt. De vorige versie is hersteld.";
+"recovery" = "Herstarten mislukt. Het origineel staat in %@. Installeer de app opnieuw vanaf de website.";
+
+"qToday" = "vandaag";
+"qYesterday" = "gisteren";
+"qTwoDays" = "eergisteren";
+"qMonth" = "deze maand";
+"qLastMonth" = "vorige maand";
+"qYear" = "dit jaar";
+"qLastYear" = "vorig jaar";

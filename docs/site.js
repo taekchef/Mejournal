@@ -1,3 +1,105 @@
+// Follow the first supported browser language until the reader makes a choice.
+(() => {
+  const languages = mejournalLanguages;
+  const picker = document.querySelector('.language select');
+  const key = 'mejournal.language';
+  const supported = id => Object.prototype.hasOwnProperty.call(languages, id);
+
+  function match(tag) {
+    if (!tag) return;
+    if (supported(tag)) return tag;
+    const parts = tag.toLowerCase().split('-');
+    if (parts[0] === 'zh') {
+      if (parts.includes('hans')) return 'zh-Hans';
+      return parts.some(p => ['hant', 'hk', 'mo', 'tw'].includes(p)) ? 'zh-Hant' : 'zh-Hans';
+    }
+    if (parts[0] === 'pt') return 'pt-BR';
+    if (supported(parts[0])) return parts[0];
+  }
+
+  function preferred() {
+    const shared = match(new URLSearchParams(location.search).get('lang'));
+    if (shared) return shared;
+    try {
+      const saved = localStorage.getItem(key);
+      if (supported(saved)) return saved;
+    } catch { /* The language picker also works without storage. */ }
+    return (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
+  }
+
+  for (const [id, translation] of Object.entries(languages)) {
+    const option = new Option(translation.name, id);
+    option.lang = id;
+    picker.add(option);
+  }
+  const screenshots = Array.from(document.querySelectorAll('[src^="shots/"], [srcset^="shots/"]'), el => {
+    const attr = el.hasAttribute('srcset') ? 'srcset' : 'src';
+    return { el, attr, path: el.getAttribute(attr).slice('shots/'.length) };
+  });
+  const installers = document.querySelectorAll('[data-installer]');
+  const release = installers[0].getAttribute('href').replace(/[^/]+$/, '');
+
+  function apply(id) {
+    const t = languages[id];
+    document.documentElement.lang = id;
+    document.title = 'Mejournal — ' + t.hero;
+    document.querySelector('meta[name="description"]').content = t.lead + ' ' + t.storage;
+    document.querySelector('meta[property="og:locale"]').content = t.region;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[property="og:description"]').content = t.lead;
+    const thanks = document.querySelector('.thanks');
+    const parts = t.salute.split(/[\[\]]/);
+    thanks.title = t.thanks;
+    thanks.lang = id;
+    for (const [index, child] of Array.from(thanks.children).entries()) child.textContent = parts[index];
+    thanks.querySelector('a').setAttribute('aria-label', t.thanks + ' · X');
+    picker.value = id;
+    picker.previousElementSibling.textContent = t.name;
+    picker.setAttribute('aria-label', t.language);
+    picker.parentElement.hidden = false;
+    for (const el of document.querySelectorAll('[data-copy]')) {
+      const text = t[el.dataset.copy];
+      const link = el.querySelector('a');
+      if (link) {
+        const [before, label, after] = text.split(/[\[\]]/);
+        link.textContent = label;
+        el.replaceChildren(before, link, after);
+      } else {
+        el.textContent = text;
+      }
+    }
+    for (const el of document.querySelectorAll('[data-label]')) {
+      el.setAttribute('aria-label', t[el.dataset.label]);
+    }
+    for (const el of document.querySelectorAll('[data-alt]')) {
+      el.alt = t[el.dataset.alt].replace(/[\[\]]/g, '');
+    }
+    const original = id === 'zh-Hans';
+    const filename = 'Mejournal-macOS' + (original ? '' : '-' + id) + '.dmg';
+    for (const el of installers) el.setAttribute('href', release + filename);
+    installers[1].textContent = filename + ' ↓';
+    const mb = (t.bytes / 1e6).toLocaleString(id, { maximumFractionDigits: 2 });
+    document.querySelector('[data-size]').textContent = mb + ' MB';
+    document.querySelector('[data-apple]').href = 'https://support.apple.com/' + t.apple + '/102445';
+    const base = original ? 'shots/' : 'shots/' + id + '/';
+    for (const {el, attr, path} of screenshots) {
+      if (el.getAttribute(attr) !== base + path) el.setAttribute(attr, base + path);
+    }
+  }
+
+  picker.addEventListener('change', () => {
+    const id = picker.value;
+    apply(id);
+    try { localStorage.setItem(key, id); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set('lang', id);
+    try { history.replaceState(null, '', url); } catch {}
+    window.dispatchEvent(new Event('resize'));
+  });
+  apply(preferred());
+})();
+
+
 // A direct link shows the help alongside the download, below the fixed header.
 (() => {
   const help = document.querySelector('.install-guide');

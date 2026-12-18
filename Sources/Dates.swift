@@ -42,27 +42,26 @@ struct Day: Hashable, Comparable, CustomStringConvertible {
         return calendar
     }()
 
-    private var noon: Date {
+    var noon: Date {
         Day.gregorian.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
     }
 
     /// 1 = Sunday … 7 = Saturday, the same numbering Calendar uses.
     var weekday: Int { Day.gregorian.component(.weekday, from: noon) }
 
-    /// 0 = Monday … 6 = Sunday: the order the calendar is drawn in.
-    var column: Int { (weekday + 5) % 7 }
+    /// The same first weekday drives both the column labels and hit testing.
+    var column: Int { (weekday + 7 - LocalizedDate.firstWeekday) % 7 }
 
     var iso: String { String(format: "%04d-%02d-%02d", year, month, day) }
 
-    var title: String { "\(year)年\(month)月\(day)日 星期\(Day.glyphs[weekday])" }
+    var title: String { LocalizedDate.full.string(from: noon) }
+    var weekdayName: String { LocalizedDate.weekday.string(from: noon) }
+    var yearTitle: String { LocalizedDate.year.string(from: noon) }
+    var previewTitle: String { LocalizedDate.preview.string(from: noon) }
 
-    /// `星期一`, without the date.
-    var weekdayName: String { "星期" + Day.glyphs[weekday] }
-
-    /// `12月7日`, or with the year when it differs from `relativeTo`.
     func shortTitle(relativeTo other: Day? = nil) -> String {
-        if let other = other, other.year != year { return "\(year)年\(month)月\(day)日" }
-        return "\(month)月\(day)日"
+        let includeYear = other.map { $0.year != year } ?? false
+        return (includeYear ? LocalizedDate.dated : LocalizedDate.brief).string(from: noon)
     }
 
     var description: String { iso }
@@ -81,7 +80,6 @@ struct Day: Hashable, Comparable, CustomStringConvertible {
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
 
-    static let glyphs = ["", "日", "一", "二", "三", "四", "五", "六"]
 }
 
 struct Month: Hashable, Comparable {
@@ -98,11 +96,11 @@ struct Month: Hashable, Comparable {
         ordinal = day.month
     }
 
-    var title: String { "\(year)年\(ordinal)月" }
+    var title: String { LocalizedDate.month.string(from: Day(year: year, month: ordinal, day: 1).noon) }
 
     var dayCount: Int { Day.days(inMonthOf: year, month: ordinal) }
 
-    /// 0-based column of the first day, Monday first.
+    /// 0-based column of the first day in the local week.
     var leadingGaps: Int { Day(year: year, month: ordinal, day: 1).column }
 
     func adding(months count: Int) -> Month {
@@ -122,8 +120,7 @@ enum Clock {
     /// A diary day starts at 4 a.m.: anything typed before that still belongs to the evening before.
     static func today(now: Date = Date(), calendar: Calendar = .current) -> Day {
         let shifted = calendar.date(byAdding: .hour, value: -4, to: now) ?? now
-        let parts = calendar.dateComponents([.year, .month, .day], from: shifted)
-        return Day(year: parts.year!, month: parts.month!, day: parts.day!)
+        return localDate(shifted, calendar: calendar)
     }
 
     static func nextRollover(after now: Date, calendar: Calendar = .current) -> Date {
@@ -133,7 +130,10 @@ enum Clock {
     }
 
     static func localDate(_ date: Date, calendar: Calendar = .current) -> Day {
-        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        // A different display calendar must never change the date used for entry filenames.
+        var local = Calendar(identifier: .gregorian)
+        local.timeZone = calendar.timeZone
+        let parts = local.dateComponents([.year, .month, .day], from: date)
         return Day(year: parts.year!, month: parts.month!, day: parts.day!)
     }
 }

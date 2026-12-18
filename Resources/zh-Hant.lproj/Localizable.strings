@@ -1,0 +1,167 @@
+"about" = "關於 Mejournal";
+"settingsMenu" = "設定⋯";
+"letterMenu" = "歡迎信⋯";
+"services" = "服務";
+"hide" = "隱藏 Mejournal";
+"hideOthers" = "隱藏其他項目";
+"showAll" = "顯示全部";
+"quit" = "結束 Mejournal";
+
+"edit" = "編輯";
+"undo" = "還原";
+"redo" = "重做";
+"cut" = "剪下";
+"copy" = "拷貝";
+"paste" = "貼上";
+"selectAll" = "全選";
+"findMenu" = "搜尋⋯";
+"nextHit" = "找下一個";
+"prevHit" = "找上一個";
+"insert" = "插入圖片⋯";
+
+"format" = "格式";
+"bold" = "粗體";
+"italic" = "斜體";
+"underline" = "底線";
+"strike" = "刪除線";
+"black" = "墨黑";
+"red" = "朱紅";
+"journal" = "日記";
+"today" = "回到今天";
+"prevDay" = "前一天";
+"nextDay" = "後一天";
+"pickDay" = "選擇日期⋯";
+
+"openCalendar" = "開啟日曆";
+"backCalendar" = "返回日曆";
+"thisMonth" = "回到本月";
+"quietToday" = "今日無事。";
+"quietPast" = "這一天無事。";
+"writtenOn" = "寫於%@";
+"chooseImage" = "選擇要貼進日記的圖片";
+"badImage" = "無法讀取這張圖片。";
+"failed" = "無法完成操作。%@";
+
+"prevMonth" = "上個月";
+"nextMonth" = "下個月";
+"prevYear" = "上一年";
+"nextYear" = "下一年";
+"prevDecade" = "往前十年";
+"nextDecade" = "往後十年";
+"entryCount" = "%@ 篇日記";
+"picture" = "〔圖片〕";
+"openEntry" = "開啟%@，%@";
+
+"searchHint" = "搜尋日期或文字";
+"clear" = "清除";
+"noResults" = "找不到「%@」";
+"note" = "註記";
+"notes" = "註記";
+"newNote" = "加入註記";
+"noteText" = "註記內容";
+"noteHint" = "寫下註記⋯";
+"detached" = "原文已刪除";
+"delete" = "刪除";
+"cancel" = "取消";
+"add" = "加入";
+"save" = "儲存";
+
+"letter" = "歡迎信";
+"hello" = "你好，感謝你使用 Mejournal。";
+"invitation" = "如果在使用過程中遇到任何問題，或有任何建議，\U2028歡迎隨時在設定裡向我們提供[意見回饋]。";
+"closing" = "希望你喜歡。";
+"demoHelp" = "移到此處或點一下觀看示範。在 Mejournal 選單開啟設定，選擇意見回饋。";
+"begin" = "開始";
+"writeToday" = "寫今天的日記";
+
+"icon" = "App 圖像";
+"feedback" = "意見回饋";
+"send" = "傳送";
+"problem" = "問題";
+"idea" = "建議";
+"related" = "相關功能（複選）";
+"settings" = "設定";
+"subject" = "標題";
+"message" = "內容";
+"category" = "分類";
+"optional" = "選填";
+"subjectHint" = "用一句話概括（選填）";
+"subjectLabel" = "回饋標題，選填";
+"bodyHint" = "遇到什麼問題，或有什麼建議？";
+"bodyLabel" = "回饋內容，必填";
+
+"writing" = "寫日記";
+"calendar" = "日曆";
+"search" = "搜尋";
+"images" = "圖片";
+"formatting" = "文字格式";
+"theme" = "外觀";
+"installation" = "安裝與更新";
+"other" = "其他";
+"reset" = "清除";
+"done" = "完成";
+"chooseTopics" = "可選擇多項相關功能";
+"selected" = "已選 %@ 項功能";
+
+"public" = "將以你的 GitHub 帳號公開發佈，不會附上日記。";
+"postedThanks" = "感謝你的回饋。";
+"submitted" = "已發佈至 %@ · Issue #%@";
+"submitting" = "正在提交至 %@⋯";
+"sending" = "傳送中";
+"view" = "查看";
+"enterWhenSending" = "傳送時輸入權杖";
+"cli" = "GitHub CLI 目前帳號";
+"tokenTitle" = "使用你的 GitHub 帳號傳送";
+"tokenInfo" = "回饋會公開發佈至 taekchef/Mejournal。請使用能建立 Issue 的個人存取權杖。權杖僅用於這次傳送，不會儲存。";
+"token" = "GitHub 個人存取權杖";
+"manage" = "管理權杖⋯";
+
+"signIn" = "請再試一次，並使用有效的 GitHub 權杖。";
+"denied" = "GitHub 拒絕存取，請檢查帳號權限。";
+"disabled" = "儲存庫目前無法接收 Issue。";
+"invalid" = "請檢查標題和內容後再試一次。";
+"limited" = "要求過於頻繁，請稍後再試。";
+"uncertain" = "無法確認結果，請先查看儲存庫再試。";
+
+"mark" = "飛頁（預設）";
+"signature" = "飛頁與字標";
+"dockInfo" = "開啟 Mejournal 時，Dock 會顯示所選圖像。Finder 保持不變。";
+"demoTitle" = "日曆起始日";
+"demoText" = "希望日曆可以從星期日開始。";
+
+"checkUpdates" = "檢查更新⋯";
+"autoUpdates" = "自動檢查更新";
+"checking" = "正在檢查更新⋯";
+"available" = "Mejournal %@ 可供更新";
+"updateHelp" = "將下載新版本，儲存日記後重新開啟 Mejournal。";
+"restart" = "更新並重新啟動";
+"later" = "稍後";
+"current" = "已是最新版本";
+"version" = "目前版本為 Mejournal %@。";
+"downloading" = "正在下載⋯";
+"finish" = "重新啟動以完成更新";
+"upgrade" = "更新至 %@ 並重新啟動";
+"paused" = "暫緩更新";
+
+"closeDialog" = "請先關閉對話框。";
+"draft" = "請先儲存或取消未完成的註記。";
+"composing" = "請先完成正在輸入的文字。";
+"unsent" = "請先傳送或清空回饋草稿。";
+"unsaved" = "日記尚未儲存，請檢查儲存空間及檔案夾權限。";
+"ok" = "好";
+"updateFailed" = "無法更新 Mejournal";
+"website" = "前往官網";
+
+"invalidUpdate" = "更新驗證失敗，已停止安裝。請稍後再試。";
+"offline" = "無法取得更新，請檢查網路後再試。";
+"location" = "請將 Mejournal 移至可寫入的「應用程式」檔案夾，或從官網手動更新。";
+"restartFailed" = "無法開啟新版本，已回復原版本。";
+"recovery" = "無法重新開啟 Mejournal。原版本保留在 %@，請從官網重新安裝。";
+
+"qToday" = "今天";
+"qYesterday" = "昨天";
+"qTwoDays" = "前天";
+"qMonth" = "這個月";
+"qLastMonth" = "上個月";
+"qYear" = "今年";
+"qLastYear" = "去年";

@@ -12,7 +12,12 @@ struct FeedbackIssue: Codable, Equatable {
         let heading = subject.trimmingCharacters(in: .whitespacesAndNewlines)
         var details = message
         if heading.isEmpty {
-            let stop = message.firstIndex { $0.isNewline || "。？！?!".contains($0) }
+            let stop = message.indices.first { index in
+                let ch = message[index]
+                if ch.isNewline || "。？！?!".contains(ch) { return true }
+                let next = message.index(after: index)
+                return ch == "." && (next == message.endIndex || message[next].isWhitespace)
+            }
             let end = stop.map { message.index(after: $0) } ?? message.endIndex
             let first = message[..<end].trimmingCharacters(in: .whitespacesAndNewlines)
             // A single long paragraph should not become the entire issue title.
@@ -37,12 +42,12 @@ enum FeedbackError: Error {
 
     var message: String {
         switch self {
-        case .signIn: return "请再次点发送，使用有效的 GitHub 个人令牌。"
-        case .denied: return "GitHub 拒绝了请求，请检查账号权限。"
-        case .disabled: return "仓库暂时无法接收 Issue。"
-        case .invalid: return "GitHub 未接受反馈，请检查标题和内容。"
-        case .limited: return "请求过于频繁，请稍后再试。"
-        case .uncertain: return "未确认发布结果，请先查看仓库，避免重复发送。"
+        case .signIn: return tr("signIn")
+        case .denied: return tr("denied")
+        case .disabled: return tr("disabled")
+        case .invalid: return tr("invalid")
+        case .limited: return tr("limited")
+        case .uncertain: return tr("uncertain")
         }
     }
 }

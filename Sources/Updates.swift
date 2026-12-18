@@ -17,8 +17,8 @@ final class Updates: NSObject, NSMenuItemValidation {
     private var available: UpdateManifest?
     private var staged: StagedUpdate?
     private var accessory: NSTitlebarAccessoryViewController?
-    private let checkItem = NSMenuItem(title: "检查更新…", action: #selector(checkNow), keyEquivalent: "")
-    private let automaticItem = NSMenuItem(title: "自动检查更新", action: #selector(toggle), keyEquivalent: "")
+    private let checkItem = NSMenuItem(title: tr("checkUpdates"), action: #selector(checkNow), keyEquivalent: "")
+    private let automaticItem = NSMenuItem(title: tr("autoUpdates"), action: #selector(toggle), keyEquivalent: "")
     private var automatic: Bool { defaults.object(forKey: automaticKey) as? Bool ?? true }
     private var version: String { Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "" }
     private var build: Int { Int(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "") ?? 0 }
@@ -78,11 +78,11 @@ final class Updates: NSObject, NSMenuItemValidation {
         }
         timer?.invalidate()
         checking = true
-        checkItem.title = "正在检查更新…"
+        checkItem.title = tr("checking")
         Task {
             defer {
                 checking = false
-                checkItem.title = "检查更新…"
+                checkItem.title = tr("checkUpdates")
                 schedule()
             }
             do {
@@ -95,13 +95,13 @@ final class Updates: NSObject, NSMenuItemValidation {
                 guard manual else { return }
                 if available != nil {
                     let alert = NSAlert()
-                    alert.messageText = "Mejournal \(result.version) 已可更新"
-                    alert.informativeText = "将下载新版，保存日记后重新打开 Mejournal。"
-                    alert.addButton(withTitle: "更新并重启")
-                    alert.addButton(withTitle: "稍后")
+                    alert.messageText = tr("available", result.version)
+                    alert.informativeText = tr("updateHelp")
+                    alert.addButton(withTitle: tr("restart"))
+                    alert.addButton(withTitle: tr("later"))
                     if alert.runModal() == .alertFirstButtonReturn { install() }
                 } else {
-                    message("已是最新版本", "当前版本为 Mejournal \(version)。")
+                    message(tr("current"), tr("version", version))
                 }
             } catch {
                 if automatic { defaults.set(Date(), forKey: checkedKey) }
@@ -118,9 +118,9 @@ final class Updates: NSObject, NSMenuItemValidation {
         accessory = nil
         guard let update = available else { return }
         let title: String
-        if downloading { title = "正在下载更新…" }
-        else if staged != nil { title = "重启以完成更新" }
-        else { title = "更新至 \(update.version) 并重启" }
+        if downloading { title = tr("downloading") }
+        else if staged != nil { title = tr("finish") }
+        else { title = tr("upgrade", update.version) }
         let button = PlainButton(title, .zero, size: 12)
         button.active = !downloading
         button.isEnabled = !downloading
@@ -137,7 +137,7 @@ final class Updates: NSObject, NSMenuItemValidation {
     private func install() {
         guard let update = available, let journal, !downloading, !restarting else { return }
         if let reason = restartBlocker() {
-            message("暂缓更新", reason)
+            message(tr("paused"), reason)
             return
         }
         let revision = journal.editRevision
@@ -177,16 +177,16 @@ final class Updates: NSObject, NSMenuItemValidation {
 
     func restartBlocker() -> String? {
         guard let journal, NSApp.modalWindow == nil, !NSApp.windows.contains(where: { $0.attachedSheet != nil })
-        else { return "请先处理打开的对话框。" }
-        if journal.composing != nil { return "有一条批注还没写完，请先保存或取消批注。" }
-        if journal.editor.hasMarkedText() { return "请先完成正在输入的文字。" }
+        else { return tr("closeDialog") }
+        if journal.composing != nil { return tr("draft") }
+        if journal.editor.hasMarkedText() { return tr("composing") }
         if let feedback, feedback.sending || feedback.editor.hasMarkedText()
             || (feedback.titleField.currentEditor() as? NSTextView)?.hasMarkedText() == true
             || !feedback.titleField.stringValue.isEmpty
             || !feedback.editor.string.isEmpty || !feedback.metadata.isEmpty {
-            return "反馈还没有发送完成，请先发送或清空草稿。"
+            return tr("unsent")
         }
-        guard journal.saveForRestart() else { return "日记尚未保存成功，请检查存储空间和文件夹权限。" }
+        guard journal.saveForRestart() else { return tr("unsaved") }
         return nil
     }
 
@@ -194,16 +194,16 @@ final class Updates: NSObject, NSMenuItemValidation {
         let alert = NSAlert()
         alert.messageText = title
         alert.informativeText = text
-        alert.addButton(withTitle: "好")
+        alert.addButton(withTitle: tr("ok"))
         alert.runModal()
     }
 
     private func showError(_ error: Error) {
         let alert = NSAlert()
-        alert.messageText = "未能更新 Mejournal"
+        alert.messageText = tr("updateFailed")
         alert.informativeText = (error as? UpdateError ?? .offline).localizedDescription
-        alert.addButton(withTitle: "好")
-        alert.addButton(withTitle: "前往官网")
+        alert.addButton(withTitle: tr("ok"))
+        alert.addButton(withTitle: tr("website"))
         if alert.runModal() == .alertSecondButtonReturn {
             NSWorkspace.shared.open(URL(string: "https://taekchef.github.io/Mejournal/#download")!)
         }

@@ -47,7 +47,15 @@ enum Theme {
 enum Face {
     /// The one typeface family the whole app is set in, with graceful fallbacks.
     static let family: String = {
-        for name in ["Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "Songti TC", "Kaiti SC", "Songti JP"] where NSFont(name: name, size: 16) != nil {
+        let preferred: [String]
+        switch LocalizedDate.language {
+        case "zh-Hans": preferred = []
+        case "zh-Hant": preferred = ["Songti TC"]
+        case "ja": preferred = ["Hiragino Mincho ProN"]
+        case "ko": preferred = ["AppleMyungjo"]
+        default: preferred = ["Georgia", "Times New Roman"]
+        }
+        for name in preferred + ["Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "Songti TC", "Kaiti SC", "Songti JP"] where NSFont(name: name, size: 16) != nil {
             return name
         }
         return ""
@@ -64,7 +72,10 @@ enum Face {
 
     private static var boldName: String {
         guard let font = NSFont(name: regularName, size: 16) else { return "" }
-        return NSFontManager.shared.convert(font, toHaveTrait: .boldFontMask).fontName
+        // AppleMyungjo has no bold weight. Use a real bold face for rich-text round trips.
+        if font.fontName == "AppleMyungjo" { return "AppleSDGothicNeo-Bold" }
+        let candidate = NSFontManager.shared.convert(font, toHaveTrait: .boldFontMask)
+        return NSFontManager.shared.traits(of: candidate).contains(.boldFontMask) ? candidate.fontName : ""
     }
 
     static func regular(_ size: CGFloat) -> NSFont {

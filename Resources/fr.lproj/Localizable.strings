@@ -1,0 +1,167 @@
+"about" = "À propos de Mejournal";
+"settingsMenu" = "Réglages…";
+"letterMenu" = "Lettre de bienvenue…";
+"services" = "Services";
+"hide" = "Masquer Mejournal";
+"hideOthers" = "Masquer les autres";
+"showAll" = "Tout afficher";
+"quit" = "Quitter Mejournal";
+
+"edit" = "Édition";
+"undo" = "Annuler";
+"redo" = "Rétablir";
+"cut" = "Couper";
+"copy" = "Copier";
+"paste" = "Coller";
+"selectAll" = "Tout sélectionner";
+"findMenu" = "Rechercher…";
+"nextHit" = "Résultat suivant";
+"prevHit" = "Résultat précédent";
+"insert" = "Insérer une image…";
+
+"format" = "Format";
+"bold" = "Gras";
+"italic" = "Italique";
+"underline" = "Souligné";
+"strike" = "Barré";
+"black" = "Encre noire";
+"red" = "Vermillon";
+"journal" = "Journal";
+"today" = "Aujourd’hui";
+"prevDay" = "Jour précédent";
+"nextDay" = "Jour suivant";
+"pickDay" = "Choisir une date…";
+
+"openCalendar" = "Ouvrir le calendrier";
+"backCalendar" = "Retour au calendrier";
+"thisMonth" = "Ce mois-ci";
+"quietToday" = "Une journée tranquille.";
+"quietPast" = "C’était une journée tranquille.";
+"writtenOn" = "Écrit le %@";
+"chooseImage" = "Choisissez une image pour cette page";
+"badImage" = "Image illisible.";
+"failed" = "L’opération a échoué. %@";
+
+"prevMonth" = "Mois précédent";
+"nextMonth" = "Mois suivant";
+"prevYear" = "Année précédente";
+"nextYear" = "Année suivante";
+"prevDecade" = "Décennie précédente";
+"nextDecade" = "Décennie suivante";
+"entryCount" = "Pages · %@";
+"picture" = "[Image]";
+"openEntry" = "Ouvrir %@, %@";
+
+"searchHint" = "Rechercher une date ou du texte";
+"clear" = "Effacer";
+"noResults" = "Aucun résultat pour « %@ »";
+"note" = "Note";
+"notes" = "Notes";
+"newNote" = "Ajouter une note";
+"noteText" = "Texte de la note";
+"noteHint" = "Écrire une note…";
+"detached" = "Texte supprimé";
+"delete" = "Supprimer";
+"cancel" = "Annuler";
+"add" = "Ajouter";
+"save" = "Enregistrer";
+
+"letter" = "Lettre de bienvenue";
+"hello" = "Bonjour et merci d’utiliser Mejournal.";
+"invitation" = "Un souci, une idée ? Vous pouvez nous faire part de votre [avis] dans les réglages.";
+"closing" = "Bonne écriture !";
+"demoHelp" = "Survolez ou cliquez pour voir comment donner votre avis depuis les réglages.";
+"begin" = "Commencer";
+"writeToday" = "Écrire la page du jour";
+
+"icon" = "Icône";
+"feedback" = "Avis";
+"send" = "Envoyer";
+"problem" = "Problème";
+"idea" = "Idée";
+"related" = "Fonctions";
+"settings" = "Réglages";
+"subject" = "Titre";
+"message" = "Message";
+"category" = "Type";
+"optional" = "Facultatif";
+"subjectHint" = "Un bref résumé (facultatif)";
+"subjectLabel" = "Titre facultatif";
+"bodyHint" = "Un problème ou une suggestion ?";
+"bodyLabel" = "Message obligatoire";
+
+"writing" = "Écriture";
+"calendar" = "Calendrier";
+"search" = "Recherche";
+"images" = "Images";
+"formatting" = "Mise en forme";
+"theme" = "Apparence";
+"installation" = "Installation et MAJ";
+"other" = "Autre";
+"reset" = "Effacer";
+"done" = "Terminé";
+"chooseTopics" = "Choisir une ou plusieurs fonctions";
+"selected" = "Sélection · %@";
+
+"public" = "Publication publique via votre compte GitHub, sans le journal.";
+"postedThanks" = "Merci pour votre avis.";
+"submitted" = "Publié sur %@ · Issue nº %@";
+"submitting" = "Envoi vers %@…";
+"sending" = "Envoi…";
+"view" = "Voir";
+"enterWhenSending" = "Jeton à l’envoi";
+"cli" = "Compte GitHub CLI";
+"tokenTitle" = "Envoyer avec votre compte GitHub";
+"tokenInfo" = "Votre message sera public sur taekchef/Mejournal. Utilisez un jeton personnel permettant de créer des issues. Il sert à cet envoi uniquement et ne sera pas conservé.";
+"token" = "Jeton personnel GitHub";
+"manage" = "Gérer les jetons…";
+
+"signIn" = "Réessayez avec un jeton GitHub valide.";
+"denied" = "Accès refusé. Vérifiez vos droits sur GitHub.";
+"disabled" = "Les issues sont désactivées.";
+"invalid" = "Vérifiez le titre et le message.";
+"limited" = "Trop de requêtes. Réessayez plus tard.";
+"uncertain" = "Envoi incertain. Consultez GitHub avant de réessayer.";
+
+"mark" = "Page (défaut)";
+"signature" = "Page et signature";
+"dockInfo" = "L’icône change dans le Dock à l’ouverture, pas dans le Finder.";
+"demoTitle" = "Début de semaine";
+"demoText" = "Et si la semaine débutait le dimanche ?";
+
+"checkUpdates" = "Rechercher des mises à jour…";
+"autoUpdates" = "Vérification automatique des mises à jour";
+"checking" = "Recherche de mises à jour…";
+"available" = "Mejournal %@ est disponible";
+"updateHelp" = "Mejournal téléchargera la mise à jour, enregistrera le journal et se relancera.";
+"restart" = "Mettre à jour et relancer";
+"later" = "Plus tard";
+"current" = "Vous êtes à jour";
+"version" = "Vous utilisez Mejournal %@.";
+"downloading" = "Téléchargement…";
+"finish" = "Relancer pour terminer";
+"upgrade" = "Installer %@ et relancer";
+"paused" = "Mise à jour suspendue";
+
+"closeDialog" = "Fermez d’abord la boîte de dialogue.";
+"draft" = "Enregistrez ou annulez la note en cours.";
+"composing" = "Terminez la saisie en cours.";
+"unsent" = "Envoyez ou effacez le brouillon de votre avis.";
+"unsaved" = "Échec de l’enregistrement. Vérifiez l’espace disque et les droits du dossier.";
+"ok" = "OK";
+"updateFailed" = "Échec de la mise à jour de Mejournal";
+"website" = "Site officiel";
+
+"invalidUpdate" = "Vérification impossible. Installation interrompue. Réessayez plus tard.";
+"offline" = "Vérifiez votre connexion, puis réessayez.";
+"location" = "Placez Mejournal dans un dossier Applications accessible en écriture ou installez la mise à jour depuis le site.";
+"restartFailed" = "Échec du lancement. La version précédente a été restaurée.";
+"recovery" = "Impossible de relancer Mejournal. L’original se trouve dans %@. Réinstallez l’app depuis le site.";
+
+"qToday" = "aujourd’hui";
+"qYesterday" = "hier";
+"qTwoDays" = "avant-hier";
+"qMonth" = "ce mois-ci";
+"qLastMonth" = "le mois dernier";
+"qYear" = "cette année";
+"qLastYear" = "l’année dernière";

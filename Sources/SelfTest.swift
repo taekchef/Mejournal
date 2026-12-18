@@ -17,7 +17,7 @@ enum SelfTest {
 
     static func run() -> Bool {
         _ = NSApplication.shared
-        print("Mejournal self-test")
+        print("Mejournal self-test", LocalizedDate.language, LocalizedDate.locale.identifier)
         dates()
         richText()
         storage()
@@ -51,6 +51,9 @@ enum SelfTest {
         let automatic = FeedbackIssue(subject: "", text: "想改日历。\n从周日开始。", topics: [])
         check(automatic?.title == "想改日历。" && automatic?.body == "从周日开始。",
               "an optional title comes from the first sentence without duplicating it")
+        let latin = FeedbackIssue(subject: "", text: "Issue in 1.0.9. More details.", topics: [])
+        check(latin?.title == "Issue in 1.0.9." && latin?.body == "More details.",
+              "a period followed by a space ends a title, version numbers stay intact")
         let issue = FeedbackIssue(subject: "  日历  ", text: "想改起始日。", topics: ["建议", "日历", "搜索"])!
         let payload = try? JSONSerialization.jsonObject(with: JSONEncoder().encode(issue)) as? [String: String]
         check(payload == ["title": "日历", "body": "建议 · 日历 · 搜索\n\n想改起始日。"],
@@ -98,13 +101,18 @@ enum SelfTest {
         check(Day(iso: "2026-13-01") == nil, "rejects month 13")
         check(Day(iso: "2026-1-7") == nil, "rejects an unpadded date")
         check(Day(year: 2026, month: 12, day: 7).weekday == 2, "2026-12-07 is a Monday")
-        check(Day(year: 2026, month: 12, day: 6).column == 6, "Sunday lands in the last column")
-        check(Day(year: 2026, month: 12, day: 7).title == "2026年12月7日 星期一", "title reads naturally")
+        check(Day(year: 2026, month: 12, day: 6).column == (8 - Calendar.current.firstWeekday) % 7,
+              "Sunday follows the local start of the week")
+        let monday = Day(year: 2026, month: 12, day: 7)
+        check(monday.title.contains("2026") && monday.iso == "2026-12-07", "date presentation keeps the file key intact")
+        if LocalizedDate.language == "zh-Hans" {
+            check(monday.title == "2026年12月7日 星期一", "Chinese heading keeps its familiar wording")
+        }
         check(Day.days(inMonthOf: 2028, month: 2) == 29, "2028 has a leap February")
         check(Day(year: 2026, month: 12, day: 31).adding(days: 1) == Day(year: 2027, month: 1, day: 1), "rolls over the year")
         check(Day(year: 2026, month: 3, day: 1).adding(days: -1) == Day(year: 2026, month: 2, day: 28), "rolls back the month")
         check(Day(year: 2026, month: 12, day: 31).distance(to: Day(year: 2027, month: 1, day: 2)) == 2, "counts days apart")
-        check(Month(year: 2026, ordinal: 12).leadingGaps == 1, "December 2026 starts on Tuesday")
+        check(Month(year: 2026, ordinal: 12).leadingGaps == (10 - Calendar.current.firstWeekday) % 7, "December 2026 starts on Tuesday")
         check(Month(year: 2026, ordinal: 11).adding(months: 1) == Month(year: 2026, ordinal: 12), "adds a month")
         check(Month(year: 2026, ordinal: 12).adding(months: 1) == Month(year: 2027, ordinal: 1), "adds a month into a new year")
         check(Month(year: 2026, ordinal: 1).adding(months: -1) == Month(year: 2025, ordinal: 12), "subtracts a month into the old year")
@@ -117,6 +125,11 @@ enum SelfTest {
         check(Clock.today(now: at(3, 59), calendar: calendar) == Day(year: 2026, month: 12, day: 6), "3:59 still belongs to the day before")
         check(Clock.today(now: at(4, 0), calendar: calendar) == Day(year: 2026, month: 12, day: 7), "4:00 turns the page")
         check(Clock.today(now: at(23, 59), calendar: calendar) == Day(year: 2026, month: 12, day: 7), "23:59 is the same day")
+        var buddhist = Calendar(identifier: .buddhist)
+        buddhist.timeZone = calendar.timeZone
+        check(Clock.today(now: at(4, 0), calendar: buddhist).iso == "2026-12-07" &&
+              Clock.localDate(at(0, 30), calendar: buddhist).iso == "2026-12-07",
+              "entry keys stay Gregorian in the local time zone, including when the system uses the Buddhist calendar")
         let next = Clock.nextRollover(after: at(15, 0), calendar: calendar)
         check(calendar.dateComponents([.hour, .minute, .day], from: next) == DateComponents(day: 8, hour: 4, minute: 0), "next rollover is tomorrow at 4:00")
     }
@@ -247,6 +260,15 @@ enum SelfTest {
             named(words).flatMap { $0.days(today: today, written: written) }
         }
 
+        check(named("YESTERDAY") == [.day(today.adding(days: -1))] && named(tr("qYesterday")) == named("昨天"),
+              "relative dates in the active language, English and Chinese agree")
+        check(named("Monday") == [.weekday(2)] && named(today.weekdayName) == [.weekday(2)], "localized weekdays")
+        check(named("Dec 7") == [.date(month: 12, day: 7)] && named("30 February").isEmpty, "named months validate days")
+        check(named(LocalizedDate.shortMonths[11]) == [.month(Month(year: 2026, ordinal: 12))],
+              "the month displayed in the grid is searchable")
+        let monthName = LocalizedDate.full.monthSymbols[11]
+        check(named("7 " + monthName) == [.date(month: 12, day: 7)], "the full localized month name accepts a day")
+        check(named(tr("qLastMonth")) == [.month(Month(year: 2026, ordinal: 11))], "local relative month")
         check(named("12月7日") == [.date(month: 12, day: 7)], "12月7日")
         check(named("12-7") == [.date(month: 12, day: 7)], "12-7")
         check(named("12/07") == [.date(month: 12, day: 7)], "12/07")
@@ -324,8 +346,8 @@ enum SelfTest {
               "excerpts skip empty paragraphs, strip markup and keep the closing quotation mark")
         check(CalendarPreview.firstSentence("We walked 3.5 km. It rained.") == "We walked 3.5 km.",
               "a decimal point is not a sentence ending")
-        check(CalendarPreview.excerpt(Entry(date: book.today.iso, body: "<p><img src=\"a.png\"></p>")) == "〔图片〕" &&
-              CalendarPreview.excerpt(Entry(date: book.today.iso, notes: [Note(paragraph: 0, text: "待看", date: book.today.iso)])) == "批注 · 待看",
+        check(CalendarPreview.excerpt(Entry(date: book.today.iso, body: "<p><img src=\"a.png\"></p>")) == tr("picture") &&
+              CalendarPreview.excerpt(Entry(date: book.today.iso, notes: [Note(paragraph: 0, text: "待看", date: book.today.iso)])) == tr("note") + " · 待看",
               "image-only and note-only days have a readable excerpt")
         let short = "下了整天的雨。"
         check(CalendarPreview.wrap(short, width: 358, limit: 2) == [short], "a short sentence stays intact")
@@ -388,7 +410,7 @@ enum SelfTest {
         let initialPage = editor.frame
         let initialSteps = sheet.previousDay.frame
         check(sheet.todayButton.isHidden && sheet.dateButton.toolTip == nil, "today's page carries no way back, and nothing to tell")
-        check(!sheet.placeholder.isHidden && sheet.placeholder.text.string == "今日无事。", "a day with nothing on it says so")
+        check(!sheet.placeholder.isHidden && sheet.placeholder.text.string == tr("quietToday"), "a day with nothing on it says so")
         check(sheet.placeholder.text.attribute(.foregroundColor, at: 0, effectiveRange: nil) as? NSColor === Theme.faint,
               "and says it in a grey that is plainly not ink")
         check(sheet.previousDay.isEnabled && !sheet.nextDay.isEnabled, "the page can step a day back, and there is no day after today")
@@ -416,7 +438,7 @@ enum SelfTest {
         check(journal.page.notes.isHidden && journal.page.lines.isHidden, "a past day without notes reserves no margin")
         check(sheet.dayHeader.frame == initialHeader && editor.frame.origin == initialPage.origin &&
               editor.frame.width == initialPage.width, "reading an old page keeps the same origin and line width as today")
-        check(sheet.todayButton.text == "回到今天" && sheet.todayButton.accessibilityLabel() == "回到今天" &&
+        check(sheet.todayButton.text == tr("today") && sheet.todayButton.accessibilityLabel() == tr("today") &&
               sheet.todayButton.frame.minX == sheet.dayHeader.frame.maxX + 12,
               "the return action is named beside the date controls")
         check(sheet.dateButton.toolTip == nil, "a page written on its own day has nothing to tell")
@@ -430,7 +452,7 @@ enum SelfTest {
         check(sheet.dayHeader.frame == initialHeader && sheet.placeholder.frame.origin == initialPage.origin,
               "a backfill opens on the same first line")
         check(editor.isEditable && !sheet.placeholder.isHidden, "a day that went by unwritten is open for writing straight away")
-        check(sheet.placeholder.text.string == "这一天无事。", "and speaks of the day, not of today")
+        check(sheet.placeholder.text.string == tr("quietPast"), "and speaks of the day, not of today")
         check((try? store.read(missed)) == nil, "and leaves no file until something is said")
         type("补上的")
         check((try? store.read(missed))?.written == today.iso, "a late page records the day it was really written")
@@ -444,7 +466,7 @@ enum SelfTest {
         journal.show(missed)
         check(editor.isEditable && sheet.dateButton.toolTip == nil, "a page written late today stays open for the rest of the day")
         journal.show(december1st)
-        check(!editor.isEditable && sheet.dateButton.toolTip == "写于12月6日", "a page written late before tells the pointer when")
+        check(!editor.isEditable && sheet.dateButton.toolTip == tr("writtenOn", yesterday.shortTitle()), "a page written late before tells the pointer when")
 
         // The calendar takes the page's place, with its search box. Opening it from the date line
         // takes the steps with it: nothing says the pointer left, and they must not stay out.
@@ -455,7 +477,7 @@ enum SelfTest {
         check(journal.page.notes.isHidden, "the margin steps aside for the calendar")
         check(!sheet.search.isHidden && journal.search.query.isEmpty && journal.search.field.placeholderString == nil, "the search box is there, empty and unlabelled")
         check(sheet.todayButton.isHidden, "no way back is offered while today is in view")
-        check(almanac.title.text == "2026年12月", "the date line became the calendar's title")
+        check(almanac.title.text == Month(today).title, "the date line became the calendar's title")
         check(overlaps().isEmpty, "nothing in the calendar lies over anything else  \(overlaps())")
         let preview = almanac.grid.preview
         func pointAtCell(_ index: Int) {
@@ -493,8 +515,8 @@ enum SelfTest {
         almanac.step(-1)
         check(preview.isHidden && preview.activeDay == nil, "moving to another month clears the preview")
         _ = overlaps()
-        check(!sheet.todayButton.isHidden && sheet.todayButton.text == "回到本月" &&
-              sheet.todayButton.accessibilityLabel() == "回到本月" && sheet.todayButton.frame.minX == almanac.next.frame.maxX + 12,
+        check(!sheet.todayButton.isHidden && sheet.todayButton.text == tr("thisMonth") &&
+              sheet.todayButton.accessibilityLabel() == tr("thisMonth") && sheet.todayButton.frame.minX == almanac.next.frame.maxX + 12,
               "the calendar offers a return to the current month beside its steps")
         almanac.stepDown()
         check(almanac.level == .months, "the title steps down to the months")
@@ -504,7 +526,7 @@ enum SelfTest {
         let late = Day(year: 2026, month: 11, day: 30)
         check(journal.day == late && sheet.mode == .page && !editor.isHidden, "choosing a day brings its page back")
         _ = overlaps()
-        check(editor.isEditable && !sheet.placeholder.isHidden && sheet.placeholder.text.string == "这一天无事。", "a day that was never written opens for writing, saying so in its own words")
+        check(editor.isEditable && !sheet.placeholder.isHidden && sheet.placeholder.text.string == tr("quietPast"), "a day that was never written opens for writing, saying so in its own words")
 
         // The return command acts on the current view.
         journal.openCalendar()
@@ -564,7 +586,7 @@ enum SelfTest {
         check(list.rows.last?.detail.string == "跑步五公里。", "a day that was written comes with its words")
         query("2")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 2)), .day(Day(year: 2026, month: 12, day: 2))]
-              && list.rows.last?.detail.string == "这一天无事。",
+              && list.rows.last?.detail.string == tr("quietPast"),
               "“2” lists February and the 2nd, written or not  got \(list.rows.map(\.target))")
         query("12")
         check(list.rows.map(\.target) == [.month(Month(year: 2026, ordinal: 12)), .day(Day(year: 2026, month: 11, day: 12))], "“12” lists December and the 12th")
@@ -580,7 +602,7 @@ enum SelfTest {
         // Nothing found says so. Escape takes the words back first.
         journal.openSearch()
         query("橘子")
-        check(list.rows.isEmpty && list.message == "没有找到「橘子」" && sheet.showsResults, "words that are nowhere say so")
+        check(list.rows.isEmpty && list.message == tr("noResults", "橘子") && sheet.showsResults, "words that are nowhere say so")
         check(journal.cancel() && sheet.mode == .calendar && journal.search.query.isEmpty && !sheet.showsResults, "Escape takes the words first and leaves the calendar")
         check(journal.cancel() && sheet.mode == .page && !journal.isSearching, "and again puts the calendar away")
 
@@ -669,9 +691,9 @@ enum SelfTest {
         journal.cancel()
         journal.show(today)
         click(sheet.dateButton)
-        // 3 December 2026 is a Thursday: fourth column, first row of days.
         let grid = almanac.grid.frame
-        click(NSPoint(x: grid.minX + 3.5 * grid.width / 7, y: grid.minY + Almanac.weekdayRow + 22))
+        let cell = almanac.rect(almanac.month.leadingGaps + 2, width: grid.width)
+        click(NSPoint(x: grid.minX + cell.midX, y: grid.minY + cell.midY))
         check(journal.day == Day(year: 2026, month: 12, day: 3) && sheet.mode == .page, "clicking a day opens it")
 
         click(sheet.dateButton)
@@ -728,7 +750,7 @@ enum SelfTest {
         check(overlaps().isEmpty, "a narrow list lies nothing over anything  \(overlaps())")
         command(#selector(NSResponder.insertNewline(_:)))
         check(sheet.mode == .page && journal.isSearching, "the box is on the narrow page")
-        check(sheet.search.frame == narrowSearch && sheet.todayButton.text == "回到今天" &&
+        check(sheet.search.frame == narrowSearch && sheet.todayButton.text == tr("today") &&
               sheet.dayHeader.frame.maxX + 12 <= sheet.todayButton.frame.minX &&
               sheet.todayButton.frame.maxX + 12 <= sheet.search.frame.minX,
               "the full return label fits beside the date without moving search on a narrow window")

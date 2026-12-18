@@ -136,7 +136,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
         page.onLayoutNotes = { [weak self] in self?.layoutNotes() }
         sheet.onLayout = { [weak self] in self?.positionOverlays() }
-        onError = { [weak self] error in self?.notice.show("操作未完成：\(error.localizedDescription)") }
+        onError = { [weak self] error in self?.notice.show(tr("failed", error.localizedDescription)) }
     }
 
     // MARK: - Showing a day
@@ -237,7 +237,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         // A page written for a day that had gone by looks like any other. Only the pointer is
         // told, resting on the date, when the words were really written.
         let writtenOn = editor.isEditable ? nil : entry?.written.flatMap(Day.init(iso:))
-        sheet.dateButton.toolTip = writtenOn.map { "写于" + $0.shortTitle(relativeTo: day) }
+        sheet.dateButton.toolTip = writtenOn.map { tr("writtenOn", $0.shortTitle(relativeTo: day)) }
     }
 
     /// Only actual notes and open drafts need space on the right.
@@ -345,7 +345,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
             let path = try store.addImage(data, extension: ext, for: day)
             guard let cell = loadImage(path) else {
                 store.deleteImage(atPath: path)
-                throw Failure(message: "这张图片读不出来")
+                throw Failure(message: tr("badImage"))
             }
             editor.insertImage(cell)
             // The picture's file already exists; the page that points at it should too.
@@ -361,7 +361,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = [.png, .jpeg, .gif, .webP]
-        panel.message = "选择要贴进这一天的图片"
+        panel.message = tr("chooseImage")
         panel.begin { [weak self] response in
             guard response == .OK else { return }
             for url in panel.urls {

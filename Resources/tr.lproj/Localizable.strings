@@ -1,0 +1,167 @@
+"about" = "Mejournal Hakkında";
+"settingsMenu" = "Ayarlar…";
+"letterMenu" = "Karşılama Mektubu…";
+"services" = "Servisler";
+"hide" = "Mejournal’ı Gizle";
+"hideOthers" = "Diğerlerini Gizle";
+"showAll" = "Tümünü Göster";
+"quit" = "Mejournal’dan Çık";
+
+"edit" = "Düzen";
+"undo" = "Geri Al";
+"redo" = "Yinele";
+"cut" = "Kes";
+"copy" = "Kopyala";
+"paste" = "Yapıştır";
+"selectAll" = "Tümünü Seç";
+"findMenu" = "Bul…";
+"nextHit" = "Sonrakini Bul";
+"prevHit" = "Öncekini Bul";
+"insert" = "Resim Ekle…";
+
+"format" = "Biçim";
+"bold" = "Kalın";
+"italic" = "İtalik";
+"underline" = "Altı Çizili";
+"strike" = "Üstü Çizili";
+"black" = "Siyah";
+"red" = "Kırmızı";
+"journal" = "Günlük";
+"today" = "Bugüne Dön";
+"prevDay" = "Önceki Gün";
+"nextDay" = "Sonraki Gün";
+"pickDay" = "Tarih Seç…";
+
+"openCalendar" = "Takvimi Aç";
+"backCalendar" = "Takvime Dön";
+"thisMonth" = "Bu Ay";
+"quietToday" = "Sakin bir gün.";
+"quietPast" = "Sakin bir gündü.";
+"writtenOn" = "%@ tarihinde yazıldı";
+"chooseImage" = "Bu sayfa için bir resim seç";
+"badImage" = "Resim okunamadı.";
+"failed" = "İşlem tamamlanamadı. %@";
+
+"prevMonth" = "Önceki Ay";
+"nextMonth" = "Sonraki Ay";
+"prevYear" = "Önceki Yıl";
+"nextYear" = "Sonraki Yıl";
+"prevDecade" = "On Yıl Geri";
+"nextDecade" = "On Yıl İleri";
+"entryCount" = "Kayıt · %@";
+"picture" = "[Resim]";
+"openEntry" = "%@ gününü aç, %@";
+
+"searchHint" = "Tarih veya metin ara";
+"clear" = "Temizle";
+"noResults" = "“%@” için sonuç yok";
+"note" = "Not";
+"notes" = "Notlar";
+"newNote" = "Not ekle";
+"noteText" = "Not metni";
+"noteHint" = "Bir not yaz…";
+"detached" = "Metin silindi";
+"delete" = "Sil";
+"cancel" = "Vazgeç";
+"add" = "Ekle";
+"save" = "Kaydet";
+
+"letter" = "Karşılama Mektubu";
+"hello" = "Merhaba, Mejournal’ı kullandığın için teşekkürler.";
+"invitation" = "Bir sorun veya önerin varsa Ayarlar’dan bize istediğin zaman [geri bildirim] gönderebilirsin.";
+"closing" = "Umarız seversin.";
+"demoHelp" = "Ayarlar’dan geri bildirim göndermeyi görmek için üzerine gel veya tıkla.";
+"begin" = "Başla";
+"writeToday" = "Bugünün sayfasına yaz";
+
+"icon" = "Simge";
+"feedback" = "Geri Bildirim";
+"send" = "Gönder";
+"problem" = "Sorun";
+"idea" = "Öneri";
+"related" = "Özellikler";
+"settings" = "Ayarlar";
+"subject" = "Başlık";
+"message" = "İçerik";
+"category" = "Tür";
+"optional" = "İsteğe bağlı";
+"subjectHint" = "Kısa özet (isteğe bağlı)";
+"subjectLabel" = "Başlık, isteğe bağlı";
+"bodyHint" = "Sorunun veya önerin nedir?";
+"bodyLabel" = "İçerik gerekli";
+
+"writing" = "Yazma";
+"calendar" = "Takvim";
+"search" = "Arama";
+"images" = "Resimler";
+"formatting" = "Metin biçimi";
+"theme" = "Görünüm";
+"installation" = "Kurulum ve güncelleme";
+"other" = "Diğer";
+"reset" = "Temizle";
+"done" = "Bitti";
+"chooseTopics" = "Bir veya daha fazla özellik seç";
+"selected" = "Seçilen · %@";
+
+"public" = "GitHub hesabınla herkese açık paylaşılır. Günlüğün eklenmez.";
+"postedThanks" = "Geri bildirimin için teşekkürler.";
+"submitted" = "%@ üzerinde yayımlandı · Issue #%@";
+"submitting" = "%@ hedefine gönderiliyor…";
+"sending" = "İletiliyor";
+"view" = "Göster";
+"enterWhenSending" = "Gönderirken belirteç";
+"cli" = "GitHub CLI hesabı";
+"tokenTitle" = "GitHub hesabınla gönder";
+"tokenInfo" = "Geri bildirimin taekchef/Mejournal üzerinde herkese açık olacak. Issue açma yetkisi olan kişisel erişim belirteci kullan. Bir kez kullanılır ve saklanmaz.";
+"token" = "GitHub kişisel erişim belirteci";
+"manage" = "Belirteçleri yönet…";
+
+"signIn" = "Geçerli bir GitHub belirteciyle tekrar dene.";
+"denied" = "Erişim reddedildi. GitHub izinlerini denetle.";
+"disabled" = "Issue özelliği şu anda kapalı.";
+"invalid" = "Başlığı ve içeriği denetle.";
+"limited" = "Çok fazla istek. Daha sonra tekrar dene.";
+"uncertain" = "Sonuç bilinmiyor. Tekrar göndermeden önce GitHub’a bak.";
+
+"mark" = "Sayfa";
+"signature" = "Sayfa ve ad";
+"dockInfo" = "Uygulama açıkken Dock simgesi değişir. Finder aynı kalır.";
+"demoTitle" = "Hafta başlangıcı";
+"demoText" = "Hafta pazar günü başlayabilir mi?";
+
+"checkUpdates" = "Güncellemeleri Denetle…";
+"autoUpdates" = "Güncellemeleri Otomatik Denetle";
+"checking" = "Güncellemeler Denetleniyor…";
+"available" = "Mejournal %@ hazır";
+"updateHelp" = "Mejournal güncellemeyi indirecek, günlüğünü kaydedip yeniden açılacak.";
+"restart" = "Güncelle ve Yeniden Başlat";
+"later" = "Sonra";
+"current" = "Sürümün güncel";
+"version" = "Mejournal %@ kullanıyorsun.";
+"downloading" = "İndiriliyor…";
+"finish" = "Bitirmek İçin Yeniden Başlat";
+"upgrade" = "%@ sürümünü yükle ve yeniden başlat";
+"paused" = "Güncelleme bekletiliyor";
+
+"closeDialog" = "Önce iletişim kutusunu kapat.";
+"draft" = "Önce notu kaydet veya iptal et.";
+"composing" = "Önce yazmayı bitir.";
+"unsent" = "Önce geri bildirim taslağını gönder veya temizle.";
+"unsaved" = "Günlük kaydedilemedi. Disk alanını ve klasör izinlerini denetle.";
+"ok" = "Tamam";
+"updateFailed" = "Mejournal güncellenemedi";
+"website" = "Web sitesine git";
+
+"invalidUpdate" = "Doğrulama başarısız. Yükleme durdu. Daha sonra tekrar dene.";
+"offline" = "Bağlantını denetleyip tekrar dene.";
+"location" = "Mejournal’ı yazılabilir bir Uygulamalar klasörüne taşı veya web sitesinden güncelle.";
+"restartFailed" = "Yeni sürüm açılmadı. Önceki sürüm geri yüklendi.";
+"recovery" = "Uygulama açılamadı. Önceki sürüm %@ konumunda. Web sitesinden yeniden yükle.";
+
+"qToday" = "bugün";
+"qYesterday" = "dün";
+"qTwoDays" = "önceki gün";
+"qMonth" = "bu ay";
+"qLastMonth" = "geçen ay";
+"qYear" = "bu yıl";
+"qLastYear" = "geçen yıl";

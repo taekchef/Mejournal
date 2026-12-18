@@ -95,7 +95,7 @@ extension Journal {
         }
         let row = editor.convert(line, to: page.document)
         let limit = page.notes.frame.minX + (page.lines.isHidden ? 0 : NotesPanel.inset) - 2
-        let width = min(52, limit - row.maxX - 3)
+        let width = min(NoteTrigger.preferredWidth, limit - row.maxX - 3)
         let x = min(row.maxX + 6, limit - width)
         noteTrigger.frame = NSRect(x: x, y: row.midY - 14, width: width, height: 28)
         noteTrigger.isHidden = false

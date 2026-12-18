@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,26 +9,26 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#252823" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=1.0.9">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=1.1.0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mejournal">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:url" content="https://taekchef.github.io/Mejournal/">
 <meta property="og:title" content="Mejournal — 一张纸的日记，给 macOS">
 <meta property="og:description" content="一天一页，离线写作。原生 Swift 写成。">
-<meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png?v=1.0.9">
+<meta property="og:image" content="https://taekchef.github.io/Mejournal/og.png?v=1.1.0">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css?v=1.0.9.1">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 </head>
 <body id="top">
 
 <header class="bar">
   <span class="bar__seat" data-morph-to="logo" aria-hidden="true"></span>
-  <p class="thanks"><span>感谢</span><a href="https://x.com/Ego_stultos_odi" aria-label="林圣的 X 主页">林圣</a><span>开源</span></p>
-  <nav class="bar__right" aria-label="站点">
-    <a class="quiet" href="#download">下载 ↓</a>
+  <p class="thanks" lang="zh-Hans" title="感谢林圣开源"><span>感谢</span><a href="https://x.com/Ego_stultos_odi" aria-label="林圣 · X">林圣</a><span>开源</span></p>
+  <nav class="bar__right" aria-label="Mejournal">
+    <a class="quiet" href="#download" data-copy="nav">下载 ↓</a>
     <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>
   </nav>
 </header>
@@ -38,25 +38,27 @@
   <section class="hero">
     <div class="col intro">
       <div class="hero__seat" data-morph-from="logo">
-        <a class="icon" data-morph-el="logo" href="#top" aria-label="Mejournal，回到页首">
+        <a class="icon" data-morph-el="logo" href="#top" aria-label="Mejournal ↑">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png?v=1.0.9">
-            <img src="icon.png?v=1.0.9" width="512" height="512" alt="">
+            <source media="(prefers-color-scheme: dark)" srcset="icon-dark.png?v=1.1.0">
+            <img src="icon.png?v=1.1.0" width="512" height="512" alt="">
           </picture>
         </a>
       </div>
       <div>
-        <h1>一张纸的日记。</h1>
-        <p class="lead">给 macOS。离线写作，一天一页。</p>
-        <p class="get"><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg">下载 Mejournal ↓</a> <a class="quiet" href="#install-help">安装帮助</a></p>
-        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.9">v1.0.9</a> · Apple 芯片 · macOS 12 或更新 · 开源</p>
+        <h1 data-copy="hero">一张纸的日记。</h1>
+        <p data-copy="lead" class="lead">给 macOS。离线写作，一天一页。</p>
+        <p class="get"><a class="download" data-installer href="https://github.com/taekchef/Mejournal/releases/download/v1.1.0/Mejournal-macOS.dmg" data-copy="get">下载 Mejournal ↓</a> <a class="quiet" href="#install-help" data-copy="help">安装帮助</a></p>
+        <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.1.0">v1.1.0</a> · <span data-copy="system">Apple 芯片 · macOS 12 或更新</span> · <span data-copy="open">开源</span>
+          <label class="language" hidden><span aria-hidden="true"></span><select aria-label="语言"></select></label>
+        </p>
       </div>
     </div>
     <div class="col shot">
       <figure class="window">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png?v=1.0.9">
-          <img src="shots/page.png?v=1.0.9" width="1380" height="810" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
+          <source media="(prefers-color-scheme: dark)" srcset="shots/dark/page.png?v=1.1.0">
+          <img src="shots/page.png?v=1.1.0" width="1380" height="810" data-alt="daily" alt="Mejournal 的一页：左上是日期，下面是这一天写的三段字">
         </picture>
         <span class="lights" aria-hidden="true"></span>
       </figure>
@@ -65,128 +67,128 @@
 
   <section class="uses">
     <div class="col">
-      <h2>用起来是这样</h2>
+      <h2 data-copy="uses">用起来是这样</h2>
 
       <article class="feature">
-        <h3>一天一页。</h3>
-        <p>鼠标停在日期上，点左右箭头翻一天，点日期打开日历。看旧日记时，点日期旁的「回到今天」就能继续写日记。今天的空白页写着灰字「今日无事。」，过去的写着「这一天无事。」，都可以直接打字。</p>
+        <h3 data-copy="daily">一天一页。</h3>
+        <p data-copy="dailyInfo">鼠标停在日期上，点左右箭头翻一天，点日期打开日历。看旧日记时，点「回到今天」就能继续写日记。今天的空白页写着灰字「今日无事。」，过去的写着「这一天无事。」，都可以直接打字。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png?v=1.0.9">
-            <img src="shots/days.png?v=1.0.9" width="1380" height="810" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/days.png?v=1.1.0">
+            <img src="shots/days.png?v=1.1.0" width="1380" height="810" data-alt="dailyInfo" alt="鼠标停在日期行上，日期后面出现了前后两天的箭头" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
       <article class="feature" id="calendar">
-        <h3>在日历里读几句。</h3>
-        <p>鼠标停在写过的日期上，日历下方就会出现那天的第一段。点标题切到月视图，再点一次切到年视图。按月看，最多摘三篇。按年看，每个有记录的季度各摘一篇。</p>
-        <p>点摘录读全文，再按 Esc 或点「返回日历」，就能回到刚才的位置。</p>
+        <h3 data-copy="calendarH">在日历里读几句。</h3>
+        <p data-copy="calendarInfo">鼠标停在写过的日期上，日历下方就会出现那天的第一段。点标题切到月视图，再点一次切到年视图。按月看，最多摘三篇。按年看，每个有记录的季度各摘一篇。</p>
+        <p data-copy="returnInfo">点摘录读全文，再按 Esc 或点「返回日历」，就能回到刚才的位置。</p>
       </article>
-      <div class="shot calendar-shots" role="group" aria-label="切换日历截图">
-        <input id="by-day" type="radio" name="period" checked><label for="by-day">日视图</label>
-        <input id="by-month" type="radio" name="period"><label for="by-month">月视图</label>
-        <input id="by-year" type="radio" name="period"><label for="by-year">年视图</label>
+      <div class="shot calendar-shots" role="group" data-label="calendar" aria-label="日历">
+        <input id="by-day" type="radio" name="period" checked><label for="by-day" data-copy="day">日视图</label>
+        <input id="by-month" type="radio" name="period"><label for="by-month" data-copy="month">月视图</label>
+        <input id="by-year" type="radio" name="period"><label for="by-year" data-copy="year">年视图</label>
         <figure class="window">
           <picture class="by-day">
-            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/calendar.png?v=1.0.9" width="780" height="780">
-            <source media="(max-width: 640px)" srcset="shots/narrow/calendar.png?v=1.0.9" width="780" height="780">
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png?v=1.0.9">
-            <img src="shots/calendar.png?v=1.0.9" width="1380" height="810" alt="日视图，12 月 7 日的日记首段显示在日历下方" loading="lazy">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/calendar.png?v=1.1.0" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/calendar.png?v=1.1.0" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/calendar.png?v=1.1.0">
+            <img src="shots/calendar.png?v=1.1.0" width="1380" height="810" data-alt="day" alt="日视图，12 月 7 日的日记首段显示在日历下方" loading="lazy">
           </picture>
           <picture class="by-month">
-            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/months.png?v=1.0.9" width="780" height="780">
-            <source media="(max-width: 640px)" srcset="shots/narrow/months.png?v=1.0.9" width="780" height="780">
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/months.png?v=1.0.9">
-            <img src="shots/months.png?v=1.0.9" width="1380" height="810" alt="月视图，12 月的五篇日记中摘出 1 日、4 日和 7 日的开头" loading="lazy">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/months.png?v=1.1.0" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/months.png?v=1.1.0" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/months.png?v=1.1.0">
+            <img src="shots/months.png?v=1.1.0" width="1380" height="810" data-alt="month" alt="月视图，12 月的五篇日记中摘出 1 日、4 日和 7 日的开头" loading="lazy">
           </picture>
           <picture class="by-year">
-            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/years.png?v=1.0.9" width="780" height="780">
-            <source media="(max-width: 640px)" srcset="shots/narrow/years.png?v=1.0.9" width="780" height="780">
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/years.png?v=1.0.9">
-            <img src="shots/years.png?v=1.0.9" width="1380" height="810" alt="年视图，2026 年的四个季度各有一句日记原文和对应的日期" loading="lazy">
+            <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="shots/narrow/dark/years.png?v=1.1.0" width="780" height="780">
+            <source media="(max-width: 640px)" srcset="shots/narrow/years.png?v=1.1.0" width="780" height="780">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/years.png?v=1.1.0">
+            <img src="shots/years.png?v=1.1.0" width="1380" height="810" data-alt="year" alt="年视图，2026 年的四个季度各有一句日记原文和对应的日期" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
       <article class="feature">
-        <h3>搜日期，也搜文字。</h3>
-        <p>输入 <code>1</code>，列出 1月 和最近的一个 1 号；输入 <code>12月4日</code>，就是那一天；<code>昨天</code>、<code>星期一</code> 也认。搜文字，则列出写到它的每一天和那句话，再用箭头逐处跳。</p>
+        <h3 data-copy="searchH">搜日期，也搜文字。</h3>
+        <p data-copy="searchInfo">输入「1」，列出一月和最近的一个 1 号。输入「12月4日」，就是那一天。「昨天」「星期一」也认。搜文字会列出写到它的每一天和那句话，再用箭头逐处跳。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png?v=1.0.9">
-            <img src="shots/search.png?v=1.0.9" width="1380" height="810" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/search.png?v=1.1.0">
+            <img src="shots/search.png?v=1.1.0" width="1380" height="810" data-alt="searchH" alt="搜索「海边」：列出写到它的三天，每一条带着那句话" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
       <article class="feature">
-        <h3>批注。</h3>
-        <p>今天正在写的日记也能批注。鼠标停在段落上，点行尾的「批注」，给整段留句话。只想批几个字，就先选中它们。在页边直接写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。</p>
+        <h3 data-copy="noteH">批注</h3>
+        <p data-copy="noteInfo">今天正在写的日记也能批注。鼠标停在段落上，点行尾的「批注」，给整段留句话。只想批几个字，就先选中它们。在页边直接写批注，回车换行，⌘ 回车保存，Esc 取消。继续写时，批注会跟着原文移动。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png?v=1.0.9">
-            <img src="shots/notes.png?v=1.0.9" width="1380" height="810" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/notes.png?v=1.1.0">
+            <img src="shots/notes.png?v=1.1.0" width="1380" height="810" data-alt="noteInfo" alt="一页旧日记，右边是批注栏，两条批注各用一条线连到正文的一段字上" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
       <article class="feature">
-        <h3>图片和格式。</h3>
-        <p>图片粘贴或拖进来就行。选中文字，出现一排小工具：加粗、下划线、删除线，墨黑和丹红两种颜色。</p>
+        <h3 data-copy="imagesH">图片和格式。</h3>
+        <p data-copy="imageInfo">图片粘贴或拖进来就行。选中文字，就能加粗、加下划线或删除线，也能选墨黑或丹红。</p>
       </article>
       <div class="col shot">
         <figure class="window">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png?v=1.0.9">
-            <img src="shots/format.png?v=1.0.9" width="1380" height="810" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/format.png?v=1.1.0">
+            <img src="shots/format.png?v=1.1.0" width="1380" height="810" data-alt="imageInfo" alt="选中一段字，上面浮着一排小工具：加粗、下划线、删除线和两个颜色" loading="lazy">
           </picture>
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
 
       <article class="feature" id="welcome">
-        <h3>一封欢迎信。</h3>
-        <p>第一次打开，点信右下角的「开始」，就能写今天的日记。鼠标停在「反馈」两个字上，可以看到如何打开反馈表单。</p>
-        <p>按 ⌘, 打开设置，选「反馈」。写下遇到的问题或建议就能发送，标题和分类都可以留空。反馈会用你的 GitHub 账号公开发布到 <a class="quiet" href="https://github.com/taekchef/Mejournal/issues">Mejournal Issues ↗</a>。</p>
+        <h3 data-copy="letterH">一封欢迎信。</h3>
+        <p data-copy="letterInfo">第一次打开，点信右下角的「开始」，就能写今天的日记。鼠标停在「反馈」两个字上，可以看到如何打开反馈表单。</p>
+        <p data-copy="feedbackInfo">按 ⌘, 打开设置，选「反馈」。写下遇到的问题或建议就能发送，标题和分类都可以留空。反馈会用你的 GitHub 账号公开发布到 <a class="quiet" href="https://github.com/taekchef/Mejournal/issues">Mejournal Issues ↗</a>。</p>
       </article>
       <div class="shot welcome-shots">
         <figure class="window letter">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/letter.png?v=1.0.9">
-            <img src="shots/letter.png?v=1.0.9" width="1104" height="656" alt="欢迎信中标出了「反馈」，右下角是「开始」" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/letter.png?v=1.1.0">
+            <img src="shots/letter.png?v=1.1.0" width="1104" height="656" data-alt="letter" alt="欢迎信中标出了「反馈」，右下角是「开始」" loading="lazy">
           </picture>
         </figure>
         <figure class="window feedback">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/feedback.png?v=1.0.9">
-            <img src="shots/feedback.png?v=1.0.9" width="884" height="720" alt="设置里的反馈表单，可以选问题或建议，并勾选多个相关功能" loading="lazy">
+            <source media="(prefers-color-scheme: dark)" srcset="shots/dark/feedback.png?v=1.1.0">
+            <img src="shots/feedback.png?v=1.1.0" width="884" height="720" data-alt="feedback" alt="设置里的反馈表单，可以选问题或建议，并勾选多个相关功能" loading="lazy">
           </picture>
         </figure>
       </div>
 
       <article class="feature" id="icons">
-        <h3>换一个程序坞图标。</h3>
-        <p>在菜单栏点「Mejournal → 设置… → 应用图标」，从六款图标里选一款。打开 Mejournal 时，程序坞就会显示选中的图标。访达里的图标仍是「飞页」。</p>
-        <p>在支持玻璃外观的系统上，图标也会跟随系统的透明和着色设置。</p>
+        <h3 data-copy="iconsH">换一个程序坞图标。</h3>
+        <p data-copy="iconsInfo">在菜单栏点「Mejournal → 设置… → 应用图标」，从六款图标里选一款。打开 Mejournal 时，程序坞就会显示选中的图标。访达里的图标仍是「飞页」。</p>
+        <p data-copy="liquid">在支持玻璃外观的系统上，图标也会跟随系统的透明和着色设置。</p>
         <div class="icons">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="brand/icons/mark-Dark.png">
-            <img src="brand/icons/mark-Default.png" width="206" height="206" alt="飞页" loading="lazy">
+            <img src="brand/icons/mark-Default.png" width="206" height="206" data-alt="icon" alt="飞页" loading="lazy">
           </picture>
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="brand/icons/signature-Dark.png">
-            <img src="brand/icons/signature-Default.png" width="206" height="206" alt="飞页与字标" loading="lazy">
+            <img src="brand/icons/signature-Default.png" width="206" height="206" data-alt="signature" alt="飞页与字标" loading="lazy">
           </picture>
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="brand/icons/Me-Dark.png">
@@ -208,12 +210,12 @@
       </article>
 
       <article class="feature">
-        <h3>深色模式。</h3>
-        <p>跟着系统走。凌晨四点以前写的，算前一天。</p>
+        <h3 data-copy="dark">深色模式。</h3>
+        <p data-copy="darkInfo">跟着系统走。凌晨四点以前写的，算前一天。</p>
       </article>
       <div class="col shot">
         <figure class="window" data-dark-paper>
-          <img src="shots/night.png?v=1.0.9" width="1380" height="810" alt="深色模式下的同一页" loading="lazy">
+          <img src="shots/dark/page.png?v=1.1.0" width="1380" height="810" data-alt="dark" alt="深色模式下的同一页" loading="lazy">
           <span class="lights" aria-hidden="true"></span>
         </figure>
       </div>
@@ -222,64 +224,62 @@
 
   <section id="download" class="part">
     <div class="col">
-      <h2 id="install-help">下载</h2>
-      <p><a class="download" href="https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg">Mejournal-macOS.dmg ↓</a></p>
-      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.0.9">v1.0.9</a> · Apple 芯片 · macOS 12 或更新 · 2.1 MB</p>
-      <p>打开 DMG，将 Mejournal 拖入<span>「应用程序」</span>，再从那里打开。</p>
+      <h2 id="install-help" data-copy="download">下载</h2>
+      <p><a class="download" data-installer href="https://github.com/taekchef/Mejournal/releases/download/v1.1.0/Mejournal-macOS.dmg">Mejournal-macOS.dmg ↓</a></p>
+      <p class="facts"><a href="https://github.com/taekchef/Mejournal/releases/tag/v1.1.0">v1.1.0</a> · <span data-copy="system">Apple 芯片 · macOS 12 或更新</span> · <span data-size>2.29 MB</span></p>
+      <p data-copy="drag">将 Mejournal 拖入「应用程序」，然后打开。</p>
+      <p data-copy="switchLanguage">所有安装包都包含同一个多语言应用。默认跟随 Mac，可在「系统设置 → 通用 → 语言与地区 → 应用程序」为 Mejournal 单独指定语言。</p>
       <details class="install-guide">
-        <summary>安装遇到问题？</summary>
+        <summary data-copy="problem">安装遇到问题？</summary>
         <dl>
-          <dt>Mac 提示无法验证开发者</dt>
-          <dd>此版本未经 Apple 公证。请先确认安装包来自本站或 <a href="https://github.com/taekchef/Mejournal/releases">官方 GitHub</a>，并且你信任这个版本。</dd>
-          <dd>从苹果菜单进入<span>「系统设置」</span>，选择<span>「隐私与安全性」</span>或<span>「隐私与安全」</span>。</dd>
-          <dd>向下滚动到<span>「安全性」</span>，在 Mejournal 旁点<span>「仍要打开」</span>或<span>「打开」</span>，按提示确认。</dd>
-
-          <dt>找不到<span>「仍要打开」</span></dt>
-          <dd>先在<span>「应用程序」</span>里双击 Mejournal。被拦截后，按钮只显示一小时。超时后，再试着打开一次。</dd>
-
-          <dt>使用 macOS 12</dt>
-          <dd>从苹果菜单进入<span>「系统偏好设置」</span>，选择<span>「安全性与隐私」</span>→<span>「通用」</span>，再点<span>「仍要打开」</span>。</dd>
-
-          <dt>提示应用已损坏或会损害电脑</dt>
-          <dd>请停止安装，不要绕过警告。<a href="https://support.apple.com/zh-cn/102445">Apple 安全说明 ↗</a></dd>
+          <dt data-copy="blocked">如果 Mac 提示无法验证开发者</dt>
+          <dd data-copy="trusted">此版本未经 Apple 公证。请先确认安装包来自本站或 <a href="https://github.com/taekchef/Mejournal/releases">官方 GitHub</a>，并且你信任这个版本。</dd>
+          <dd><span data-copy="path">系统设置  →  隐私与安全性</span></dd>
+          <dd data-copy="action">向下找到 Mejournal，点击「仍要打开」。</dd>
+          <dt data-copy="missing">找不到「仍要打开」</dt>
+          <dd data-copy="retry">先在「应用程序」里双击 Mejournal。被拦截后，按钮只显示一小时。超时后，再试着打开一次。</dd>
+          <dt>macOS 12</dt>
+          <dd data-copy="legacy">从苹果菜单进入「系统偏好设置」，选择「安全性与隐私」→「通用」，再点「仍要打开」。</dd>
+          <dt data-copy="harm">提示应用已损坏或会损害电脑</dt>
+          <dd><span data-copy="stop">请停止安装，不要绕过警告。</span> <a data-copy="security" data-apple href="https://support.apple.com/zh-cn/102445">Apple 安全说明 ↗</a></dd>
         </dl>
       </details>
-      <p>还在用 v1.0.8 或更早版本？请先退出 Mejournal，拖入新版替换原应用。</p>
-      <p>从 v1.0.9 起，Mejournal 默认每天检查一次更新。日记窗口右上角出现提示时，点击才会下载。你也可以在「Mejournal」菜单里手动检查，或关闭「自动检查更新」。</p>
+      <p data-copy="old">还在用 v1.0.8 或更早版本？请先退出 Mejournal，拖入新版替换原应用。</p>
+      <p data-copy="updates">从 v1.0.9 起，Mejournal 默认每天检查一次更新。日记窗口右上角出现提示时，点击才会下载。你也可以在「Mejournal」菜单里手动检查，或关闭「自动检查更新」。</p>
     </div>
   </section>
 
   <section class="part">
     <div class="col">
-      <h2>数据都是自己的</h2>
-      <p>一天一个文件，全在自己的文件夹里。写日记无需账号，离线就能用。想带走就把这个文件夹拷走。它不读也不改别的日记应用的数据。</p>
+      <h2 data-copy="data">数据都是自己的</h2>
+      <p data-copy="storage">一天一个文件，全在自己的文件夹里。写日记无需账号，离线就能用。想带走就把这个文件夹拷走。它不读也不改别的日记应用的数据。</p>
       <pre class="code">~/Documents/Mejournal/
-  entries/2026-12-07.json  一天一个文件
-  images/2026-12-07/…      这一天的图片</pre>
-      <p>空的一天不留文件。检查更新时只读取官网的版本清单，不上传日记或图片。</p>
-      <p>主动发送<a class="quiet" href="#welcome">反馈</a>时，只提交表单里的文字和所选分类，不附带日记、图片或日志。请不要在公开反馈中填写私人信息。</p>
+  entries/2026-12-07.json  <span data-copy="file">一天一个文件</span>
+  images/2026-12-07/…      <span data-copy="pictures">这一天的图片</span></pre>
+      <p data-copy="privateInfo">空的一天不留文件。检查更新时只读取官网的版本清单，不上传日记或图片。</p>
+      <p data-copy="publicInfo">主动发送<a class="quiet" href="#welcome">反馈</a>时，只提交表单里的文字和所选分类，不附带日记、图片或日志。请不要在公开反馈中填写私人信息。</p>
     </div>
   </section>
 
   <section class="part">
     <div class="col">
-      <h2>快捷键</h2>
+      <h2 data-copy="keys">快捷键</h2>
       <table>
-        <tr><th>⌘,</th><td>设置</td></tr>
-        <tr><th>⌘F</th><td>搜索</td></tr>
-        <tr><th>⌘G / ⇧⌘G</th><td>下一处 / 上一处</td></tr>
-        <tr><th>⌘T</th><td>回到今天</td></tr>
-        <tr><th>⌘[ / ⌘]</th><td>前一天 / 后一天</td></tr>
-        <tr><th>⌘D</th><td>日历</td></tr>
-        <tr><th>Esc</th><td>从摘录打开日记后返回日历。在日历里先清搜索词，再收日历</td></tr>
+        <tr><th>⌘,</th><td data-copy="settings">设置</td></tr>
+        <tr><th>⌘F</th><td data-copy="search">搜索</td></tr>
+        <tr><th>⌘G / ⇧⌘G</th><td data-copy="matches">下一处 / 上一处</td></tr>
+        <tr><th>⌘T</th><td data-copy="today">回到今天</td></tr>
+        <tr><th>⌘[ / ⌘]</th><td data-copy="adjacent">前一天 / 后一天</td></tr>
+        <tr><th>⌘D</th><td data-copy="calendar">日历</td></tr>
+        <tr><th>Esc</th><td data-copy="escape">从摘录打开日记后返回日历。在日历里先清搜索词，再收日历</td></tr>
       </table>
     </div>
   </section>
 
   <section class="part">
     <div class="col">
-      <h2>它有多轻</h2>
-      <p>用 Swift 和 AppKit 原生开发，安装包约 2.1 MB。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记做了三次离屏测试，从启动到绘制日记首页的中位数约为 0.22 秒。</p>
+      <h2 data-copy="size">它有多轻</h2>
+      <p data-copy="small">用 Swift 和 AppKit 原生开发。所有语言都随应用一起安装，离线就能用。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记，三次离屏启动到首屏绘制的中位数约 0.35 秒。</p>
     </div>
   </section>
 
@@ -287,11 +287,12 @@
 
 <footer>
   <div class="col">
-    <p>Mejournal 改自 linzifeng 的 MyJournal。界面、交互、存储格式和代码都是重新写的。</p>
-    <p>源码在 <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>，MIT 许可。</p>
+    <p data-copy="credit">Mejournal 改自 linzifeng 的 MyJournal。界面、交互、存储格式和代码都是重新写的。</p>
+    <p data-copy="source">源码在 <a class="quiet" href="https://github.com/taekchef/Mejournal">GitHub ↗</a>，MIT 许可。</p>
   </div>
 </footer>
 
-<script src="site.js?v=4" defer></script>
+<script src="languages.js?v=1.1.0"></script>
+<script src="site.js?v=1.1.0"></script>
 </body>
 </html>

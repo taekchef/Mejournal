@@ -19,20 +19,68 @@ enum DateQuery: Equatable {
     private static let bareMonthPattern = #"^(\d{1,2})\s*月$"#
     private static let numberPattern = #"^(\d{1,8})$"#
 
-    /// What the query names, in the order to show it. Empty when the query is only words.
+    // Always understand Chinese and English as well as the app's current language.
+    private static func normalize(_ text: String) -> String {
+        text.folding(options: [.caseInsensitive, .widthInsensitive], locale: LocalizedDate.locale)
+            .replacingOccurrences(of: "’", with: "'").trimmingCharacters(in: CharacterSet(charactersIn: "."))
+    }
+
+    private static let relatives: [String: String] = {
+        var result: [String: String] = [:]
+        for language in Set(["en", "zh-Hans", "zh-Hant", LocalizedDate.language]) {
+            guard let path = Bundle.main.path(forResource: language, ofType: "lproj"),
+                  let bundle = Bundle(path: path) else { continue }
+            for key in ["qToday", "qYesterday", "qTwoDays", "qMonth", "qLastMonth", "qYear", "qLastYear"] {
+                result[normalize(bundle.localizedString(forKey: key, value: nil, table: nil))] = key
+            }
+        }
+        return result
+    }()
+
+    private static let english: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        return formatter
+    }()
+
+    private static let weekdays: [String: Int] = {
+        var names: [String: Int] = [:]
+        for f in [LocalizedDate.full, english] {
+            for list in [f.weekdaySymbols!, f.shortWeekdaySymbols!] {
+                for (index, name) in list.enumerated() { names[normalize(name)] = index + 1 }
+            }
+        }
+        return names
+    }()
+
+    private static let months: [String: Int] = {
+        var names: [String: Int] = [:]
+        for f in [LocalizedDate.full, english] {
+            for list in [f.monthSymbols!, f.shortMonthSymbols!, f.standaloneMonthSymbols!, f.shortStandaloneMonthSymbols!] {
+                for (index, name) in list.enumerated() { names[normalize(name)] = index + 1 }
+            }
+        }
+        return names
+    }()
+
     /// `today` settles what "4", "12月" and "昨天" mean.
     static func parse(_ raw: String, today: Day) -> [DateQuery] {
         let query = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        switch query {
-        case "今天": return [.day(today)]
-        case "昨天": return [.day(today.adding(days: -1))]
-        case "前天": return [.day(today.adding(days: -2))]
-        case "这个月": return [.month(Month(today))]
-        case "上个月": return [.month(Month(today).adding(months: -1))]
-        case "今年": return [.year(today.year)]
-        case "去年": return [.year(max(1, today.year - 1))]
-        default: break
+        let folded = normalize(query)
+        if let key = relatives[folded] {
+            switch key {
+            case "qToday": return [.day(today)]
+            case "qYesterday": return [.day(today.adding(days: -1))]
+            case "qTwoDays": return [.day(today.adding(days: -2))]
+            case "qMonth": return [.month(Month(today))]
+            case "qLastMonth": return [.month(Month(today).adding(months: -1))]
+            case "qYear": return [.year(today.year)]
+            case "qLastYear": return [.year(max(1, today.year - 1))]
+            default: break
+            }
         }
+        if let weekday = weekdays[folded] { return [.weekday(weekday)] }
         if let groups = capture(weekdayPattern, query) {
             let weekdays: [Character: Int] = ["日": 1, "天": 1, "一": 2, "二": 3, "三": 4, "四": 5, "五": 6, "六": 7]
             guard let weekday = weekdays[Character(groups[0])] else { return [] }
@@ -48,6 +96,22 @@ enum DateQuery: Equatable {
         func monthAndDay(_ month: Int, _ day: Int) -> DateQuery? {
             // 2000 is a leap year, so 2月29日 is a date and 2月30日 is not.
             (1...12).contains(month) && Day.isValid(2000, month, day) ? .date(month: month, day: day) : nil
+        }
+        if let month = months[folded] {
+            return [.month(Month(year: month <= today.month ? today.year : today.year - 1, ordinal: month))]
+        }
+        // “Dec 4”, “4 décembre”, “4. Dezember”, “12월 4일”.
+        let words = folded.replacingOccurrences(of: " de ", with: " ").split(whereSeparator: \.isWhitespace)
+        if words.count >= 2 {
+            // Month names may themselves contain spaces, as in “4 tháng 12”.
+            for numberFirst in [true, false] {
+                let number = numberFirst ? words[0] : words[words.count - 1]
+                guard let n = Int(number.trimmingCharacters(in: CharacterSet(charactersIn: ".일"))) else { continue }
+                let name = (numberFirst ? words.dropFirst() : words.dropLast()).joined(separator: " ")
+                guard let m = months[normalize(name)] else { continue }
+                if let value = monthAndDay(m, n) { return [value] }
+                if (1000...9999).contains(n) { return [.month(Month(year: n, ordinal: m))] }
+            }
         }
         if let groups = capture(datePattern, query), groups.count == 2, let month = Int(groups[0]), let day = Int(groups[1]),
            let named = monthAndDay(month, day) {

@@ -69,12 +69,13 @@ final class TopicControl: PlainButton {
 }
 
 final class TopicList: NSView {
-    let options = ["日记写作", "批注", "日历", "搜索", "图片", "文字格式", "应用图标", "深浅色", "安装与更新", "其他"]
-    let box = NSRect(x: 132, y: 5, width: 280, height: 183)
-    let reset = PlainButton("清空", NSRect(x: 139, y: 9, width: 52, height: 28))
-    let done = PlainButton("完成", NSRect(x: 353, y: 9, width: 52, height: 28))
+    let options = [tr("writing"), tr("notes"), tr("calendar"), tr("search"), tr("images"), tr("formatting"), tr("icon"), tr("theme"), tr("installation"), tr("other")]
+    let box = NSRect(x: 30, y: 5, width: 382, height: 183)
+    let reset = PlainButton(tr("reset"), NSRect(x: 37, y: 9, width: 84, height: 28))
+    let done = PlainButton(tr("done"), NSRect(x: 321, y: 9, width: 84, height: 28))
     var onChange: (() -> Void)?
     private(set) var choices: [TopicControl] = []
+    var calendarChoice: TopicControl { choices[2] }
     var chosen: [String] { choices.filter(\.selected).map(\.title) }
     override var acceptsFirstResponder: Bool { true }
     init() {
@@ -83,7 +84,7 @@ final class TopicList: NSView {
         for (i, text) in options.enumerated() {
             let item = TopicControl(
                 text, kind: .feature,
-                frame: NSRect(x: 142 + (i % 2) * 131, y: 154 - (i / 2) * 27, width: 126, height: 27))
+                frame: NSRect(x: 40 + (i % 2) * 183, y: 154 - (i / 2) * 27, width: 178, height: 27))
             item.onTap = { [weak self, weak item] in
                 item?.selected.toggle()
                 self?.onChange?()
@@ -136,6 +137,6 @@ final class TopicList: NSView {
         box.fill()
         NSGraphicsContext.restoreGraphicsState()
         Draw.frame(box, color: Theme.line, scale: 1)
-        Draw.rule(at: 41, from: 142, to: 402, color: Theme.line, scale: 1)
+        Draw.rule(at: 41, from: 40, to: 402, color: Theme.line, scale: 1)
     }
 }

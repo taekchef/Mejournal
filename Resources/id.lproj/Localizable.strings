@@ -1,0 +1,167 @@
+"about" = "Mengenai Mejournal";
+"settingsMenu" = "Pengaturan…";
+"letterMenu" = "Surat Sambutan…";
+"services" = "Layanan";
+"hide" = "Sembunyikan Mejournal";
+"hideOthers" = "Sembunyikan Lainnya";
+"showAll" = "Tampilkan Semua";
+"quit" = "Keluar dari Mejournal";
+
+"edit" = "Edit";
+"undo" = "Urungkan";
+"redo" = "Ulangi";
+"cut" = "Potong";
+"copy" = "Salin";
+"paste" = "Tempel";
+"selectAll" = "Pilih Semua";
+"findMenu" = "Cari…";
+"nextHit" = "Cari Berikutnya";
+"prevHit" = "Cari Sebelumnya";
+"insert" = "Sisipkan Gambar…";
+
+"format" = "Format";
+"bold" = "Tebal";
+"italic" = "Miring";
+"underline" = "Garis Bawah";
+"strike" = "Coret";
+"black" = "Tinta Hitam";
+"red" = "Merah Terang";
+"journal" = "Jurnal";
+"today" = "Hari Ini";
+"prevDay" = "Hari Sebelumnya";
+"nextDay" = "Hari Berikutnya";
+"pickDay" = "Pilih Tanggal…";
+
+"openCalendar" = "Buka Kalender";
+"backCalendar" = "Ke Kalender";
+"thisMonth" = "Bulan Ini";
+"quietToday" = "Hari yang tenang.";
+"quietPast" = "Hari itu tenang.";
+"writtenOn" = "Ditulis pada %@";
+"chooseImage" = "Pilih gambar untuk halaman ini";
+"badImage" = "Gambar tidak dapat dibaca.";
+"failed" = "Tindakan gagal. %@";
+
+"prevMonth" = "Bulan Sebelumnya";
+"nextMonth" = "Bulan Berikutnya";
+"prevYear" = "Tahun Sebelumnya";
+"nextYear" = "Tahun Berikutnya";
+"prevDecade" = "Sepuluh Tahun Lalu";
+"nextDecade" = "Sepuluh Tahun ke Depan";
+"entryCount" = "Entri · %@";
+"picture" = "[Gambar]";
+"openEntry" = "Buka %@, %@";
+
+"searchHint" = "Cari tanggal atau teks";
+"clear" = "Hapus";
+"noResults" = "Tidak ada hasil untuk “%@”";
+"note" = "Catatan";
+"notes" = "Catatan";
+"newNote" = "Tambah catatan";
+"noteText" = "Isi catatan";
+"noteHint" = "Tulis catatan…";
+"detached" = "Teks dihapus";
+"delete" = "Hapus";
+"cancel" = "Batal";
+"add" = "Tambah";
+"save" = "Simpan";
+
+"letter" = "Surat Sambutan";
+"hello" = "Halo, terima kasih telah menggunakan Mejournal.";
+"invitation" = "Jika ada kendala atau ide, kamu bisa mengirim [masukan] lewat Pengaturan kapan saja.";
+"closing" = "Selamat menulis!";
+"demoHelp" = "Arahkan penunjuk atau klik untuk melihat cara memberi masukan di Pengaturan.";
+"begin" = "Mulai";
+"writeToday" = "Tulis jurnal hari ini";
+
+"icon" = "Ikon App";
+"feedback" = "Masukan";
+"send" = "Kirim";
+"problem" = "Masalah";
+"idea" = "Ide";
+"related" = "Fitur";
+"settings" = "Pengaturan";
+"subject" = "Judul";
+"message" = "Isi";
+"category" = "Jenis";
+"optional" = "Opsional";
+"subjectHint" = "Ringkasan singkat (opsional)";
+"subjectLabel" = "Judul opsional";
+"bodyHint" = "Apa kendala atau saranmu?";
+"bodyLabel" = "Isi masukan, wajib";
+
+"writing" = "Menulis";
+"calendar" = "Kalender";
+"search" = "Pencarian";
+"images" = "Gambar";
+"formatting" = "Format teks";
+"theme" = "Tampilan";
+"installation" = "Instalasi dan pembaruan";
+"other" = "Lainnya";
+"reset" = "Hapus";
+"done" = "Selesai";
+"chooseTopics" = "Pilih satu atau beberapa fitur";
+"selected" = "Dipilih · %@";
+
+"public" = "Dipublikasikan lewat akun GitHub kamu tanpa isi jurnal.";
+"postedThanks" = "Terima kasih atas masukannya.";
+"submitted" = "Terbit di %@ · Issue #%@";
+"submitting" = "Mengirim ke %@…";
+"sending" = "Mengirim";
+"view" = "Lihat";
+"enterWhenSending" = "Token saat dikirim";
+"cli" = "Akun GitHub CLI";
+"tokenTitle" = "Kirim lewat akun GitHub kamu";
+"tokenInfo" = "Masukan akan tampil untuk umum di taekchef/Mejournal. Gunakan token akses pribadi dengan izin membuat issue. Token hanya dipakai sekali dan tidak disimpan.";
+"token" = "Token akses pribadi GitHub";
+"manage" = "Kelola Token…";
+
+"signIn" = "Coba lagi dengan token GitHub yang valid.";
+"denied" = "Akses ditolak. Periksa izin GitHub kamu.";
+"disabled" = "Issue sedang dinonaktifkan.";
+"invalid" = "Periksa judul dan isi pesan.";
+"limited" = "Terlalu banyak permintaan. Coba lagi nanti.";
+"uncertain" = "Status belum pasti. Periksa GitHub sebelum mengirim ulang.";
+
+"mark" = "Lembar awal";
+"signature" = "Lembar dan nama";
+"dockInfo" = "Ikon di Dock berubah saat app terbuka. Ikon di Finder tetap sama.";
+"demoTitle" = "Awal pekan";
+"demoText" = "Bisakah pekan dimulai pada hari Minggu?";
+
+"checkUpdates" = "Periksa Pembaruan…";
+"autoUpdates" = "Periksa Pembaruan Otomatis";
+"checking" = "Memeriksa Pembaruan…";
+"available" = "Mejournal %@ tersedia";
+"updateHelp" = "Mejournal akan mengunduh pembaruan, menyimpan jurnal, dan dibuka kembali.";
+"restart" = "Perbarui dan Mulai Ulang";
+"later" = "Nanti";
+"current" = "Versi terbaru sudah terpasang";
+"version" = "Kamu memakai Mejournal %@.";
+"downloading" = "Mengunduh…";
+"finish" = "Mulai Ulang untuk Selesai";
+"upgrade" = "Pasang %@ dan Mulai Ulang";
+"paused" = "Pembaruan ditunda";
+
+"closeDialog" = "Tutup dialog terlebih dahulu.";
+"draft" = "Simpan atau batalkan catatan terlebih dahulu.";
+"composing" = "Selesaikan pengetikan terlebih dahulu.";
+"unsent" = "Kirim atau hapus draf masukan terlebih dahulu.";
+"unsaved" = "Jurnal gagal disimpan. Periksa ruang kosong dan izin folder.";
+"ok" = "Oke";
+"updateFailed" = "Pembaruan Mejournal gagal";
+"website" = "Buka Situs";
+
+"invalidUpdate" = "Verifikasi gagal. Instalasi dihentikan. Coba lagi nanti.";
+"offline" = "Periksa koneksi lalu coba lagi.";
+"location" = "Pindahkan Mejournal ke folder Aplikasi yang dapat ditulisi atau perbarui dari situs.";
+"restartFailed" = "Versi baru gagal dibuka. Versi sebelumnya telah dipulihkan.";
+"recovery" = "Mejournal gagal dibuka kembali. Versi lama ada di %@. Instal ulang dari situs.";
+
+"qToday" = "hari ini";
+"qYesterday" = "kemarin";
+"qTwoDays" = "kemarin lusa";
+"qMonth" = "bulan ini";
+"qLastMonth" = "bulan lalu";
+"qYear" = "tahun ini";
+"qLastYear" = "tahun lalu";

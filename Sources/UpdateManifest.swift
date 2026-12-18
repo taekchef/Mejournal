@@ -69,11 +69,11 @@ enum UpdateError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalid: return "更新校验未通过，已停止安装。请稍后重试。"
-        case .offline: return "暂时无法取得更新，请检查网络后重试。"
-        case .location: return "无法替换当前位置的应用。请将 Mejournal 移到可写的「应用程序」文件夹，或从官网手动更新。"
-        case .restart: return "新版未能打开，已恢复原版本。"
-        case .recovery(let url): return "无法重新打开应用。原版本保留在 \(url.path)，请从官网重新安装。"
+        case .invalid: return tr("invalidUpdate")
+        case .offline: return tr("offline")
+        case .location: return tr("location")
+        case .restart: return tr("restartFailed")
+        case .recovery(let url): return tr("recovery", url.path)
         }
     }
 }

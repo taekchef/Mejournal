@@ -83,7 +83,7 @@ class NoteRow: HoverView {
     var detached = false {
         didSet {
             if detached != oldValue {
-                date.text = NoteStyle.date(detached ? dateText + " · 原文已删" : dateText)
+                date.text = NoteStyle.date(detached ? dateText + " · " + tr("detached") : dateText)
             }
         }
     }
@@ -105,7 +105,15 @@ class NoteRow: HoverView {
 
     required init?(coder: NSCoder) { fatalError() }
 
-    private var dateHeight: CGFloat { date.height(forWidth: NoteRow.width) }
+    // Measure both modes with the same available width so saving never shifts a connector.
+    private static let dateWidth: CGFloat = {
+        let pairs = [["edit", "delete"], ["cancel", "save"], ["cancel", "add"]]
+        let reserved = pairs.map { keys in
+            keys.reduce(CGFloat.zero) { $0 + ceil(Draw.text(tr($1), size: 11, color: Theme.ink).size().width) + 14 }
+        }.max()!
+        return max(1, width - reserved)
+    }()
+    private var dateHeight: CGFloat { date.height(forWidth: NoteRow.dateWidth) }
     var connectionY: CGFloat { dateHeight / 2 }
     private var bodyTop: CGFloat { dateHeight + 5 }
 
@@ -125,14 +133,14 @@ class NoteRow: HoverView {
             button.frame = NSRect(x: right - size.width, y: 0, width: size.width, height: bodyTop)
             right = button.frame.minX - 4
         }
-        date.frame = NSRect(x: 0, y: 0, width: right, height: dateHeight)
+        date.frame = NSRect(x: 0, y: 0, width: NoteRow.dateWidth, height: dateHeight)
         body.frame = NSRect(x: 0, y: bodyTop, width: bounds.width, height: bounds.height - bodyTop)
     }
 }
 
 final class NoteCard: NoteRow {
-    private let edit = TextButton("编辑")
-    private let delete = TextButton("删除")
+    private let edit = TextButton(tr("edit"))
+    private let delete = TextButton(tr("delete"))
     var onEdit: (() -> Void)?
     var onDelete: (() -> Void)?
     var onEmphasis: ((Bool) -> Void)?
@@ -159,13 +167,13 @@ final class NoteCard: NoteRow {
 final class NoteComposer: NoteRow {
     let text = ComposerText()
     private let confirm: TextButton
-    private let cancel = TextButton("取消")
+    private let cancel = TextButton(tr("cancel"))
     var onConfirm: (() -> Void)?
     var onCancel: (() -> Void)?
     var onResize: (() -> Void)?
 
     init(draft: String, dateText: String) {
-        confirm = TextButton(draft.isEmpty ? "添加" : "保存")
+        confirm = TextButton(draft.isEmpty ? tr("add") : tr("save"))
         confirm.color = Theme.accent
         confirm.hoverColor = Theme.ink
         super.init(dateText: dateText, body: text, actions: [cancel, confirm])
@@ -231,10 +239,10 @@ final class ComposerText: NSTextView, NoteBody {
         focusRingType = .none
         typingAttributes = NoteStyle.typing
         insertionPointColor = Theme.accent
-        setAccessibilityLabel("批注内容")
+        setAccessibilityLabel(tr("noteText"))
         var attributes = NoteStyle.typing
         attributes[.foregroundColor] = Theme.faint
-        hint.text = NSAttributedString(string: "写下批注…", attributes: attributes)
+        hint.text = NSAttributedString(string: tr("noteHint"), attributes: attributes)
         hint.frame = NSRect(x: 2, y: 0, width: NoteRow.width - 2, height: hint.height(forWidth: NoteRow.width - 2))
         addSubview(hint)
         isContinuousSpellCheckingEnabled = false
@@ -249,7 +257,8 @@ final class ComposerText: NSTextView, NoteBody {
         guard let manager = layoutManager, let container = textContainer else { return NoteStyle.lineHeight }
         manager.ensureLayout(for: container)
         let bottom = max(manager.usedRect(for: container).maxY, manager.extraLineFragmentRect.maxY)
-        return max(hint.frame.height, ceil(bottom))
+        // The placeholder may have a different script and font fallback than the actual note.
+        return string.isEmpty ? max(hint.frame.height, ceil(bottom)) : ceil(bottom)
     }
 
     override func didChangeText() {
@@ -284,12 +293,15 @@ final class ComposerText: NSTextView, NoteBody {
 
 /// A full row of the gutter stays clickable, including the space around the label.
 final class NoteTrigger: HoverView {
+    static let preferredWidth = max(52, ceil(Draw.text("+ " + tr("note"), size: 12, color: Theme.accent).size().width) + 10)
     var action: (() -> Void)?
 
     override func draw(_ dirtyRect: NSRect) {
         (isHovering ? Theme.wash : Theme.paper).setFill()
         NSBezierPath(roundedRect: bounds, xRadius: 6, yRadius: 6).fill()
-        let label = bounds.width >= 44 ? "+ 批注" : "批注"
+        let label = ["+ " + tr("note"), tr("note")].first {
+            Draw.text($0, size: 12, color: Theme.accent).size().width + 4 <= bounds.width
+        } ?? "+"
         Draw.draw(Draw.text(label, size: 12, color: isHovering ? Theme.ink : Theme.accent), centeredIn: bounds)
     }
 
@@ -297,7 +309,7 @@ final class NoteTrigger: HoverView {
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
     override func mouseDown(with event: NSEvent) { action?() }
     override func accessibilityRole() -> NSAccessibility.Role? { .button }
-    override func accessibilityLabel() -> String? { "添加批注" }
+    override func accessibilityLabel() -> String? { tr("newNote") }
     override func accessibilityPerformPress() -> Bool { action?(); return true }
 }
 
@@ -320,7 +332,7 @@ final class NotesPanel: NSView {
     init() {
         super.init(frame: .zero)
         addSubview(title)
-        title.text = Draw.text("批注", size: 11, color: Theme.muted, kern: 2)
+        title.text = Draw.text(tr("notes"), size: 11, color: Theme.muted, kern: 2)
         title.frame = NSRect(x: NotesPanel.inset, y: SheetView.topInset, width: 100, height: 17)
     }
 

@@ -1,0 +1,167 @@
+"about" = "About Mejournal";
+"settingsMenu" = "Settings…";
+"letterMenu" = "Welcome Letter…";
+"services" = "Services";
+"hide" = "Hide Mejournal";
+"hideOthers" = "Hide Others";
+"showAll" = "Show All";
+"quit" = "Quit Mejournal";
+
+"edit" = "Edit";
+"undo" = "Undo";
+"redo" = "Redo";
+"cut" = "Cut";
+"copy" = "Copy";
+"paste" = "Paste";
+"selectAll" = "Select All";
+"findMenu" = "Find…";
+"nextHit" = "Find Next";
+"prevHit" = "Find Previous";
+"insert" = "Insert Image…";
+
+"format" = "Format";
+"bold" = "Bold";
+"italic" = "Italic";
+"underline" = "Underline";
+"strike" = "Strikethrough";
+"black" = "Black Ink";
+"red" = "Vermilion";
+"journal" = "Journal";
+"today" = "Back to Today";
+"prevDay" = "Previous Day";
+"nextDay" = "Next Day";
+"pickDay" = "Choose Date…";
+
+"openCalendar" = "Open Calendar";
+"backCalendar" = "Back to Calendar";
+"thisMonth" = "This Month";
+"quietToday" = "A quiet day.";
+"quietPast" = "It was a quiet day.";
+"writtenOn" = "Written on %@";
+"chooseImage" = "Choose an image for this entry";
+"badImage" = "Couldn’t read this image.";
+"failed" = "Couldn’t complete the action. %@";
+
+"prevMonth" = "Previous Month";
+"nextMonth" = "Next Month";
+"prevYear" = "Previous Year";
+"nextYear" = "Next Year";
+"prevDecade" = "Previous Decade";
+"nextDecade" = "Next Decade";
+"entryCount" = "Entries · %@";
+"picture" = "[Image]";
+"openEntry" = "Open %@, %@";
+
+"searchHint" = "Search by date or text";
+"clear" = "Clear";
+"noResults" = "No results for “%@”";
+"note" = "Note";
+"notes" = "Notes";
+"newNote" = "Add a note";
+"noteText" = "Note text";
+"noteHint" = "Write a note…";
+"detached" = "Text removed";
+"delete" = "Delete";
+"cancel" = "Cancel";
+"add" = "Add";
+"save" = "Save";
+
+"letter" = "Welcome Letter";
+"hello" = "Hello, and thank you for using Mejournal.";
+"invitation" = "If you run into a problem or have an idea, you can always send us [feedback] in Settings.";
+"closing" = "We hope you enjoy it.";
+"demoHelp" = "Hover or click to see how to open Feedback in Mejournal settings.";
+"begin" = "Begin";
+"writeToday" = "Write today’s entry";
+
+"icon" = "App Icon";
+"feedback" = "Feedback";
+"send" = "Send";
+"problem" = "Bug";
+"idea" = "Idea";
+"related" = "Features";
+"settings" = "Settings";
+"subject" = "Title";
+"message" = "Details";
+"category" = "Type";
+"optional" = "Optional";
+"subjectHint" = "A short summary (optional)";
+"subjectLabel" = "Feedback title, optional";
+"bodyHint" = "What happened, or what’s your idea?";
+"bodyLabel" = "Feedback, required";
+
+"writing" = "Writing";
+"calendar" = "Calendar";
+"search" = "Search";
+"images" = "Images";
+"formatting" = "Formatting";
+"theme" = "Appearance";
+"installation" = "Installation & updates";
+"other" = "Other";
+"reset" = "Clear";
+"done" = "Done";
+"chooseTopics" = "Choose one or more features";
+"selected" = "Selected · %@";
+
+"public" = "Public on GitHub under your name. No journal data.";
+"postedThanks" = "Thank you for your feedback.";
+"submitted" = "Posted to %@ · Issue #%@";
+"submitting" = "Posting to %@…";
+"sending" = "Sending";
+"view" = "View";
+"enterWhenSending" = "Token on send";
+"cli" = "GitHub CLI account";
+"tokenTitle" = "Send with your GitHub account";
+"tokenInfo" = "Your feedback will be public on taekchef/Mejournal. Use a personal access token with permission to create issues. It’s used once and never saved.";
+"token" = "GitHub personal access token";
+"manage" = "Manage Tokens…";
+
+"signIn" = "Try again with a valid GitHub token.";
+"denied" = "GitHub denied access. Check your permissions.";
+"disabled" = "Issues are currently disabled.";
+"invalid" = "Check the title and message, then try again.";
+"limited" = "Too many requests. Try again later.";
+"uncertain" = "Status unknown. Check GitHub before retrying.";
+
+"mark" = "Page (default)";
+"signature" = "Page and name";
+"dockInfo" = "Your choice appears in the Dock while Mejournal is open. Finder stays the same.";
+"demoTitle" = "Start of the week";
+"demoText" = "Could the calendar start on Sunday?";
+
+"checkUpdates" = "Check for Updates…";
+"autoUpdates" = "Automatically Check for Updates";
+"checking" = "Checking for Updates…";
+"available" = "Mejournal %@ is available";
+"updateHelp" = "Mejournal will download the update, save your journal and reopen.";
+"restart" = "Update and Restart";
+"later" = "Later";
+"current" = "You’re up to date";
+"version" = "You’re using Mejournal %@.";
+"downloading" = "Downloading…";
+"finish" = "Restart to Finish";
+"upgrade" = "Update to %@ and Restart";
+"paused" = "Update paused";
+
+"closeDialog" = "Close the open dialog first.";
+"draft" = "Save or cancel your unfinished note first.";
+"composing" = "Finish typing first.";
+"unsent" = "Send or clear your feedback draft first.";
+"unsaved" = "Your journal couldn’t be saved. Check disk space and folder permissions.";
+"ok" = "OK";
+"updateFailed" = "Couldn’t update Mejournal";
+"website" = "Visit Website";
+
+"invalidUpdate" = "Verification failed. Installation stopped. Try again later.";
+"offline" = "Couldn’t check for updates. Check your connection and try again.";
+"location" = "Move Mejournal to a writable Applications folder or update manually from the website.";
+"restartFailed" = "Couldn’t open the update. The previous version was restored.";
+"recovery" = "Couldn’t reopen Mejournal. The original is at %@. Reinstall from the website.";
+
+"qToday" = "today";
+"qYesterday" = "yesterday";
+"qTwoDays" = "the day before yesterday";
+"qMonth" = "this month";
+"qLastMonth" = "last month";
+"qYear" = "this year";
+"qLastYear" = "last year";

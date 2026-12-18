@@ -5,11 +5,11 @@ final class FeedbackEditor: NSTextView {
         super.draw(dirtyRect)
         if string.isEmpty {
             let hint = NSAttributedString(
-                string: "遇到了什么问题，或有什么建议？",
+                string: tr("bodyHint"),
                 attributes: [
                     .font: MessageFace.body(15), .foregroundColor: Theme.muted,
                 ])
-            hint.draw(at: NSPoint(x: 5, y: 5))
+            hint.draw(in: bounds.insetBy(dx: 5, dy: 5))
         }
     }
 }
@@ -20,19 +20,19 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
     let icons = NSView(frame: NSRect(x: 0, y: 8, width: 442, height: 278))
     let form = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 286))
     let fields = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 286))
-    let iconTab = PlainButton("应用图标", NSRect(x: 140, y: 301, width: 85, height: 36))
-    let feedbackTab = PlainButton("反馈", NSRect(x: 246, y: 301, width: 52, height: 36))
-    let send = PlainButton("发送", NSRect(x: 342, y: 25, width: 70, height: 34), size: 14)
-    let problem = TopicControl("问题", kind: .type, frame: NSRect(x: 96, y: 193, width: 52, height: 27))
-    let suggestion = TopicControl("建议", kind: .type, frame: NSRect(x: 149, y: 193, width: 52, height: 27))
-    let related = TopicControl("相关功能（多选）", kind: .list, frame: NSRect(x: 213, y: 192, width: 199, height: 29))
+    let iconTab = PlainButton(tr("icon"), NSRect(x: 98, y: 301, width: 118, height: 36))
+    let feedbackTab = PlainButton(tr("feedback"), NSRect(x: 226, y: 301, width: 118, height: 36))
+    let send = PlainButton(tr("send"), NSRect(x: 324, y: 22, width: 88, height: 34), size: 14)
+    let problem = TopicControl(tr("problem"), kind: .type, frame: NSRect(x: 96, y: 193, width: 74, height: 27))
+    let suggestion = TopicControl(tr("idea"), kind: .type, frame: NSRect(x: 171, y: 193, width: 74, height: 27))
+    let related = TopicControl(tr("related"), kind: .list, frame: NSRect(x: 249, y: 192, width: 163, height: 29))
     let list = TopicList()
     var metadata: [String] { [problem, suggestion].filter(\.selected).map(\.title) + list.chosen }
     let titleField = NSTextField(frame: NSRect(x: 94, y: 240, width: 319, height: 25))
     let editor = FeedbackEditor(frame: NSRect(x: 0, y: 0, width: 319, height: 85))
     private let status = label("", font: .systemFont(ofSize: 12), color: Theme.muted, x: 29, y: 31)
     private let titleHint = label(
-        "将以你的 GitHub 账号公开发布，不附带日记。",
+        tr("public"),
         font: .systemFont(ofSize: 12), x: 29, y: 52)
     private let publish: GitHubIssues.Publisher
     private var useToken: Bool
@@ -50,7 +50,7 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 442, height: 360),
             styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
-        window.title = "设置"
+        window.title = tr("settings")
         window.isRestorable = false
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -70,8 +70,8 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         picker.populate(icons)
         form.addSubview(fields)
         let labelFont = MessageFace.body(14, medium: true)
-        fields.addSubview(label("标题", font: labelFont, x: 29, y: 257))
-        fields.addSubview(label("内容", font: labelFont, x: 29, y: 157))
+        fields.addSubview(label(tr("subject"), font: labelFont, x: 29, y: 257))
+        fields.addSubview(label(tr("message"), font: labelFont, x: 29, y: 157))
         titleField.isBordered = false
         titleField.isBezeled = false
         titleField.drawsBackground = false
@@ -81,13 +81,13 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         titleField.usesSingleLineMode = true
         titleField.cell?.isScrollable = true
         titleField.placeholderAttributedString = NSAttributedString(
-            string: "一句话概括（选填）", attributes: [.font: MessageFace.body(15), .foregroundColor: Theme.muted])
-        titleField.setAccessibilityLabel("反馈标题，选填")
+            string: tr("subjectHint"), attributes: [.font: MessageFace.body(15), .foregroundColor: Theme.muted])
+        titleField.setAccessibilityLabel(tr("subjectLabel"))
         titleField.delegate = self
         fields.addSubview(titleField)
         fields.addSubview(rule(NSRect(x: 30, y: 232, width: 382, height: 1)))
-        fields.addSubview(label("分类", font: labelFont, x: 29, y: 207))
-        fields.addSubview(label("选填", font: MessageFace.body(11), color: Theme.muted, x: 61, y: 207))
+        fields.addSubview(label(tr("category"), font: labelFont, x: 29, y: 214))
+        fields.addSubview(label(tr("optional"), font: MessageFace.body(11), color: Theme.muted, x: 29, y: 196))
         for item in [problem, suggestion] {
             item.onTap = { [weak self, weak item] in
                 guard let self, let item else { return }
@@ -96,17 +96,18 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
             }
             fields.addSubview(item)
         }
-        related.setAccessibilityLabel("相关功能，可多选")
+        related.setAccessibilityLabel(tr("chooseTopics"))
         related.onTap = { [weak self] in self?.list.show() }
         fields.addSubview(related)
         list.onChange = { [weak self] in
             guard let self else { return }
             let names = self.list.chosen
-            let all = names.joined(separator: "、")
+            let all = ListFormatter.localizedString(byJoining: names)
             self.related.selected = !names.isEmpty
-            self.related.title = names.isEmpty ? "相关功能（多选）" : all.count <= 10 ? all : "已选 \(names.count) 项功能"
-            self.related.toolTip = names.isEmpty ? "可选择多个相关功能" : all
-            self.related.setAccessibilityLabel("相关功能，可多选 " + all)
+            let fits = (all as NSString).size(withAttributes: [.font: self.related.font!]).width <= self.related.bounds.width - 23
+            self.related.title = names.isEmpty ? tr("related") : fits ? all : tr("selected", String(names.count))
+            self.related.toolTip = names.isEmpty ? tr("chooseTopics") : all
+            self.related.setAccessibilityLabel(tr("chooseTopics") + " " + all)
         }
         fields.addSubview(rule(NSRect(x: 30, y: 180, width: 382, height: 1)))
         let scroll = NSScrollView(frame: NSRect(x: 91, y: 88, width: 326, height: 85))
@@ -136,13 +137,18 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         fields.addSubview(scroll)
         editor.allowsUndo = true
         editor.delegate = self
-        editor.setAccessibilityLabel("反馈内容，必填")
+        editor.setAccessibilityLabel(tr("bodyLabel"))
         titleField.nextKeyView = editor
         editor.nextKeyView = send
         form.addSubview(rule(NSRect(x: 30, y: 78, width: 382, height: 1)))
+        titleHint.frame = NSRect(x: 29, y: 40, width: 287, height: 32)
+        status.frame = NSRect(x: 29, y: 6, width: 287, height: 32)
+        for hint in [titleHint, status] {
+            hint.usesSingleLineMode = false
+            hint.lineBreakMode = .byWordWrapping
+            hint.maximumNumberOfLines = 2
+        }
         form.addSubview(titleHint)
-        status.frame = NSRect(x: 29, y: 21, width: 306, height: 19)
-        status.lineBreakMode = .byTruncatingTail
         status.allowsEditingTextAttributes = true
         status.isSelectable = true
         form.addSubview(status)
@@ -194,16 +200,16 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         for control in [problem, suggestion, related] { control.isEnabled = enabled }
         editor.needsDisplay = true
         send.isEnabled = enabled && (hasText || posted != nil)
-        send.title = sending ? "发送中" : posted != nil ? "查看" : "发送"
+        send.title = sending ? tr("sending") : posted != nil ? tr("view") : tr("send")
         send.setAccessibilityLabel(send.title)
-        titleHint.stringValue = "将以你的 GitHub 账号公开发布，不附带日记。"
+        titleHint.stringValue = tr("public")
         status.textColor = Theme.muted
         if let posted {
-            titleHint.stringValue = "谢谢你的反馈。"
-            status.stringValue = "已发布至 \(GitHubIssues.repository) · Issue #\(posted.number)"
+            titleHint.stringValue = tr("postedThanks")
+            status.stringValue = tr("submitted", GitHubIssues.repository, String(posted.number))
             status.textColor = Theme.accent
         } else if sending {
-            status.stringValue = "正在提交到 \(GitHubIssues.repository)…"
+            status.stringValue = tr("submitting", GitHubIssues.repository)
         } else if let failure {
             status.stringValue = failure.message
             status.textColor = Theme.red
@@ -215,11 +221,11 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
                     ])
                 message.addAttribute(
                     .link, value: GitHubIssues.issuesPage,
-                    range: (failure.message as NSString).range(of: "查看仓库"))
+                    range: NSRange(location: 0, length: message.length))
                 status.attributedStringValue = message
             }
         } else {
-            let account = useToken ? "发送时输入个人令牌" : "GitHub CLI 当前账号"
+            let account = useToken ? tr("enterWhenSending") : tr("cli")
             status.stringValue = "\(GitHubIssues.repository)  ·  \(account)"
         }
         status.toolTip = status.stringValue
@@ -245,15 +251,15 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
 
     private func requestToken(for issue: FeedbackIssue) {
         let sheet = NSAlert()
-        sheet.messageText = "用你的 GitHub 账号发送"
-        sheet.informativeText = "反馈会公开发布到 taekchef/Mejournal。请使用可创建 Issue 的个人访问令牌。令牌仅用于这次发送，不会保存。"
+        sheet.messageText = tr("tokenTitle")
+        sheet.informativeText = tr("tokenInfo")
         let field = NSSecureTextField(frame: NSRect(x: 0, y: 0, width: 310, height: 26))
-        field.placeholderString = "GitHub 个人访问令牌"
-        field.setAccessibilityLabel("GitHub 个人访问令牌")
+        field.placeholderString = tr("token")
+        field.setAccessibilityLabel(tr("token"))
         sheet.accessoryView = field
-        sheet.addButton(withTitle: "发送")
-        sheet.addButton(withTitle: "取消")
-        sheet.addButton(withTitle: "管理令牌…")
+        sheet.addButton(withTitle: tr("send"))
+        sheet.addButton(withTitle: tr("cancel"))
+        sheet.addButton(withTitle: tr("manage"))
         sheet.window.initialFirstResponder = field
         sheet.beginSheetModal(for: window) { [weak self] response in
             let value = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -4,9 +4,17 @@
 
 改自 linzifeng 的 MyJournal。
 
-[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg) · [v1.0.9 更新说明](https://github.com/taekchef/Mejournal/releases/tag/v1.0.9)
+[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg) · [更新说明](https://github.com/taekchef/Mejournal/releases/latest)
 
 ![页面](Screenshots/page.png)
+
+## 语言
+
+Mejournal 支持简体中文、繁體中文、English、日本語、한국어、Deutsch、Español、Français、Italiano、Nederlands、Português (Brasil)、Русский、Bahasa Indonesia、Tiếng Việt、Türkçe 和 Polski。
+
+应用默认跟随 Mac 的语言偏好。要单独设置，在「系统设置 → 通用 → 语言与地区 → 应用程序」中为 Mejournal 选择语言，重新打开应用即可。切换语言会改变菜单、日期和提示，日记原文、批注和文件名保持不变。日历遵循系统的每周起始日，日期搜索支持当前语言的星期、月份和相对日期，例如英文的 `Monday`、`yesterday` 或法文的 `4 décembre`。
+
+官网首次打开时匹配浏览器语言，也会记住你手动选择的语言。切换语言后，界面截图和下载的 DMG 安装指引会一起变化。每份安装包都包含同一个多语言应用。
 
 ## 用起来是这样
 
@@ -65,7 +73,7 @@
 
 ## 安装
 
-适用于配备 Apple 芯片、运行 macOS 12 或更新版本的 Mac。在[官网](https://taekchef.github.io/Mejournal/#download)下载并打开 `Mejournal-macOS.dmg`，把 Mejournal 拖入「应用程序」，再从那里打开。
+适用于配备 Apple 芯片、运行 macOS 12 或更新版本的 Mac。在[官网](https://taekchef.github.io/Mejournal/#download)下载并打开 DMG，把 Mejournal 拖入「应用程序」，再从那里打开。
 
 从 v1.0.8 或更早版本升级，请先退出 Mejournal，再用新版替换原应用。此版本未经 Apple 公证。若 macOS 阻止打开，请先核实下载来源，再查看[安装帮助](https://taekchef.github.io/Mejournal/#install-help)。
 
@@ -91,11 +99,13 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 `tools/snap-all.sh` 离屏渲染出每个界面的图，`tools/measure.py` 量启动时间和内存，都不需要打开窗口。
 
-官网由 GitHub Pages 从 `docs/` 发布，`site.js` 控制首页图标收进玻璃栏的动效。
+官网由 GitHub Pages 从 `docs/` 发布。应用译文在 `Resources/<语言>.lproj/Localizable.strings`，官网译文在 `docs/languages.js`，安装指引在 `tools/guides/<语言>.strings`。
+
+应用编译后，运行 `tools/site-shots.sh` 为所有语言生成官网的浅色、深色和窄窗口截图。也可以用 `tools/site-shots.sh en ja` 只更新英语和日语。截图使用 `tools/samples.json` 中的示例日记，在临时目录独立运行。
 
 ### 发布安装包与应用内更新
 
-发布者需同时递增 `tools/build.sh` 中的版本号和构建号。官网提供 DMG，已安装的 v1.0.9 会按固定文件名下载 ZIP。用同一份应用生成两者，再为 ZIP 生成签名清单。仅制作 DMG 时需要 Python 环境中的 [dmgbuild](https://pypi.org/project/dmgbuild/)（已用 2.0.0 验证）。
+发布者需同时递增 `tools/build.sh` 中的版本号和构建号。官网提供各语言的 DMG。应用内更新统一使用一份 ZIP 和对应的签名清单，所有安装包与更新包都用同一次编译的应用生成。仅制作 DMG 时需要 Python 环境中的 [dmgbuild](https://pypi.org/project/dmgbuild/)（已用 2.0.0 验证）。
 
 ```sh
 python3 tools/build-dmg.py
@@ -103,11 +113,13 @@ ditto -c -k --keepParent --norsrc build/Mejournal.app build/Mejournal-macOS.zip
 tools/sign-update.sh build/Mejournal-macOS.zip
 ```
 
-将 `build/Mejournal-macOS.dmg` 和签名时使用的 `build/Mejournal-macOS.zip` 上传至对应版本标签（如 `v1.0.9`）的 GitHub Release，随官网提交 `docs/update.json`。签名工具会比对应用内置的公钥。私钥只保存在发布机上，请单独加密备份。丢失原私钥后，已安装的应用无法验证用新密钥签名的更新。
+打包脚本按应用内的语言生成 DMG。简体中文沿用 `Mejournal-macOS.dmg`，其他语言使用 `Mejournal-macOS-<语言>.dmg`。将本次生成的所有 DMG 和签名时使用的 `build/Mejournal-macOS.zip` 上传至对应版本的 GitHub Release。核对 `docs/index.html` 的版本链接和 `docs/languages.js` 中各包的字节数，随官网提交 `docs/update.json`。
+
+签名工具会比对应用内置的公钥。私钥只保存在发布机上，请单独加密备份。丢失原私钥后，已安装的应用无法验证用新密钥签名的更新。
 
 ## 它有多轻
 
-v1.0.9 的 DMG 约 2.1 MB，应用内更新包约 2.4 MB。欢迎信的反馈演示改为现场绘制，保留了六款图标。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.22 秒，物理内存占用中位数为 22 MB。
+v1.1.0 的每份 DMG 约 2.29–2.36 MB，包含全部 16 种语言。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.35 秒，物理内存占用中位数为 21 MB。
 
 ## 和 MyJournal 的关系
 

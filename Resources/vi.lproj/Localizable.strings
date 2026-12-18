@@ -1,0 +1,167 @@
+"about" = "Giới thiệu Mejournal";
+"settingsMenu" = "Cài đặt…";
+"letterMenu" = "Thư chào mừng…";
+"services" = "Dịch vụ";
+"hide" = "Ẩn Mejournal";
+"hideOthers" = "Ẩn mục khác";
+"showAll" = "Hiện tất cả";
+"quit" = "Thoát Mejournal";
+
+"edit" = "Sửa";
+"undo" = "Hoàn tác";
+"redo" = "Làm lại";
+"cut" = "Cắt";
+"copy" = "Sao chép";
+"paste" = "Dán";
+"selectAll" = "Chọn tất cả";
+"findMenu" = "Tìm…";
+"nextHit" = "Tìm tiếp";
+"prevHit" = "Tìm trước";
+"insert" = "Chèn ảnh…";
+
+"format" = "Định dạng";
+"bold" = "Đậm";
+"italic" = "Nghiêng";
+"underline" = "Gạch chân";
+"strike" = "Gạch ngang";
+"black" = "Mực đen";
+"red" = "Đỏ son";
+"journal" = "Nhật ký";
+"today" = "Hôm nay";
+"prevDay" = "Ngày trước";
+"nextDay" = "Ngày sau";
+"pickDay" = "Chọn ngày…";
+
+"openCalendar" = "Mở lịch";
+"backCalendar" = "Quay lại lịch";
+"thisMonth" = "Tháng này";
+"quietToday" = "Một ngày bình yên.";
+"quietPast" = "Hôm ấy thật bình yên.";
+"writtenOn" = "Viết ngày %@";
+"chooseImage" = "Chọn ảnh cho trang này";
+"badImage" = "Không đọc được ảnh.";
+"failed" = "Không thể hoàn tất thao tác. %@";
+
+"prevMonth" = "Tháng trước";
+"nextMonth" = "Tháng sau";
+"prevYear" = "Năm trước";
+"nextYear" = "Năm sau";
+"prevDecade" = "Lùi mười năm";
+"nextDecade" = "Tiến mười năm";
+"entryCount" = "Số bài · %@";
+"picture" = "[Ảnh]";
+"openEntry" = "Mở %@, %@";
+
+"searchHint" = "Tìm ngày hoặc nội dung";
+"clear" = "Xóa";
+"noResults" = "Không tìm thấy “%@”";
+"note" = "Ghi chú";
+"notes" = "Ghi chú";
+"newNote" = "Thêm ghi chú";
+"noteText" = "Nội dung ghi chú";
+"noteHint" = "Viết ghi chú…";
+"detached" = "Đã xóa bản gốc";
+"delete" = "Xóa";
+"cancel" = "Hủy";
+"add" = "Thêm";
+"save" = "Lưu";
+
+"letter" = "Thư chào mừng";
+"hello" = "Chào bạn, cảm ơn bạn đã dùng Mejournal.";
+"invitation" = "Nếu gặp khó khăn hoặc có ý tưởng mới, bạn có thể gửi [phản hồi] trong Cài đặt bất cứ lúc nào.";
+"closing" = "Chúc bạn viết thật vui!";
+"demoHelp" = "Di chuột qua hoặc bấm để xem cách gửi phản hồi từ Cài đặt.";
+"begin" = "Bắt đầu";
+"writeToday" = "Viết nhật ký hôm nay";
+
+"icon" = "Biểu tượng";
+"feedback" = "Phản hồi";
+"send" = "Gửi";
+"problem" = "Sự cố";
+"idea" = "Đề xuất";
+"related" = "Tính năng";
+"settings" = "Cài đặt";
+"subject" = "Tiêu đề";
+"message" = "Nội dung";
+"category" = "Loại";
+"optional" = "Tùy chọn";
+"subjectHint" = "Tóm tắt ngắn (không bắt buộc)";
+"subjectLabel" = "Tiêu đề không bắt buộc";
+"bodyHint" = "Bạn gặp vấn đề gì hay có đề xuất nào?";
+"bodyLabel" = "Nội dung bắt buộc";
+
+"writing" = "Viết nhật ký";
+"calendar" = "Lịch";
+"search" = "Tìm kiếm";
+"images" = "Ảnh";
+"formatting" = "Định dạng";
+"theme" = "Giao diện";
+"installation" = "Cài đặt và cập nhật";
+"other" = "Khác";
+"reset" = "Xóa";
+"done" = "Xong";
+"chooseTopics" = "Chọn một hoặc nhiều tính năng";
+"selected" = "Đã chọn · %@";
+
+"public" = "Đăng công khai bằng tài khoản GitHub của bạn, không kèm nhật ký.";
+"postedThanks" = "Cảm ơn phản hồi của bạn.";
+"submitted" = "Đã đăng lên %@ · Issue #%@";
+"submitting" = "Đang gửi tới %@…";
+"sending" = "Đang gửi";
+"view" = "Xem";
+"enterWhenSending" = "Nhập mã khi gửi";
+"cli" = "Tài khoản GitHub CLI";
+"tokenTitle" = "Gửi bằng tài khoản GitHub của bạn";
+"tokenInfo" = "Phản hồi được đăng công khai trên taekchef/Mejournal. Dùng mã truy cập cá nhân có quyền tạo issue. Mã chỉ dùng một lần và không được lưu.";
+"token" = "Mã truy cập cá nhân GitHub";
+"manage" = "Quản lý mã…";
+
+"signIn" = "Thử lại với mã GitHub hợp lệ.";
+"denied" = "GitHub từ chối truy cập. Hãy kiểm tra quyền.";
+"disabled" = "Tạm thời không nhận issue.";
+"invalid" = "Hãy kiểm tra tiêu đề và nội dung.";
+"limited" = "Quá nhiều yêu cầu. Hãy thử lại sau.";
+"uncertain" = "Chưa rõ kết quả. Kiểm tra GitHub trước khi gửi lại.";
+
+"mark" = "Trang (mặc định)";
+"signature" = "Trang và tên";
+"dockInfo" = "Biểu tượng thay đổi trên Dock khi ứng dụng mở. Finder giữ nguyên.";
+"demoTitle" = "Ngày đầu tuần";
+"demoText" = "Có thể bắt đầu tuần vào Chủ Nhật không?";
+
+"checkUpdates" = "Kiểm tra bản cập nhật…";
+"autoUpdates" = "Tự động kiểm tra bản cập nhật";
+"checking" = "Đang kiểm tra bản cập nhật…";
+"available" = "Đã có Mejournal %@";
+"updateHelp" = "Mejournal sẽ tải bản cập nhật, lưu nhật ký và mở lại.";
+"restart" = "Cập nhật và khởi động lại";
+"later" = "Để sau";
+"current" = "Đã dùng bản mới nhất";
+"version" = "Bạn đang dùng Mejournal %@.";
+"downloading" = "Đang tải…";
+"finish" = "Khởi động lại để hoàn tất";
+"upgrade" = "Cài %@ và khởi động lại";
+"paused" = "Tạm hoãn cập nhật";
+
+"closeDialog" = "Hãy đóng hộp thoại trước.";
+"draft" = "Hãy lưu hoặc hủy ghi chú trước.";
+"composing" = "Hãy nhập xong văn bản trước.";
+"unsent" = "Hãy gửi hoặc xóa bản nháp phản hồi.";
+"unsaved" = "Không lưu được nhật ký. Kiểm tra dung lượng và quyền thư mục.";
+"ok" = "OK";
+"updateFailed" = "Không thể cập nhật Mejournal";
+"website" = "Mở trang web";
+
+"invalidUpdate" = "Xác minh thất bại. Đã dừng cài đặt. Hãy thử lại sau.";
+"offline" = "Kiểm tra kết nối mạng rồi thử lại.";
+"location" = "Chuyển Mejournal vào thư mục Ứng dụng có quyền ghi hoặc cập nhật từ trang web.";
+"restartFailed" = "Không mở được bản mới. Đã khôi phục bản cũ.";
+"recovery" = "Không mở lại được ứng dụng. Bản gốc ở %@. Hãy cài lại từ trang web.";
+
+"qToday" = "hôm nay";
+"qYesterday" = "hôm qua";
+"qTwoDays" = "hôm kia";
+"qMonth" = "tháng này";
+"qLastMonth" = "tháng trước";
+"qYear" = "năm nay";
+"qLastYear" = "năm ngoái";

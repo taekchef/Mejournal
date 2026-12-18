@@ -1,0 +1,167 @@
+"about" = "Mejournal について";
+"settingsMenu" = "設定…";
+"letterMenu" = "ようこそ…";
+"services" = "サービス";
+"hide" = "Mejournal を隠す";
+"hideOthers" = "ほかを隠す";
+"showAll" = "すべてを表示";
+"quit" = "Mejournal を終了";
+
+"edit" = "編集";
+"undo" = "取り消す";
+"redo" = "やり直す";
+"cut" = "カット";
+"copy" = "コピー";
+"paste" = "ペースト";
+"selectAll" = "すべてを選択";
+"findMenu" = "検索…";
+"nextHit" = "次を検索";
+"prevHit" = "前を検索";
+"insert" = "画像を挿入…";
+
+"format" = "フォーマット";
+"bold" = "太字";
+"italic" = "斜体";
+"underline" = "下線";
+"strike" = "取り消し線";
+"black" = "墨色";
+"red" = "朱色";
+"journal" = "日記";
+"today" = "今日に戻る";
+"prevDay" = "前の日";
+"nextDay" = "次の日";
+"pickDay" = "日付を選択…";
+
+"openCalendar" = "カレンダーを開く";
+"backCalendar" = "カレンダーに戻る";
+"thisMonth" = "今月に戻る";
+"quietToday" = "静かな一日。";
+"quietPast" = "静かな一日だった。";
+"writtenOn" = "%@に記入";
+"chooseImage" = "この日に貼る画像を選択";
+"badImage" = "画像を読み込めません。";
+"failed" = "操作を完了できません。%@";
+
+"prevMonth" = "前の月";
+"nextMonth" = "次の月";
+"prevYear" = "前年";
+"nextYear" = "翌年";
+"prevDecade" = "10年前";
+"nextDecade" = "10年後";
+"entryCount" = "日記 %@ 件";
+"picture" = "［画像］";
+"openEntry" = "%@を開く、%@";
+
+"searchHint" = "日付や文章を検索";
+"clear" = "消去";
+"noResults" = "「%@」は見つかりませんでした";
+"note" = "メモ";
+"notes" = "メモ";
+"newNote" = "メモを追加";
+"noteText" = "メモの内容";
+"noteHint" = "メモを書く…";
+"detached" = "原文削除済み";
+"delete" = "削除";
+"cancel" = "キャンセル";
+"add" = "追加";
+"save" = "保存";
+
+"letter" = "ようこそ";
+"hello" = "Mejournal のご利用ありがとうございます。";
+"invitation" = "お困りのことやご提案がありましたら、\U2028設定から[フィードバック]をお送りください。";
+"closing" = "気に入っていただけるとうれしいです。";
+"demoHelp" = "ポインタを重ねるかクリックすると、設定からフィードバックを開く手順が表示されます。";
+"begin" = "始める";
+"writeToday" = "今日の日記を書く";
+
+"icon" = "アプリアイコン";
+"feedback" = "フィードバック";
+"send" = "送信";
+"problem" = "不具合";
+"idea" = "提案";
+"related" = "関連機能";
+"settings" = "設定";
+"subject" = "件名";
+"message" = "内容";
+"category" = "種類";
+"optional" = "任意";
+"subjectHint" = "短い説明（任意）";
+"subjectLabel" = "件名、任意";
+"bodyHint" = "お困りのことやご提案をお聞かせください。";
+"bodyLabel" = "内容、必須";
+
+"writing" = "日記の作成";
+"calendar" = "カレンダー";
+"search" = "検索";
+"images" = "画像";
+"formatting" = "文字の書式";
+"theme" = "外観";
+"installation" = "インストールと更新";
+"other" = "その他";
+"reset" = "クリア";
+"done" = "完了";
+"chooseTopics" = "関連する機能を複数選択できます";
+"selected" = "%@ 件選択中";
+
+"public" = "ご自身の GitHub アカウントで公開します。日記は含まれません。";
+"postedThanks" = "ご意見ありがとうございます。";
+"submitted" = "%@ に公開済み · Issue #%@";
+"submitting" = "%@ に送信中…";
+"sending" = "送信中";
+"view" = "表示";
+"enterWhenSending" = "送信時にトークンを入力";
+"cli" = "GitHub CLI アカウント";
+"tokenTitle" = "GitHub アカウントで送信";
+"tokenInfo" = "内容は taekchef/Mejournal で公開されます。Issue を作成できる個人用アクセストークンを入力してください。今回の送信にのみ使用し、保存しません。";
+"token" = "GitHub 個人用アクセストークン";
+"manage" = "トークンを管理…";
+
+"signIn" = "有効な GitHub トークンでもう一度お試しください。";
+"denied" = "GitHub のアクセス権を確認してください。";
+"disabled" = "現在 Issue は受け付けていません。";
+"invalid" = "件名と内容を確認してください。";
+"limited" = "しばらくしてからもう一度お試しください。";
+"uncertain" = "送信結果が不明です。再送前に GitHub をご確認ください。";
+
+"mark" = "飛ぶページ";
+"signature" = "ページとロゴタイプ";
+"dockInfo" = "選んだアイコンは起動中の Dock に表示されます。Finder は変わりません。";
+"demoTitle" = "週の始まり";
+"demoText" = "週を日曜日から始められるとうれしいです。";
+
+"checkUpdates" = "アップデートを確認…";
+"autoUpdates" = "自動でアップデートを確認";
+"checking" = "アップデートを確認中…";
+"available" = "Mejournal %@ を利用できます";
+"updateHelp" = "新しいバージョンをダウンロードし、日記を保存してアプリを再起動します。";
+"restart" = "更新して再起動";
+"later" = "あとで";
+"current" = "最新のバージョンです";
+"version" = "Mejournal %@ を使用中です。";
+"downloading" = "ダウンロード中…";
+"finish" = "再起動して更新を完了";
+"upgrade" = "%@ に更新して再起動";
+"paused" = "更新を一時停止";
+
+"closeDialog" = "先にダイアログを閉じてください。";
+"draft" = "書きかけのメモを保存またはキャンセルしてください。";
+"composing" = "入力中の文字を確定してください。";
+"unsent" = "フィードバックの下書きを送信または消去してください。";
+"unsaved" = "日記を保存できません。空き容量とフォルダのアクセス権を確認してください。";
+"ok" = "OK";
+"updateFailed" = "Mejournal を更新できません";
+"website" = "公式サイトへ";
+
+"invalidUpdate" = "検証に失敗したためインストールを中止しました。あとでお試しください。";
+"offline" = "接続を確認してもう一度お試しください。";
+"location" = "Mejournal を書き込み可能な「アプリケーション」に移動するか、公式サイトから更新してください。";
+"restartFailed" = "新しいバージョンを開けなかったため、元に戻しました。";
+"recovery" = "アプリを開けません。元のバージョンは %@ にあります。公式サイトから再インストールしてください。";
+
+"qToday" = "今日";
+"qYesterday" = "昨日";
+"qTwoDays" = "一昨日";
+"qMonth" = "今月";
+"qLastMonth" = "先月";
+"qYear" = "今年";
+"qLastYear" = "去年";
