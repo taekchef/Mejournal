@@ -58,14 +58,15 @@ extension Journal {
         !isCalendarOpen && composing == nil && !editor.hasMarkedText() && text.length > 0
     }
 
-    /// The end of the row and its button share a target, even if the button
-    /// extends beyond the text view. Don't steal the row above or below.
+    /// Keep the button visible while crossing the gap, but let the editor receive clicks there.
     func hovered(at point: NSPoint?) {
         guard canAnnotate, editor.selectedRange().length == 0 else { return }
         var line: Int?
         if let point {
             let local = editor.convert(point, from: page.document)
-            if !noteTrigger.isHidden, noteTrigger.frame.insetBy(dx: -8, dy: -2).contains(point) { return }
+            let button = noteTrigger.frame
+            if !noteTrigger.isHidden, point.x >= button.minX - NoteTrigger.gap, point.x < button.maxX,
+               abs(point.y - button.midY) < Face.lineHeight / 2 { return }
             if let start = editor.lineStart(at: local) {
                 let block = (editor.string as NSString).paragraphRange(for: NSRange(location: start, length: 0))
                 if editor.passage(in: block) != nil { line = start }
@@ -94,9 +95,14 @@ extension Journal {
             return
         }
         let row = editor.convert(line, to: page.document)
-        let limit = page.notes.frame.minX + (page.lines.isHidden ? 0 : NotesPanel.inset) - 2
-        let width = min(NoteTrigger.preferredWidth, limit - row.maxX - 3)
-        let x = min(row.maxX + 6, limit - width)
+        let limit = page.notes.frame.minX + (page.notes.isHidden ? 0 : NotesPanel.inset) - 2
+        let room = limit - row.maxX
+        let width = min(NoteTrigger.preferredWidth, max(NoteTrigger.compactWidth, room - NoteTrigger.gap))
+        let x = min(row.maxX + NoteTrigger.gap, limit - width)
+        guard x >= row.maxX + Face.bodySize else {
+            noteTrigger.isHidden = true
+            return
+        }
         noteTrigger.frame = NSRect(x: x, y: row.midY - 14, width: width, height: 28)
         noteTrigger.isHidden = false
     }
@@ -158,7 +164,6 @@ extension Journal {
     func renderNotes() {
         hoveredLine = nil
         noteTrigger.isHidden = true
-        page.lines.emphasized = composing
         noteRanges = notes.map(editor.noteRange)
         updateMargin()
         var cards: [NoteRow] = []
@@ -176,12 +181,11 @@ extension Journal {
                     card.onEdit = { [weak self] in self?.editNote(index) }
                     card.onDelete = { [weak self] in self?.deleteNote(index) }
                 }
-                card.onEmphasis = { [weak self] active in
-                    guard let self, self.composing == nil else { return }
-                    self.page.lines.emphasized = active ? index : nil
-                }
                 cards.append(card)
             }
+        }
+        for card in cards {
+            card.onHover = { [weak self] _ in self?.updateNoteHighlight() }
         }
         page.notes.setCards(cards)
         decorate()
@@ -192,36 +196,25 @@ extension Journal {
         }
     }
 
-    /// Called after the text has wrapped at the current width. All coordinates below
-    /// belong to the same document, so scrolling cannot separate a card from its line.
-    func layoutNotes() {
-        updateNoteTrigger()
-        guard !isCalendarOpen, page.notes.cards.count == noteRanges.count,
-              !noteRanges.isEmpty else {
+    private func updateNoteHighlight() {
+        guard !page.notes.isHidden, let index = page.notes.cards.firstIndex(where: \.isHovering),
+              noteRanges.indices.contains(index), let range = noteRanges[index] else {
             editor.noteHighlights = []
-            page.lines.segments = []
             return
         }
-        var marks: [NSRect] = []
-        let starts: [NSPoint?] = noteRanges.map { range in
-            guard let range else { return nil }
-            let rects = editor.noteRects(for: range)
-            marks.append(contentsOf: rects)
-            guard let last = rects.last, let line = editor.lineRect(forCharacterAt: NSMaxRange(range) - 1) else { return nil }
-            // When the selection stops mid-sentence, run beneath the following characters.
-            let moreWords = line.maxX > last.maxX + 1
-            let point = NSPoint(x: last.maxX + (moreWords ? 0 : 4), y: moreWords ? last.maxY : last.midY)
-            return editor.convert(point, to: page.document)
+        editor.noteHighlights = editor.noteRects(for: range)
+    }
+
+    /// Align each date with the last line of its passage, even when the page rewraps.
+    func layoutNotes() {
+        updateNoteTrigger()
+        updateNoteHighlight()
+        guard !page.notes.isHidden, page.notes.cards.count == noteRanges.count else { return }
+        let anchors: [(end: Int, y: CGFloat)?] = noteRanges.map { range in
+            guard let range, let line = editor.lineRect(forCharacterAt: NSMaxRange(range) - 1) else { return nil }
+            return (NSMaxRange(range), editor.convert(line, to: page.notes).midY)
         }
-        editor.noteHighlights = marks
-        guard !page.lines.isHidden else { page.lines.segments = []; return }
-        let ends = page.notes.place(anchors: starts)
-        let bendX = editor.convert(editor.bounds, to: page.document).maxX + 4
-        page.lines.segments = starts.indices.compactMap { index in
-            guard let from = starts[index] else { return nil }
-            let to = page.notes.convert(ends[index], to: page.document)
-            return NotesLinesView.Segment(index: index, from: from, to: to, bendX: bendX)
-        }
+        page.notes.place(anchors: anchors)
     }
 
     // MARK: - Things that float over the page

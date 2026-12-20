@@ -435,7 +435,7 @@ enum SelfTest {
         journal.show(yesterday)
         check(!editor.isEditable && window.firstResponder === editor,
               "a past day can receive pointer movement and selection without accepting edits")
-        check(journal.page.notes.isHidden && journal.page.lines.isHidden, "a past day without notes reserves no margin")
+        check(journal.page.notes.isHidden && editor.noteHighlights.isEmpty, "a past day without notes reserves no margin")
         check(sheet.dayHeader.frame == initialHeader && editor.frame.origin == initialPage.origin &&
               editor.frame.width == initialPage.width, "reading an old page keeps the same origin and line width as today")
         check(sheet.todayButton.text == tr("today") && sheet.todayButton.accessibilityLabel() == tr("today") &&
@@ -480,11 +480,11 @@ enum SelfTest {
         check(almanac.title.text == Month(today).title, "the date line became the calendar's title")
         check(overlaps().isEmpty, "nothing in the calendar lies over anything else  \(overlaps())")
         let preview = almanac.grid.preview
-        func pointAtCell(_ index: Int) {
+        func pointAtCell(_ index: Int, height: CGFloat = 0.5) {
             journal.page.layoutNow()
             let grid = almanac.grid
             let cell = almanac.rect(index, width: grid.bounds.width)
-            let point = NSPoint(x: cell.midX, y: cell.midY)
+            let point = NSPoint(x: cell.midX, y: cell.minY + height * cell.height)
             let event = NSEvent.mouseEvent(with: .mouseMoved, location: grid.convert(point, to: nil), modifierFlags: [],
                                            timestamp: 0, windowNumber: window.windowNumber, context: nil,
                                            eventNumber: 0, clickCount: 0, pressure: 0)!
@@ -495,7 +495,7 @@ enum SelfTest {
             while preview.isPending && Date() < deadline { RunLoop.main.run(until: Date().addingTimeInterval(0.02)) }
         }
         pointAtCell(almanac.index(of: december1st))
-        check(preview.isPending && preview.isHidden, "a written day waits for the pointer to rest")
+        check(preview.isPending && preview.isHidden, "a written day starts loading off the main thread")
         pointAtCell(almanac.index(of: december1st.adding(days: 1)))
         check(!preview.isPending && preview.isHidden, "an unwritten day cancels the pending preview")
         pointAtCell(almanac.index(of: today.adding(days: 1)))
@@ -765,7 +765,7 @@ enum SelfTest {
 
         journal.show(yesterday)
         _ = overlaps()
-        check(journal.page.notes.isHidden && journal.page.notes.frame.width == 0 && journal.page.lines.isHidden,
+        check(journal.page.notes.isHidden && journal.page.notes.frame.width == 0,
               "reading an unannotated day on a narrow screen needs no margin")
         check(overlaps().isEmpty, "a narrow page being read lies nothing over anything  \(overlaps())")
         window.setContentSize(NSSize(width: 920, height: 680))
@@ -810,9 +810,11 @@ enum SelfTest {
         let button = trigger.frame
         check(!trigger.isHidden && button.midY == row.midY && editor.selectedRange().length == 0,
               "hovering a wrapped row offers a note beside that row without selecting")
-        check(button.minX >= row.maxX && button.minX - row.maxX <= 6, "the note action follows the last glyph of a wrapped row")
-        hover((row.maxX + button.minX) / 2, row.midY + 2)
-        check(!trigger.isHidden && trigger.frame == button, "the short gap preserves the hovered line")
+        let gap = NSPoint(x: (row.maxX + button.minX) / 2, y: row.midY + 2)
+        hover(gap.x, gap.y)
+        check(button.minX - row.maxX >= Face.bodySize && !trigger.isHidden && trigger.frame == button &&
+              doc.hitTest(doc.convert(gap, to: doc.superview)) !== trigger,
+              "the gap keeps the action visible without making the end of the row clickable as a note")
         let centre = NSPoint(x: button.midX, y: button.midY)
         hover(centre.x, centre.y)
         let control = doc.hitTest(doc.convert(centre, to: doc.superview))
@@ -833,20 +835,32 @@ enum SelfTest {
         let panel = journal.page.notes
         check(journal.notes.count == 2 && panel.cards[1].frame.maxY < panel.cards[0].frame.minY,
               "notes keep their identities and appear in reading order after reopening")
-        let firstEnd = journal.page.lines.segments.first { $0.index == 1 }!
-        check(abs(firstEnd.from.x - row.maxX - 4) < 0.1 && abs(firstEnd.from.y - row.midY) < 0.1,
-              "the last visible line supplies both coordinates, without its newline")
-        let expectedDate = (panel.cards[1] as! NoteCard).connectionY + panel.cards[1].frame.minY
-        check(abs(firstEnd.to.y - expectedDate) < 0.1, "the far end meets the note date")
+        let firstCard = panel.cards[1]
+        check(editor.noteHighlights.isEmpty && abs(firstCard.frame.minY + firstCard.dateCenterY - row.midY) < 0.1,
+              "the note date follows the last wrapped line, leaving the text unmarked")
+        let originalSelection = editor.selectedRange()
+        firstCard.isHovering = true
+        check(editor.noteHighlights.count > 1 && editor.noteHighlights == editor.noteRects(for: journal.noteRanges[1]!) &&
+              editor.selectedRange() == originalSelection, "hover marks only the linked paragraph without selecting it")
+        firstCard.isHovering = false
+        check(editor.noteHighlights.isEmpty, "leaving the note clears the passage immediately")
         let noteRange = editor.noteRange(later)!
-        check((editor.string as NSString).substring(with: noteRange) == "🪁", "an emoji keeps its UTF-16 range")
+        panel.cards[0].isHovering = true
+        check((editor.string as NSString).substring(with: noteRange) == "🪁" &&
+              editor.noteHighlights == editor.noteRects(for: noteRange), "a partial note highlights just the quoted emoji")
+        panel.cards[0].isHovering = false
         let firstLine = editor.lineRect(forCharacterAt: 0)!
         let gapY = row.maxY + Face.paragraphGap / 2
         hover(row.midX, gapY)
         check(trigger.isHidden, "paragraph spacing has no phantom note")
         hover(row.midX, row.midY)
-        hover(row.midX, editor.frame.minY + firstLine.midY)
-        check(!trigger.isHidden && trigger.frame.midY != row.midY, "the target moves to another line")
+        let fullRow = editor.convert(firstLine, to: doc)
+        hover(row.midX, fullRow.midY)
+        let edgeButton = trigger.frame
+        hover((fullRow.maxX + edgeButton.minX) / 2, fullRow.midY)
+        check(!trigger.isHidden && trigger.frame == edgeButton && edgeButton.midY == fullRow.midY &&
+              edgeButton.minX - fullRow.maxX >= Face.bodySize && edgeButton.maxX < panel.frame.minX + NotesPanel.inset &&
+              editor.noteHighlights.isEmpty, "a full row keeps a safe gap to the button even beyond the editor")
         hover(panel.frame.maxX - 10, row.midY)
         check(trigger.isHidden, "leaving the passage and button dismisses the action")
         let selection = (editor.string as NSString).range(of: "看见一艘船。\n下一段有一个🪁")
@@ -857,21 +871,24 @@ enum SelfTest {
         (panel.cards.last as? NoteComposer)?.onConfirm?()
         journal.show(annotated)
         check(journal.notes.last.flatMap(editor.noteRange) == selection, "a selected range spanning paragraphs survives saving")
+        panel.cards[2].isHovering = true
+        check(editor.noteHighlights == editor.noteRects(for: selection), "a cross-paragraph note marks only its selection")
         window.setContentSize(NSSize(width: 720, height: 430))
         journal.page.layoutNow()
-        let narrow = journal.page.lines.segments.first { $0.index == 1 }!
         let newRow = editor.convert(editor.lineRect(forCharacterAt: long.utf16.count - 1)!, to: doc)
-        check(narrow.from.y > firstEnd.from.y && abs(narrow.from.y - newRow.midY) < 0.1 &&
-              abs(narrow.from.x - newRow.maxX - 4) < 0.1, "resizing recomputes both ends after wrapping")
+        check(newRow.midY > row.midY && editor.noteHighlights == editor.noteRects(for: selection),
+              "resizing updates a hovered passage after the text wraps")
+        panel.cards[2].isHovering = false
         let ordered = panel.cards.map(\.frame).sorted { $0.minY < $1.minY }
         check(zip(ordered, ordered.dropFirst()).allSatisfy { $0.maxY <= $1.minY }, "dense notes never overlap")
         let clip = journal.page.scroll.contentView
+        let noteY = panel.cards[1].frame.minY + panel.cards[1].dateCenterY
         clip.setBoundsOrigin(NSPoint(x: 0, y: 120))
         journal.page.scroll.reflectScrolledClipView(clip)
-        let moved = doc.convert(narrow.from, to: journal.page)
-        let date = panel.cards[1].convert(NSPoint(x: -7, y: (panel.cards[1] as! NoteCard).connectionY), to: journal.page)
-        check(clip.bounds.minY > 0 && abs(moved.y + clip.bounds.minY - narrow.from.y) < 0.1 &&
-              abs(date.y + clip.bounds.minY - narrow.to.y) < 0.1, "scrolling keeps the passage, line and card together")
+        let moved = doc.convert(newRow, to: journal.page)
+        let date = panel.cards[1].convert(NSPoint(x: 0, y: panel.cards[1].dateCenterY), to: journal.page)
+        check(clip.bounds.minY > 0 && abs(moved.midY + clip.bounds.minY - newRow.midY) < 0.1 &&
+              abs(date.y + clip.bounds.minY - noteY) < 0.1, "scrolling keeps the passage and card together")
         journal.editNote(1)
         (panel.cards[1] as? NoteComposer)?.value = "更新前一段"
         (panel.cards[1] as? NoteComposer)?.onConfirm?()
@@ -879,9 +896,14 @@ enum SelfTest {
         journal.show(annotated)
         check(journal.notes.first?.text == "更新前一段" && journal.notes.count == 2,
               "editing and deleting still act on the correct notes after sorting")
+        panel.cards[0].isHovering = true
+        journal.openCalendar()
+        journal.closeCalendar()
+        journal.page.layoutNow()
+        check(editor.noteHighlights.isEmpty, "returning from the calendar leaves no old hover")
+        panel.cards[0].isHovering = true
         journal.show(today)
-        check(trigger.isHidden && editor.noteHighlights.isEmpty && journal.page.lines.segments.isEmpty,
-              "changing days leaves no stale button, mark or line")
+        check(trigger.isHidden && editor.noteHighlights.isEmpty, "changing days clears the button and any hovered passage")
 
         // On today's blank page an edit can be followed immediately by a note, before autosave.
         window.setContentSize(NSSize(width: 920, height: 520))
@@ -895,8 +917,10 @@ enum SelfTest {
         let writingRow = editor.convert(editor.lineRect(forCharacterAt: words.utf16.count - 1)!, to: doc)
         hover(writingRow.midX, writingRow.midY)
         let at = NSPoint(x: trigger.frame.midX, y: trigger.frame.midY)
-        check(trigger.frame.minX > writingRow.maxX && trigger.frame.minX <= writingRow.maxX + 6 &&
-              trigger.frame.maxX < editor.frame.maxX, "a short sentence has its note action beside the text")
+        let nearEnd = NSPoint(x: writingRow.maxX + 6, y: writingRow.midY)
+        check(trigger.frame.minX - writingRow.maxX == NoteTrigger.gap &&
+              doc.hitTest(doc.convert(nearEnd, to: doc.superview)) === editor,
+              "clicking just past a short sentence still reaches the editor")
         hover((trigger.frame.minX + writingRow.maxX) / 2, writingRow.midY)
         hover(at.x, at.y)
         check(!trigger.isHidden && editor.frame.minX == centered && editor.selectedRange().length == 0 &&
@@ -917,14 +941,14 @@ enum SelfTest {
         check(first.text.hint.isHidden && first.frame.size == hintSize, "pinyin replaces the hint without shifting the first line")
         first.text.insertText("当天留给自己的话", replacementRange: atCaret)
         journal.page.layoutNow()
-        let draftFrame = first.frame, draftBody = first.text.frame, draftEnd = journal.page.lines.segments.first?.to
+        let draftFrame = first.frame, draftBody = first.text.frame
         let commandReturn = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command,
                                              timestamp: 0, windowNumber: window.windowNumber, context: nil,
                                              characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: 36)!
         check(window.performKeyEquivalent(with: commandReturn) && journal.composing == nil, "Command-Return saves a focused note")
         journal.page.layoutNow()
         check(panel.cards.first?.frame == draftFrame && panel.cards.first?.body.frame == draftBody &&
-              journal.page.lines.segments.first?.to == draftEnd, "saving leaves the text, date and connector in place")
+              editor.noteHighlights.isEmpty, "saving keeps the note in place without a persistent highlight")
         let saved = try? store.read(today)
         check(saved?.notes.first?.text == "当天留给自己的话" && saved.map { RichText.plainText($0.body) } == words &&
               window.firstResponder === editor, "confirm writes the pending body and its note and restores typing focus")
@@ -943,8 +967,8 @@ enum SelfTest {
         let selectedRow = editor.convert(editor.lineRect(forCharacterAt: NSMaxRange(quote) - 1)!, to: doc)
         let formatFrame = journal.formatBar.convert(journal.formatBar.bounds, to: doc)
         check(!journal.formatBar.isHidden && !trigger.isHidden && !trigger.frame.intersects(formatFrame) &&
-              trigger.frame.minX >= selectedRow.maxX && trigger.frame.minX <= selectedRow.maxX + 6,
-              "a selection offers formatting and a note just after the row without covering text")
+              trigger.frame.minX - selectedRow.maxX == NoteTrigger.gap,
+              "a selection offers formatting and a note with the same gap after the row")
         journal.bold()
         journal.startNote()
         guard let second = panel.cards.last as? NoteComposer else {
@@ -960,9 +984,9 @@ enum SelfTest {
             guard let note = journal.notes[safe:i], let r = editor.noteRange(note) else { return nil }
             return (editor.string as NSString).substring(with: r)
         }
-        check(quoted(1) == "沙滩散步" && journal.page.lines.segments.count == 2 &&
+        check(quoted(1) == "沙滩散步" && editor.noteHighlights.isEmpty && panel.cards.allSatisfy({ !$0.detached }) &&
               journal.entry?.body.contains("<strong>沙滩散步</strong>") == true,
-              "today's styled selection, highlight and both connectors reopen together")
+              "today's styled quote and both notes reopen without marking the text")
         editor.insertText("海边🪁。\n", replacementRange: NSRange(location: 0, length: 0))
         editor.insertText("慢慢", replacementRange: NSRange(location: (editor.string as NSString).range(of: "散步").location, length: 0))
         journal.flush()
@@ -980,18 +1004,21 @@ enum SelfTest {
         editor.insertText("", replacementRange: (editor.string as NSString).range(of: "慢跑"))
         editor.undoManager?.undo()
         journal.page.layoutNow()
-        check(quoted(1) == "慢跑" && journal.page.lines.segments.count == 2, "undo restores a removed quote and its connector together")
+        panel.cards[1].isHovering = true
+        check(quoted(1) == "慢跑" && editor.noteHighlights == editor.noteRects(for: (editor.string as NSString).range(of: "慢跑")),
+              "undo restores the link to the quoted words")
         editor.undoManager?.redo()
         journal.flush()
         journal.show(today)
-        check(quoted(1) == nil && journal.notes.last?.text == "这句不错" && journal.page.lines.segments.count == 1 &&
+        panel.cards[1].isHovering = true
+        check(quoted(1) == nil && journal.notes.last?.text == "这句不错" && editor.noteHighlights.isEmpty &&
               (panel.cards.last as? NoteCard)?.detached == true, "deleting a quote keeps its note without attaching it to unrelated words")
         editor.selectAll(nil)
         editor.delete(nil)
         journal.flush()
         journal.show(today)
         check(editor.string.isEmpty && journal.notes.count == 2 && panel.cards.count == 2 &&
-              journal.page.lines.segments.isEmpty, "emptying the page preserves confirmed notes")
+              panel.cards.allSatisfy(\.detached), "emptying the page preserves confirmed notes")
         journal.deleteNote(1)
         journal.deleteNote(0)
         check((try? store.read(today)) == nil, "removing the final note from empty paper removes the file")
@@ -1003,7 +1030,7 @@ enum SelfTest {
         check(editor.isEditable && !trigger.isHidden && trigger.frame.maxX <= doc.bounds.maxX,
               "a backfilled page in the narrowest window offers the action")
         journal.startNote()
-        check(journal.composing == 0 && journal.page.lines.segments.count == 1 && !panel.isHidden &&
+        check(journal.composing == 0 && editor.noteHighlights.isEmpty && !panel.isHidden &&
               sheet.editor.frame.maxX < panel.frame.minX && sheet.overlaps().isEmpty && sheet.strays().isEmpty,
               "the minimum window fits the composer, text and full header")
         journal.cancelComposition()
@@ -1026,6 +1053,20 @@ enum SelfTest {
         journal.written = Set(store.days())
         journal.openCalendar()
         almanac.stepDown()
+        // Take longer than a normal hover to cross August on the way to February’s excerpt.
+        pointAtCell(1)
+        awaitPreview()
+        for height: CGFloat in [0.1, 0.35, 0.6, 0.85] {
+            pointAtCell(7, height: height)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.04))
+        }
+        almanac.grid.mouseExited(with: mouseDown(at: .zero))
+        check(preview.activeDay == quarters[0] && !preview.isPending,
+              "crossing a written month to reach the excerpt keeps the original link")
+        pointAtCell(1)
+        pointAtCell(7)
+        awaitPreview()
+        check(preview.activeDay == quarters[2], "resting on the lower month shows its own excerpt")
         almanac.stepDown()
         pointAtCell(almanac.index(of: today))
         awaitPreview()

@@ -70,7 +70,7 @@ enum Snapshot {
                   "preview", journal.almanac.grid.preview.frame, "excerpts", journal.almanac.grid.preview.rows.map(\.day),
                   "chars", journal.editor.string.count,
                   "rows", journal.sheet.resultsList.rows.count,
-                  "notes", journal.page.lines.segments.map(\.from), journal.page.notes.cards.map(\.frame))
+                  "notes", journal.page.notes.cards.map(\.frame), "highlights", journal.editor.noteHighlights)
             // Nothing may be laid over anything else, or pushed past an edge of the column. A list
             // of names here is a bug.
             print("overlaps", journal.sheet.overlaps(), "past an edge", journal.sheet.strays())
@@ -174,7 +174,7 @@ enum Snapshot {
 
     static func enter(_ state: String, journal: Journal, today: Day, searchTerm: String = "海边") {
         let editor = journal.editor
-        let selfShown = ["late", "notes", "note-hover", "compose", "image", "first-late"].contains(state)
+        let selfShown = ["late", "notes", "note-hover", "card-hover", "compose", "image", "first-late"].contains(state)
         if !selfShown { journal.show(today) }
         /// The search box as it stands after words were typed into it.
         func look(for words: String) {
@@ -210,8 +210,9 @@ enum Snapshot {
             journal.selectionChanged()
         case "late", "first-late":
             journal.show(today.adding(days: -5))
-        case "notes", "note-hover", "compose":
+        case "notes", "note-hover", "card-hover", "compose":
             journal.show(today.adding(days: -1))
+            if state == "card-hover" { journal.page.notes.cards.first?.isHovering = true }
             if state == "note-hover", let last = editor.lineRect(forCharacterAt: editor.string.utf16.count - 1) {
                 let point = NSPoint(x: last.midX, y: last.midY)
                 journal.hovered(at: editor.convert(point, to: journal.page.document))

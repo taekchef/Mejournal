@@ -66,7 +66,7 @@ enum SiteShots {
             prefs.select(true)
             try save(prefs.window.contentView!, to: dir.appendingPathComponent(sub + "feedback.png"), scale: 2)
 
-            let states = [("page", "today"), ("days", "hover"), ("notes", "notes"), ("format", "format"),
+            let states = [("page", "today"), ("days", "hover"), ("notes", "card-hover"), ("format", "format"),
                           ("search", "search"), ("calendar", "calendar-preview"),
                           ("months", "months-preview"), ("years", "years-preview")]
             for narrow in [false, true] {

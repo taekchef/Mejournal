@@ -300,6 +300,7 @@ final class Almanac {
 final class AlmanacGrid: NSView {
     fileprivate weak var almanac: Almanac?
     let preview = CalendarPreview()
+    private var pointer: NSPoint?
     private var hover: Int? { didSet { needsDisplay = true } }
     private var tracking: NSTrackingArea?
 
@@ -328,6 +329,7 @@ final class AlmanacGrid: NSView {
     }
 
     func clearHover() {
+        pointer = nil
         hover = nil
         preview.dismiss()
     }
@@ -342,9 +344,14 @@ final class AlmanacGrid: NSView {
         guard !isHidden, let almanac else { return }
         let point = convert(event.locationInWindow, from: nil)
         guard bounds.contains(point) else { return }
+        let approaching = !preview.isHidden && headingToPreview(from: pointer, to: point)
+        pointer = point
         let index = cell(at: point)
-        guard hover != index || (index == nil && !preview.isHidden && !preview.isPending) else { return }
-        let movingDown = hover.map { point.y >= almanac.rect($0, width: bounds.width).maxY } ?? false
+        // A slow crossing can spend longer in a cell than the delay. Start counting
+        // from the last movement toward the link, not from entry into the cell.
+        let crossing = approaching && preview.isPending
+        let dismiss = index == nil && !preview.isHidden && !preview.isPending
+        guard hover != index || crossing || dismiss else { return }
         hover = index
         if let index, index == preview.activeDay.map(almanac.index(of:)) {
             preview.cancelPending()
@@ -352,16 +359,25 @@ final class AlmanacGrid: NSView {
         }
         let selection = index.flatMap { almanac.selection(at: $0) }
         if selection == nil && preview.isHidden { preview.cancelPending(); return }
-        // Give the pointer time to cross intervening rows on its way to the excerpt.
         let delay: TimeInterval
-        if preview.isHidden { delay = 0.32 }
-        else if selection == nil || movingDown { delay = 0.26 }
-        else { delay = almanac.level == .days ? 0.09 : 0.21 }
+        if selection == nil { delay = 0.26 }
+        else if approaching { delay = 0.12 }
+        else { delay = 0 }
         preview.schedule(selection, after: delay)
     }
 
+    private func headingToPreview(from start: NSPoint?, to end: NSPoint) -> Bool {
+        guard let start, end.y > start.y else { return false }
+        // Project the pointer’s path to the bottom edge of the grid, above the links.
+        let exitX = end.x + (end.x - start.x) * (bounds.maxY - end.y) / (end.y - start.y)
+        return (bounds.minX...bounds.maxX).contains(exitX)
+    }
+
+    override func mouseEntered(with event: NSEvent) { mouseMoved(with: event) }
+
     override func mouseExited(with event: NSEvent) {
         // Crossing the space below the grid must not take away the link under the pointer.
+        pointer = nil
         hover = nil
         preview.cancelPending()
     }

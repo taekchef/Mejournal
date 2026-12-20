@@ -421,7 +421,6 @@ final class PageView: NSView {
     let document = FlippedView()
     let sheet = SheetView()
     let notes = NotesPanel()
-    let lines = NotesLinesView()
 
     override var isFlipped: Bool { true }
 
@@ -436,7 +435,8 @@ final class PageView: NSView {
         scroll.scrollerStyle = .overlay
         scroll.documentView = document
         addSubview(scroll)
-        for view in [sheet, notes, lines] as [NSView] { document.addSubview(view) }
+        document.addSubview(sheet)
+        document.addSubview(notes)
         // Tracking the page, including the gap and the button, avoids a fragile leave timer.
         addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved,
                                                             .activeAlways, .inVisibleRect],
@@ -445,7 +445,6 @@ final class PageView: NSView {
         NotificationCenter.default.addObserver(self, selector: #selector(scrolled),
                                                name: NSView.boundsDidChangeNotification, object: scroll.contentView)
         notes.isHidden = true
-        lines.isHidden = true
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -482,13 +481,11 @@ final class PageView: NSView {
         let edge = notes.isHidden ? visible.width : min(visible.width - margin, sheet.editor.frame.maxX + 44)
         notes.compact = sheet.columnInset < margin
         notes.frame = NSRect(x: edge, y: 0, width: margin, height: paperHeight)
-        lines.isHidden = margin == 0
         onLayoutNotes?()
         let height = margin == 0 ? paperHeight : max(paperHeight, notes.requiredHeight)
         notes.frame.size.height = height
         let size = NSSize(width: visible.width, height: height)
         if document.frame.size != size { document.frame.size = size }
-        lines.frame = document.bounds
     }
 
     override func setFrameSize(_ newSize: NSSize) {

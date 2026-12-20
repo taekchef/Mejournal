@@ -105,7 +105,7 @@ class NoteRow: HoverView {
 
     required init?(coder: NSCoder) { fatalError() }
 
-    // Measure both modes with the same available width so saving never shifts a connector.
+    // Reserve the same space for the date while writing and after saving.
     private static let dateWidth: CGFloat = {
         let pairs = [["edit", "delete"], ["cancel", "save"], ["cancel", "add"]]
         let reserved = pairs.map { keys in
@@ -114,7 +114,7 @@ class NoteRow: HoverView {
         return max(1, width - reserved)
     }()
     private var dateHeight: CGFloat { date.height(forWidth: NoteRow.dateWidth) }
-    var connectionY: CGFloat { dateHeight / 2 }
+    var dateCenterY: CGFloat { dateHeight / 2 }
     private var bodyTop: CGFloat { dateHeight + 5 }
 
     func fit() {
@@ -143,7 +143,13 @@ final class NoteCard: NoteRow {
     private let delete = TextButton(tr("delete"))
     var onEdit: (() -> Void)?
     var onDelete: (() -> Void)?
-    var onEmphasis: ((Bool) -> Void)?
+
+    override var isHovering: Bool {
+        didSet {
+            edit.isHidden = !isHovering || onEdit == nil
+            delete.isHidden = !isHovering || onDelete == nil
+        }
+    }
 
     init(note: Note, dateText: String) {
         let content = TextBlock()
@@ -153,11 +159,6 @@ final class NoteCard: NoteRow {
         delete.action = { [weak self] in self?.onDelete?() }
         edit.isHidden = true
         delete.isHidden = true
-        onHover = { [weak self] hovering in
-            self?.onEmphasis?(hovering)
-            self?.edit.isHidden = !hovering || self?.onEdit == nil
-            self?.delete.isHidden = !hovering || self?.onDelete == nil
-        }
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -291,8 +292,10 @@ final class ComposerText: NSTextView, NoteBody {
     override func cancelOperation(_ sender: Any?) { onCancel?() }
 }
 
-/// A full row of the gutter stays clickable, including the space around the label.
+/// Keep two characters of paper between the text and the button when space allows.
 final class NoteTrigger: HoverView {
+    static let gap = 2 * Face.bodySize
+    static let compactWidth: CGFloat = 24
     static let preferredWidth = max(52, ceil(Draw.text("+ " + tr("note"), size: 12, color: Theme.accent).size().width) + 10)
     var action: (() -> Void)?
 
@@ -313,7 +316,7 @@ final class NoteTrigger: HoverView {
     override func accessibilityPerformPress() -> Bool { action?(); return true }
 }
 
-/// The margin is part of the same scrollable document as the text and the connecting lines.
+/// The margin scrolls with the text.
 final class NotesPanel: NSView {
     static let width: CGFloat = 240
     static let inset: CGFloat = 16
@@ -344,30 +347,30 @@ final class NotesPanel: NSView {
         for card in cards { addSubview(card) }
     }
 
+    func clearHover() {
+        for card in cards where card.isHovering { card.isHovering = false }
+    }
+
     /// Keep model indices stable for editing. Only the visual order follows the text.
-    func place(anchors: [NSPoint?]) -> [NSPoint] {
+    func place(anchors: [(end: Int, y: CGFloat)?]) {
         let order = cards.indices.sorted { a, b in
             guard let lhs = anchors[a] else { return false }
             guard let rhs = anchors[b] else { return true }
-            return lhs.y == rhs.y ? lhs.x < rhs.x : lhs.y < rhs.y
+            return lhs.end < rhs.end
         }
         // The closest non-overlapping placement is obtained by subtracting the stack
         // heights, pooling adjacent inverted offsets, then adding the heights back.
         // Crowded cards can share the displacement both above and below their passages.
         let gap: CGFloat = 18
         var heights: [CGFloat] = []
-        var offsets: [CGFloat] = []
         var groups: [(start: Int, count: Int, top: CGFloat)] = []
         var stack: CGFloat = 0
-        var ends = Array(repeating: NSPoint.zero, count: cards.count)
         for index in order {
             let card = cards[index]
             card.detached = anchors[index] == nil
             card.fit()
-            let offset = card.connectionY
-            let desired = anchors[index].map { $0.y - offset - stack } ?? groups.last?.top ?? 0
+            let desired = anchors[index].map { $0.y - card.dateCenterY - stack } ?? groups.last?.top ?? 0
             groups.append((heights.count, 1, desired))
-            offsets.append(offset)
             heights.append(stack)
             stack += card.frame.height + gap
             while groups.count > 1, groups[groups.count - 2].top > groups[groups.count - 1].top {
@@ -382,10 +385,8 @@ final class NotesPanel: NSView {
             for row in group.start..<(group.start + group.count) {
                 let index = order[row], top = first + heights[row]
                 cards[index].frame.origin = NSPoint(x: NotesPanel.inset, y: top)
-                ends[index] = NSPoint(x: NotesPanel.inset - 7, y: top + offsets[row])
             }
         }
-        return ends
     }
 
     var requiredHeight: CGFloat { (cards.map { $0.frame.maxY }.max() ?? 0) + 40 }
@@ -393,45 +394,4 @@ final class NotesPanel: NSView {
 
 final class FlippedView: NSView {
     override var isFlipped: Bool { true }
-}
-
-/// A leader leaves its highlight horizontally. Only the empty margin may contain a bend.
-final class NotesLinesView: NSView {
-    struct Segment: Equatable {
-        let index: Int
-        let from: NSPoint
-        let to: NSPoint
-        let bendX: CGFloat
-    }
-    var segments: [Segment] = [] {
-        didSet { if segments != oldValue { needsDisplay = true } }
-    }
-    var emphasized: Int? {
-        didSet { if emphasized != oldValue { needsDisplay = true } }
-    }
-
-    override var isFlipped: Bool { true }
-
-    override func draw(_ dirtyRect: NSRect) {
-        for segment in segments {
-            let from = segment.from, to = segment.to
-            let active = segment.index == emphasized
-            let color = active ? Theme.accent : Theme.thread.withAlphaComponent(0.78)
-            let bend = max(from.x, segment.bendX)
-            let handle = (to.x - bend) * 0.48
-            let path = NSBezierPath()
-            path.move(to: from)
-            path.line(to: NSPoint(x: bend, y: from.y))
-            path.curve(to: to, controlPoint1: NSPoint(x: bend + handle, y: from.y),
-                       controlPoint2: NSPoint(x: to.x - handle, y: to.y))
-            path.lineWidth = active ? 1.5 : 1
-            path.lineCapStyle = .round
-            color.setStroke()
-            path.stroke()
-            color.setFill()
-            NSBezierPath(ovalIn: NSRect(x: from.x - 1.5, y: from.y - 1.5, width: 3, height: 3)).fill()
-        }
-    }
-
-    override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

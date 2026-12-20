@@ -244,6 +244,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     func updateMargin() {
         page.notes.isHidden = isCalendarOpen || notes.isEmpty
         if isCalendarOpen {
+            page.notes.clearHover()
             hoveredLine = nil
             noteTrigger.isHidden = true
         }
@@ -407,6 +408,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
 
     func windowDidResignKey(_ notification: Notification) {
         almanac.grid.clearHover()
+        page.notes.clearHover()
         flush()
     }
 
