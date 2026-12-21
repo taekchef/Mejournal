@@ -122,6 +122,17 @@ enum SelfTest {
 
     private static func updates() {
         print("updates")
+        let now = Date()
+        func delay(_ seconds: TimeInterval?, failed: Bool = false, launch: Bool = false) -> TimeInterval {
+            UpdateSchedule.delay(since: seconds.map { now.addingTimeInterval(-$0) },
+                                 failed: failed, launching: launch, now: now)
+        }
+        check(delay(nil, launch: true) == 0 && delay(900, launch: true) == 0 && delay(300, launch: true) == 14100,
+              "check on launch but coalesce successful checks less than 15 minutes apart")
+        check(delay(3600) == 10800 && delay(14401) == 0 && delay(-60) == 0,
+              "four-hour checks resume from the last attempt, including sleep and clock changes")
+        check(delay(300, failed: true, launch: true) == 600 && delay(900, failed: true) == 0,
+              "failed checks retry after 15 minutes, also across relaunches")
         let archive = Data("Mejournal".utf8)
         let next = UpdateManifest(version: "1.0.10", build: 14, size: archive.count,
                                   sha256: UpdateManifest.digest(archive))
@@ -131,6 +142,15 @@ enum SelfTest {
         check((try? UpdateManifest.read(JSONEncoder().encode(next))) == nil, "unsigned updates are rejected")
         check((try? next.verify(archive)) != nil && (try? next.verify(Data("mejournal".utf8))) == nil
               && (try? next.verify(archive.dropLast())) == nil, "detect altered or truncated archives")
+
+        var notice = next
+        notice.notes = ["en": [ReleaseSection(title: "New features", items: ["Widgets"]),
+                               ReleaseSection(title: "Improvements", items: []),
+                               ReleaseSection(title: "Fixes", items: ["Calendar previews"])],
+                        "zh-Hans": [ReleaseSection(title: "新功能", items: ["桌面小组件"])]]
+        check(notice.sections(for: "zh-Hans").first?.text == "新功能\n• 桌面小组件" &&
+              notice.sections(for: "fr").map(\.title) == ["New features", "Fixes"],
+              "localized update sections keep their order, omit empty groups and fall back to English")
     }
 
     private static func feedback() {

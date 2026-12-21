@@ -1,7 +1,170 @@
 {
   "build" : 16,
+  "notes" : {
+    "de" : [
+      {
+        "items" : [
+          "Die Widgets Heute, Monat und Tagebuch sind jetzt für den Schreibtisch verfügbar.",
+          "Für Tagebuch gibt es vier Layouts. Die Titelseite ist voreingestellt.",
+          "Unter Einstellungen → Widgets lässt sich die Akzentfarbe für jedes Widget einzeln wählen."
+        ],
+        "title" : "Neue Funktionen"
+      }
+    ],
+    "en" : [
+      {
+        "items" : [
+          "Add Today, Month and Journal widgets to your desktop.",
+          "Journal opens in Title Page style. You can switch to Letter, Vertical or Minimal.",
+          "Set an accent color for each widget in Settings → Widgets."
+        ],
+        "title" : "New features"
+      }
+    ],
+    "es" : [
+      {
+        "items" : [
+          "Añade los widgets Hoy, Mes y Diario al escritorio.",
+          "Diario ofrece cuatro diseños. Portada es el predeterminado.",
+          "Elige el color de acento de cada widget en Ajustes → Widgets."
+        ],
+        "title" : "Novedades"
+      }
+    ],
+    "fr" : [
+      {
+        "items" : [
+          "Ajoutez les widgets Aujourd’hui, Mois et Journal au bureau.",
+          "Journal propose quatre mises en page. La page de titre est sélectionnée par défaut.",
+          "Choisissez la couleur d’accentuation de chaque widget dans Réglages → Widgets."
+        ],
+        "title" : "Nouveautés"
+      }
+    ],
+    "id" : [
+      {
+        "items" : [
+          "Tambahkan widget Hari ini, Bulan, dan Jurnal ke desktop.",
+          "Jurnal memiliki empat tata letak dengan Halaman judul sebagai pilihan awal.",
+          "Atur warna aksen tiap widget di Pengaturan → Widget."
+        ],
+        "title" : "Fitur baru"
+      }
+    ],
+    "it" : [
+      {
+        "items" : [
+          "Aggiungi i widget Oggi, Mese e Diario alla scrivania.",
+          "Diario offre quattro layout. Quello predefinito è Frontespizio.",
+          "Scegli un colore per ogni widget in Impostazioni → Widget."
+        ],
+        "title" : "Nuove funzioni"
+      }
+    ],
+    "ja" : [
+      {
+        "items" : [
+          "「今日」「月間」「日記」の3つのウィジェットを追加しました。",
+          "「日記」は扉ページを含む4種類のレイアウトから選べます。",
+          "「設定 → ウィジェット」でアクセントカラーを個別に変更できます。"
+        ],
+        "title" : "新機能"
+      }
+    ],
+    "ko" : [
+      {
+        "items" : [
+          "데스크탑에 오늘, 월간, 일기 위젯을 추가할 수 있습니다.",
+          "일기 위젯은 기본 속표지 스타일을 포함해 네 가지 레이아웃을 제공합니다.",
+          "설정 → 위젯에서 위젯별로 강조 색상을 지정할 수 있습니다."
+        ],
+        "title" : "새로운 기능"
+      }
+    ],
+    "nl" : [
+      {
+        "items" : [
+          "Voeg Vandaag, Maand en Dagboek toe aan je bureaublad.",
+          "Dagboek heeft vier indelingen. Titelpagina is de standaard.",
+          "Kies in Instellingen → Widgets voor elke widget een eigen accentkleur."
+        ],
+        "title" : "Nieuwe functies"
+      }
+    ],
+    "pl" : [
+      {
+        "items" : [
+          "Dodaj do biurka widżety Dziś, Miesiąc i Dziennik.",
+          "Dziennik ma cztery układy. Domyślny to Strona tytułowa.",
+          "W Ustawieniach → Widżety wybierz osobny kolor akcentu dla każdego widżetu."
+        ],
+        "title" : "Nowe funkcje"
+      }
+    ],
+    "pt-BR" : [
+      {
+        "items" : [
+          "Adicione os widgets Hoje, Mês e Diário à mesa do Mac.",
+          "Diário tem quatro layouts. Página de rosto é o padrão.",
+          "Defina uma cor de destaque para cada widget em Ajustes → Widgets."
+        ],
+        "title" : "Novidades"
+      }
+    ],
+    "ru" : [
+      {
+        "items" : [
+          "На рабочий стол можно добавить виджеты «Сегодня», «Месяц» и «Дневник».",
+          "У «Дневника» четыре макета. По умолчанию выбран «Титульный лист».",
+          "В разделе «Настройки → Виджеты» можно задать свой цвет для каждого виджета."
+        ],
+        "title" : "Новые функции"
+      }
+    ],
+    "tr" : [
+      {
+        "items" : [
+          "Bugün, Ay ve Günlük araç takımlarını masaüstüne ekleyebilirsiniz.",
+          "Günlük için dört düzen var. Varsayılan düzen Başlık sayfası.",
+          "Ayarlar → Araç Takımları bölümünden her birine ayrı bir vurgu rengi verebilirsiniz."
+        ],
+        "title" : "Yeni özellikler"
+      }
+    ],
+    "vi" : [
+      {
+        "items" : [
+          "Thêm tiện ích Hôm nay, Tháng và Nhật ký vào màn hình nền.",
+          "Nhật ký có bốn bố cục. Trang tiêu đề là bố cục mặc định.",
+          "Chọn màu nhấn cho từng tiện ích trong Cài đặt → Tiện ích."
+        ],
+        "title" : "Tính năng mới"
+      }
+    ],
+    "zh-Hans" : [
+      {
+        "items" : [
+          "桌面新增「今日」「月历」「日记」小组件。",
+          "「日记」默认扉页，可换手札、竖排或留白。",
+          "在「设置 → 小组件」里可分别调整强调色。"
+        ],
+        "title" : "新功能"
+      }
+    ],
+    "zh-Hant" : [
+      {
+        "items" : [
+          "桌面新增「今日」「月曆」「日記」小工具。",
+          "「日記」預設為扉頁，可改用手札、直排或留白。",
+          "在「設定 → 小工具」中可分別調整強調色。"
+        ],
+        "title" : "新功能"
+      }
+    ]
+  },
+  "notesSignature" : "03H78yXe5/0bB15U/pIix/wawjvwxCgJCUES1DIb3IEwfTsjSmDzknhAkj/EiIF0aJKt1J2VePXJC0zuHlE/Cw==",
   "sha256" : "a76bd77d9cf6eeae42c749a118dd94248fe683e86067ea0d3de859d8a17e8a24",
-  "signature" : "XKI/pU6hvUtXeGMWSB3ge9sCj1Y4LWYQCIZfJIGB5X0u3UkqnSakcB1ovR7SPTHPPDL4sdAO6ui6fv6r3DUGAQ==",
+  "signature" : "Isyn1lEhKsQPwYr0JIwM8mOVisGYLlXaWvmV3vT/d1WWO2lZzoebVmvna/+MFDXITnw6Bn2mZeVmy7cUdlXnAQ==",
   "size" : 2791353,
   "version" : "1.2.0"
 }

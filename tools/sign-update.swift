@@ -37,10 +37,20 @@ enum SignUpdate {
         var manifest = UpdateManifest(version: app.version, build: app.build, size: archive.count,
                                       sha256: UpdateManifest.digest(archive))
         manifest.signature = try key.signature(for: manifest.message).base64EncodedString()
+        let file = URL(fileURLWithPath: "tools/release-notes/\(app.version).json")
+        let notes = try JSONDecoder().decode([String: [ReleaseSection]].self, from: Data(contentsOf: file))
+        func hasText(_ text: String) -> Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard notes["en"] != nil, notes.values.allSatisfy({ groups in
+            !groups.isEmpty && groups.allSatisfy { hasText($0.title) && !$0.items.isEmpty && $0.items.allSatisfy(hasText) }
+        }) else { throw UpdateError.invalid }
+        manifest.notes = notes
+        manifest.notesSignature = try key.signature(for: manifest.notesMessage()).base64EncodedString()
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         let data = try encoder.encode(manifest) + Data([0x0a])
-        try UpdateManifest.read(data).verify(archive)
+        let checked = try UpdateManifest.read(data)
+        try checked.verify(archive)
+        guard checked.notes != nil else { throw UpdateError.invalid }
         try data.write(to: URL(fileURLWithPath: "docs/update.json"), options: .atomic)
         print("Signed Mejournal \(app.version) (\(app.build)) — \(manifest.size) bytes")
     }

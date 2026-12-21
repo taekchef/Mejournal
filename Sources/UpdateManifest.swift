@@ -1,6 +1,13 @@
 import Foundation
 import CryptoKit
 
+struct ReleaseSection: Codable {
+    let title: String
+    let items: [String]
+
+    var text: String { ([title] + items.map { "• " + $0 }).joined(separator: "\n") }
+}
+
 /// The signing key belongs to the publisher. The app only contains its public half.
 struct UpdateManifest: Codable {
     static let publicKey = "QEbHS0kGjhXw3MWTQWgC/LAum6H3MWbTS8qNF4uTuTA="
@@ -12,9 +19,28 @@ struct UpdateManifest: Codable {
     let size: Int
     let sha256: String
     var signature = ""
+    var notes: [String: [ReleaseSection]]?
+    var notesSignature: String?
 
     var message: Data {
         Data("Mejournal update v1\n\(version)\n\(build)\n\(size)\n\(sha256)\n".utf8)
+    }
+
+    // Keep the archive signature readable by installed clients. Bind the notes
+    // to this exact release separately, including every language in the cache.
+    func notesMessage() throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try message + encoder.encode(notes)
+    }
+
+    func sections(for language: String = LocalizedDate.language) -> [ReleaseSection] {
+        (notes?[language] ?? notes?["en"] ?? []).filter { !$0.items.isEmpty }
+    }
+
+    var releaseNotes: String? {
+        let text = sections().map(\.text).joined(separator: "\n\n")
+        return text.isEmpty ? nil : text
     }
 
     var download: URL {
@@ -22,12 +48,21 @@ struct UpdateManifest: Codable {
     }
 
     static func read(_ data: Data) throws -> Self {
-        let manifest = try JSONDecoder().decode(Self.self, from: data)
+        var manifest = try JSONDecoder().decode(Self.self, from: data)
         let key = try Curve25519.Signing.PublicKey(rawRepresentation: Data(base64Encoded: publicKey)!)
         guard let signature = Data(base64Encoded: manifest.signature),
               key.isValidSignature(signature, for: manifest.message),
               components(manifest.version) != nil, manifest.size > 0, manifest.build > 0
         else { throw UpdateError.invalid }
+        if manifest.notes != nil {
+            guard let signature = Data(base64Encoded: manifest.notesSignature ?? ""),
+                  key.isValidSignature(signature, for: try manifest.notesMessage()) else {
+                // Untrusted text must never be shown, even after a restart.
+                manifest.notes = nil
+                manifest.notesSignature = nil
+                return manifest
+            }
+        }
         return manifest
     }
 

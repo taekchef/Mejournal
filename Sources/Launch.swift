@@ -163,6 +163,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let letter = welcome, letter.window.isVisible {
             letter.window.makeKeyAndOrderFront(nil)
         } else {
+            if !journal.window.isVisible { updates.checkOnOpen() }
             journal.reopen()
         }
         return true

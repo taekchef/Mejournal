@@ -1,13 +1,26 @@
 import AppKit
 
+enum UpdateSchedule {
+    static let interval: TimeInterval = 4 * 60 * 60
+    static let retry: TimeInterval = 15 * 60
+
+    static func delay(since last: Date?, failed: Bool, launching: Bool, now: Date = Date()) -> TimeInterval {
+        guard let last else { return 0 }
+        let elapsed = now.timeIntervalSince(last)
+        guard elapsed >= 0 else { return 0 }
+        if launching && elapsed >= retry { return 0 }
+        return max(0, (failed ? retry : interval) - elapsed)
+    }
+}
+
 /// Scheduled checks never open a window or download an application.
 @MainActor
 final class Updates: NSObject, NSMenuItemValidation {
     private let defaults = UserDefaults.standard
     private let automaticKey = "MejournalAutomaticUpdates"
     private let checkedKey = "MejournalUpdateCheckedAt"
+    private let failedKey = "MejournalUpdateCheckFailed"
     private let cachedKey = "MejournalAvailableUpdate"
-    private let day: TimeInterval = 24 * 60 * 60
     private var timer: Timer?
     private weak var journal: Journal?
     weak var feedback: SettingsWindow?
@@ -42,16 +55,25 @@ final class Updates: NSObject, NSMenuItemValidation {
             available = stored
             refresh()
         }
-        schedule()
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(woke), name: NSWorkspace.didWakeNotification, object: nil)
+        checkOnOpen()
     }
 
-    private func schedule() {
+    func checkOnOpen() { schedule(launching: true) }
+
+    @objc private func woke() { schedule() }
+
+    private func schedule(launching: Bool = false) {
         timer?.invalidate()
-        guard automatic, !checking, !downloading, staged == nil else { return }
-        let last = defaults.object(forKey: checkedKey) as? Date ?? .distantPast
-        let delay = last.addingTimeInterval(day).timeIntervalSinceNow
-        timer = Timer.scheduledTimer(withTimeInterval: max(0, min(day, delay)), repeats: false) { [weak self] _ in
-            Task { @MainActor in self?.check(manual: false) }
+        guard automatic, !checking, !downloading, !restarting, staged == nil else { return }
+        let delay = UpdateSchedule.delay(since: defaults.object(forKey: checkedKey) as? Date,
+                                         failed: defaults.bool(forKey: failedKey), launching: launching)
+        timer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] timer in
+            Task { @MainActor in
+                guard self?.timer === timer else { return }
+                self?.check(manual: false)
+            }
         }
     }
 
@@ -63,6 +85,7 @@ final class Updates: NSObject, NSMenuItemValidation {
             staged = nil
             defaults.removeObject(forKey: cachedKey)
             defaults.removeObject(forKey: checkedKey)
+            defaults.removeObject(forKey: failedKey)
             refresh()
         }
         schedule()
@@ -89,6 +112,7 @@ final class Updates: NSObject, NSMenuItemValidation {
                 let result = try await UpdateManifest.latest()
                 guard automatic || manual, !downloading, staged == nil else { return }
                 defaults.set(Date(), forKey: checkedKey)
+                defaults.removeObject(forKey: failedKey)
                 available = result.isNewer(than: version, build: build) ? result : nil
                 defaults.set(try available.map { try JSONEncoder().encode($0) }, forKey: cachedKey)
                 refresh()
@@ -96,15 +120,19 @@ final class Updates: NSObject, NSMenuItemValidation {
                 if available != nil {
                     let alert = NSAlert()
                     alert.messageText = tr("available", result.version)
-                    alert.informativeText = tr("updateHelp")
+                    alert.informativeText = [result.releaseNotes, tr("updateHelp")].compactMap { $0 }.joined(separator: "\n\n")
                     alert.addButton(withTitle: tr("restart"))
                     alert.addButton(withTitle: tr("later"))
                     if alert.runModal() == .alertFirstButtonReturn { install() }
                 } else {
-                    message(tr("current"), tr("version", version))
+                    let note = result.version == version && result.build == build ? result.releaseNotes : nil
+                    message(tr("current"), [tr("version", version), note].compactMap { $0 }.joined(separator: "\n\n"))
                 }
             } catch {
-                if automatic { defaults.set(Date(), forKey: checkedKey) }
+                if automatic {
+                    defaults.set(Date(), forKey: checkedKey)
+                    defaults.set(true, forKey: failedKey)
+                }
                 if manual { showError(error) }
             }
         }
@@ -121,7 +149,7 @@ final class Updates: NSObject, NSMenuItemValidation {
         if downloading { title = tr("downloading") }
         else if staged != nil { title = tr("finish") }
         else { title = tr("upgrade", update.version) }
-        let button = PlainButton(title, .zero, size: 12)
+        let button = UpdateButton(title, update: update)
         button.active = !downloading
         button.isEnabled = !downloading
         button.onTap = { [weak self] in self?.install() }
