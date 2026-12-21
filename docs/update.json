@@ -1,170 +1,346 @@
 {
-  "build" : 16,
+  "build" : 17,
   "notes" : {
     "de" : [
       {
         "items" : [
-          "Die Widgets Heute, Monat und Tagebuch sind jetzt für den Schreibtisch verfügbar.",
-          "Für Tagebuch gibt es vier Layouts. Die Titelseite ist voreingestellt.",
-          "Unter Einstellungen → Widgets lässt sich die Akzentfarbe für jedes Widget einzeln wählen."
+          "Zeige auf den Update-Button oder suche manuell nach Updates, um die Änderungen nach Kategorie zu lesen."
         ],
         "title" : "Neue Funktionen"
+      },
+      {
+        "items" : [
+          "Die Kalendervorschau zeigt je nach Fensterhöhe mehrere Absätze.",
+          "Mejournal sucht beim Start und alle 4 Stunden nach Updates. Bei Fehlern versucht es das nach 15 Minuten erneut."
+        ],
+        "title" : "Verbesserungen"
+      },
+      {
+        "items" : [
+          "Ein Absturz beim Start verhinderte, dass Mejournal in der Widget-Galerie erschien."
+        ],
+        "title" : "Fehlerbehebungen"
       }
     ],
     "en" : [
       {
         "items" : [
-          "Add Today, Month and Journal widgets to your desktop.",
-          "Journal opens in Title Page style. You can switch to Letter, Vertical or Minimal.",
-          "Set an accent color for each widget in Settings → Widgets."
+          "Hover over the update button or check for updates to see release notes by category."
         ],
         "title" : "New features"
+      },
+      {
+        "items" : [
+          "Calendar previews show more paragraphs when the window is taller.",
+          "Mejournal checks at launch and every 4 hours, and retries after 15 minutes if a check fails."
+        ],
+        "title" : "Improvements"
+      },
+      {
+        "items" : [
+          "Fixed a crash that kept Mejournal out of the widget gallery."
+        ],
+        "title" : "Fixes"
       }
     ],
     "es" : [
       {
         "items" : [
-          "Añade los widgets Hoy, Mes y Diario al escritorio.",
-          "Diario ofrece cuatro diseños. Portada es el predeterminado.",
-          "Elige el color de acento de cada widget en Ajustes → Widgets."
+          "Pasa el puntero por el botón de actualización o busca actualizaciones para ver las notas por categoría."
         ],
         "title" : "Novedades"
+      },
+      {
+        "items" : [
+          "La vista previa del calendario muestra más párrafos si la ventana es más alta.",
+          "Se buscan actualizaciones al iniciar y cada 4 horas. Si falla la búsqueda, se repite a los 15 minutos."
+        ],
+        "title" : "Mejoras"
+      },
+      {
+        "items" : [
+          "Se corrigió un fallo al iniciar los widgets que impedía encontrar Mejournal en la galería."
+        ],
+        "title" : "Correcciones"
       }
     ],
     "fr" : [
       {
         "items" : [
-          "Ajoutez les widgets Aujourd’hui, Mois et Journal au bureau.",
-          "Journal propose quatre mises en page. La page de titre est sélectionnée par défaut.",
-          "Choisissez la couleur d’accentuation de chaque widget dans Réglages → Widgets."
+          "Survolez le bouton de mise à jour ou recherchez les mises à jour pour lire les nouveautés par catégorie."
         ],
         "title" : "Nouveautés"
+      },
+      {
+        "items" : [
+          "L’aperçu du calendrier affiche plus de paragraphes si la fenêtre est plus haute.",
+          "Mejournal recherche les mises à jour au démarrage et toutes les 4 heures. En cas d’échec, il réessaie après 15 minutes."
+        ],
+        "title" : "Améliorations"
+      },
+      {
+        "items" : [
+          "Correction d’un plantage au démarrage des widgets qui empêchait Mejournal d’apparaître dans la galerie."
+        ],
+        "title" : "Correctifs"
       }
     ],
     "id" : [
       {
         "items" : [
-          "Tambahkan widget Hari ini, Bulan, dan Jurnal ke desktop.",
-          "Jurnal memiliki empat tata letak dengan Halaman judul sebagai pilihan awal.",
-          "Atur warna aksen tiap widget di Pengaturan → Widget."
+          "Arahkan penunjuk ke tombol pembaruan atau periksa pembaruan untuk membaca catatan rilis per kategori."
         ],
         "title" : "Fitur baru"
+      },
+      {
+        "items" : [
+          "Pratinjau kalender menampilkan lebih banyak paragraf jika jendela lebih tinggi.",
+          "Mejournal memeriksa pembaruan saat dibuka dan setiap 4 jam. Jika gagal, pemeriksaan diulang setelah 15 menit."
+        ],
+        "title" : "Peningkatan"
+      },
+      {
+        "items" : [
+          "Memperbaiki masalah saat widget dimulai yang membuat Mejournal tidak muncul di galeri widget."
+        ],
+        "title" : "Perbaikan"
       }
     ],
     "it" : [
       {
         "items" : [
-          "Aggiungi i widget Oggi, Mese e Diario alla scrivania.",
-          "Diario offre quattro layout. Quello predefinito è Frontespizio.",
-          "Scegli un colore per ogni widget in Impostazioni → Widget."
+          "Passa sul pulsante di aggiornamento o cerca aggiornamenti per leggere le note per categoria."
         ],
-        "title" : "Nuove funzioni"
+        "title" : "Novità"
+      },
+      {
+        "items" : [
+          "L’anteprima del calendario mostra più paragrafi se la finestra è più alta.",
+          "Mejournal cerca aggiornamenti all’avvio e ogni 4 ore. Se il controllo fallisce, riprova dopo 15 minuti."
+        ],
+        "title" : "Miglioramenti"
+      },
+      {
+        "items" : [
+          "Risolto un arresto anomalo all’avvio dei widget che impediva di trovare Mejournal nella galleria."
+        ],
+        "title" : "Correzioni"
       }
     ],
     "ja" : [
       {
         "items" : [
-          "「今日」「月間」「日記」の3つのウィジェットを追加しました。",
-          "「日記」は扉ページを含む4種類のレイアウトから選べます。",
-          "「設定 → ウィジェット」でアクセントカラーを個別に変更できます。"
+          "更新ボタンにポインタを重ねるか、手動でアップデートを確認すると、項目別の変更内容を読めます。"
         ],
         "title" : "新機能"
+      },
+      {
+        "items" : [
+          "カレンダーのプレビューに、ウインドウの高さに合わせて複数の段落を表示します。",
+          "起動時と4時間ごとに更新を確認し、失敗した場合は15分後に再試行します。"
+        ],
+        "title" : "改善"
+      },
+      {
+        "items" : [
+          "ウィジェットが起動時にクラッシュし、一覧にMejournalが表示されない問題を修正しました。"
+        ],
+        "title" : "修正"
       }
     ],
     "ko" : [
       {
         "items" : [
-          "데스크탑에 오늘, 월간, 일기 위젯을 추가할 수 있습니다.",
-          "일기 위젯은 기본 속표지 스타일을 포함해 네 가지 레이아웃을 제공합니다.",
-          "설정 → 위젯에서 위젯별로 강조 색상을 지정할 수 있습니다."
+          "업데이트 버튼에 포인터를 올리거나 직접 업데이트를 확인하면 변경 사항이 분류별로 표시됩니다."
         ],
         "title" : "새로운 기능"
+      },
+      {
+        "items" : [
+          "달력 미리보기에 창 높이에 맞춰 여러 문단이 표시됩니다.",
+          "시작할 때와 4시간마다 업데이트를 확인하고, 실패하면 15분 후 다시 시도합니다."
+        ],
+        "title" : "개선 사항"
+      },
+      {
+        "items" : [
+          "시작 시 충돌로 위젯 목록에 Mejournal이 나타나지 않던 문제를 수정했습니다."
+        ],
+        "title" : "오류 수정"
       }
     ],
     "nl" : [
       {
         "items" : [
-          "Voeg Vandaag, Maand en Dagboek toe aan je bureaublad.",
-          "Dagboek heeft vier indelingen. Titelpagina is de standaard.",
-          "Kies in Instellingen → Widgets voor elke widget een eigen accentkleur."
+          "Beweeg de aanwijzer over de updateknop of zoek naar updates om de wijzigingen per categorie te lezen."
         ],
-        "title" : "Nieuwe functies"
+        "title" : "Nieuw"
+      },
+      {
+        "items" : [
+          "In een hoger venster toont de voorvertoning in de kalender meer alinea’s.",
+          "Mejournal zoekt bij het opstarten en elke 4 uur naar updates. Als dit mislukt, probeert het na 15 minuten opnieuw."
+        ],
+        "title" : "Verbeteringen"
+      },
+      {
+        "items" : [
+          "Een crash bij het starten van de widgets waardoor Mejournal ontbrak in de widgetgalerie is verholpen."
+        ],
+        "title" : "Oplossingen"
       }
     ],
     "pl" : [
       {
         "items" : [
-          "Dodaj do biurka widżety Dziś, Miesiąc i Dziennik.",
-          "Dziennik ma cztery układy. Domyślny to Strona tytułowa.",
-          "W Ustawieniach → Widżety wybierz osobny kolor akcentu dla każdego widżetu."
+          "Najedź na przycisk aktualizacji lub sprawdź dostępność uaktualnień, aby zobaczyć zmiany według kategorii."
         ],
-        "title" : "Nowe funkcje"
+        "title" : "Nowości"
+      },
+      {
+        "items" : [
+          "W wyższym oknie podgląd w kalendarzu wyświetla więcej akapitów.",
+          "Mejournal sprawdza aktualizacje przy uruchomieniu i co 4 godziny. W razie błędu ponawia próbę po 15 minutach."
+        ],
+        "title" : "Ulepszenia"
+      },
+      {
+        "items" : [
+          "Naprawiono awarię przy uruchamianiu widżetów, przez którą Mejournal nie pojawiał się w galerii."
+        ],
+        "title" : "Poprawki"
       }
     ],
     "pt-BR" : [
       {
         "items" : [
-          "Adicione os widgets Hoje, Mês e Diário à mesa do Mac.",
-          "Diário tem quatro layouts. Página de rosto é o padrão.",
-          "Defina uma cor de destaque para cada widget em Ajustes → Widgets."
+          "Passe o cursor sobre o botão de atualização ou busque atualizações para ler as notas por categoria."
         ],
         "title" : "Novidades"
+      },
+      {
+        "items" : [
+          "A prévia do calendário mostra mais parágrafos em janelas mais altas.",
+          "O Mejournal busca atualizações ao iniciar e a cada 4 horas. Se a busca falhar, tenta de novo após 15 minutos."
+        ],
+        "title" : "Melhorias"
+      },
+      {
+        "items" : [
+          "Corrigida uma falha ao iniciar os widgets que impedia o Mejournal de aparecer na galeria."
+        ],
+        "title" : "Correções"
       }
     ],
     "ru" : [
       {
         "items" : [
-          "На рабочий стол можно добавить виджеты «Сегодня», «Месяц» и «Дневник».",
-          "У «Дневника» четыре макета. По умолчанию выбран «Титульный лист».",
-          "В разделе «Настройки → Виджеты» можно задать свой цвет для каждого виджета."
+          "Наведите указатель на кнопку обновления или проверьте обновления вручную, чтобы увидеть изменения по категориям."
         ],
         "title" : "Новые функции"
+      },
+      {
+        "items" : [
+          "Чем выше окно, тем больше абзацев видно в календаре.",
+          "Проверка обновлений выполняется при запуске и каждые 4 часа. При ошибке повторяется через 15 минут."
+        ],
+        "title" : "Улучшения"
+      },
+      {
+        "items" : [
+          "Исправлен сбой при запуске виджетов, из-за которого Mejournal не появлялся в галерее."
+        ],
+        "title" : "Исправления"
       }
     ],
     "tr" : [
       {
         "items" : [
-          "Bugün, Ay ve Günlük araç takımlarını masaüstüne ekleyebilirsiniz.",
-          "Günlük için dört düzen var. Varsayılan düzen Başlık sayfası.",
-          "Ayarlar → Araç Takımları bölümünden her birine ayrı bir vurgu rengi verebilirsiniz."
+          "Notları kategoriye göre okumak için imleci güncelleme düğmesinin üzerine getirin veya güncellemeleri denetleyin."
         ],
-        "title" : "Yeni özellikler"
+        "title" : "Yenilikler"
+      },
+      {
+        "items" : [
+          "Pencerenin yüksekliği arttıkça takvim önizlemesinde daha fazla paragraf görünür.",
+          "Mejournal açılışta ve 4 saatte bir güncellemeleri denetler. Denetim başarısız olursa 15 dakika sonra yeniden dener."
+        ],
+        "title" : "İyileştirmeler"
+      },
+      {
+        "items" : [
+          "Mejournal’ın araç takımı galerisinde görünmesini engelleyen başlangıç çökmesi düzeltildi."
+        ],
+        "title" : "Düzeltmeler"
       }
     ],
     "vi" : [
       {
         "items" : [
-          "Thêm tiện ích Hôm nay, Tháng và Nhật ký vào màn hình nền.",
-          "Nhật ký có bốn bố cục. Trang tiêu đề là bố cục mặc định.",
-          "Chọn màu nhấn cho từng tiện ích trong Cài đặt → Tiện ích."
+          "Di chuột lên nút cập nhật hoặc kiểm tra cập nhật để xem ghi chú theo nhóm."
         ],
         "title" : "Tính năng mới"
+      },
+      {
+        "items" : [
+          "Cửa sổ càng cao, bản xem trước trên lịch càng hiển thị được nhiều đoạn văn.",
+          "Mejournal kiểm tra khi khởi động và mỗi 4 giờ. Nếu thất bại, ứng dụng sẽ thử lại sau 15 phút."
+        ],
+        "title" : "Cải tiến"
+      },
+      {
+        "items" : [
+          "Đã sửa lỗi tiện ích bị thoát khi khởi động khiến Mejournal không xuất hiện trong thư viện tiện ích."
+        ],
+        "title" : "Sửa lỗi"
       }
     ],
     "zh-Hans" : [
       {
         "items" : [
-          "桌面新增「今日」「月历」「日记」小组件。",
-          "「日记」默认扉页，可换手札、竖排或留白。",
-          "在「设置 → 小组件」里可分别调整强调色。"
+          "悬停在更新按钮上，可按分类查看更新说明。"
         ],
         "title" : "新功能"
+      },
+      {
+        "items" : [
+          "日历能预览多段正文，短日记可直接读完。",
+          "启动时检查更新，之后每 4 小时一次。失败后 15 分钟重试。"
+        ],
+        "title" : "改进"
+      },
+      {
+        "items" : [
+          "修复小组件启动时崩溃，导致在列表里搜不到 Mejournal 的问题。"
+        ],
+        "title" : "修复"
       }
     ],
     "zh-Hant" : [
       {
         "items" : [
-          "桌面新增「今日」「月曆」「日記」小工具。",
-          "「日記」預設為扉頁，可改用手札、直排或留白。",
-          "在「設定 → 小工具」中可分別調整強調色。"
+          "將指標移到更新按鈕上，可分類查看更新說明。"
         ],
         "title" : "新功能"
+      },
+      {
+        "items" : [
+          "日曆可預覽多段內文，短日記能直接讀完。",
+          "啟動時檢查更新，之後每 4 小時一次。失敗後 15 分鐘重試。"
+        ],
+        "title" : "改進"
+      },
+      {
+        "items" : [
+          "修正小工具啟動時當機，導致在列表中找不到 Mejournal 的問題。"
+        ],
+        "title" : "修正"
       }
     ]
   },
-  "notesSignature" : "03H78yXe5/0bB15U/pIix/wawjvwxCgJCUES1DIb3IEwfTsjSmDzknhAkj/EiIF0aJKt1J2VePXJC0zuHlE/Cw==",
-  "sha256" : "a76bd77d9cf6eeae42c749a118dd94248fe683e86067ea0d3de859d8a17e8a24",
-  "signature" : "Isyn1lEhKsQPwYr0JIwM8mOVisGYLlXaWvmV3vT/d1WWO2lZzoebVmvna/+MFDXITnw6Bn2mZeVmy7cUdlXnAQ==",
-  "size" : 2791353,
-  "version" : "1.2.0"
+  "notesSignature" : "rKgvX8QXN7m2reqwt2VNUyQR1QxA6oQLsb3DYeSxaaZNggDyAmYRoA1v4mJVNMh0OupbIXTxIq2Fivm51YTnCQ==",
+  "sha256" : "09ed871b8961bd72bbc8eb464caf6d15d81bb767ea5abbfb6cd4414c248b0da6",
+  "signature" : "ezZUwlVx0NuK8pLWnLzoBU19vnQb0WvP0C3fzcvH9HhBq8ZwPKR5RHR3ys8JTXbM7oSrWdOPNTZIzrrd3YD6Dw==",
+  "size" : 2804942,
+  "version" : "1.2.1"
 }

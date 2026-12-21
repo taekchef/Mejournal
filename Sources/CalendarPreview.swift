@@ -44,8 +44,8 @@ final class CalendarPreview: NSView {
         let token = generation
         let job = DispatchWorkItem { [weak self] in
             let excerpts = selection?.days.compactMap { day -> (Day, String)? in
-                guard let entry = read(day), let text = Self.excerpt(entry) else { return nil }
-                return (day, selection?.level == .days ? text : Self.firstSentence(text))
+                guard let entry = read(day), let text = Self.excerpt(entry, singleDay: selection?.level == .days) else { return nil }
+                return (day, text)
             } ?? []
             DispatchQueue.main.async { [weak self] in
                 // A slow read must never surface after changing cells, closing or searching.
@@ -74,19 +74,21 @@ final class CalendarPreview: NSView {
         DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + delay, execute: job)
     }
 
-    static func excerpt(_ entry: Entry) -> String? {
-        func paragraph(_ string: String) -> String? {
-            for part in string.split(whereSeparator: \.isNewline) {
-                let words = part.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-                if !words.isEmpty { return words }
+    static func excerpt(_ entry: Entry, singleDay: Bool = true) -> String? {
+        func paragraphs(_ string: String) -> String? {
+            let lines = string.split(whereSeparator: \.isNewline).lazy.compactMap { part -> String? in
+                let text = part.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+                return text.isEmpty ? nil : text
             }
-            return nil
+            if !singleDay { return lines.first.map(firstSentence) }
+            let text = lines.joined(separator: "\n")
+            return text.isEmpty ? nil : text
         }
-        if let text = paragraph(RichText.plainText(entry.body)) {
+        if let text = paragraphs(RichText.plainText(entry.body)) {
             return text.replacingOccurrences(of: RichText.objectReplacement, with: tr("picture"))
         }
         for note in entry.notes {
-            if let text = paragraph(note.text) { return tr("note") + " · " + text }
+            if let text = paragraphs(note.text) { return tr("note") + " · " + text }
         }
         return nil
     }
@@ -122,15 +124,9 @@ final class CalendarPreview: NSView {
         }
         let pauses = "，、；：,;:"
         if start < original.length, !parts.isEmpty {
-            // Prefer a complete thought in the day view, then the last clause that will fit.
-            let prefix = parts.joined()
-            if let stop = prefix.lastIndex(where: { stops.contains($0) }) {
-                var end = prefix.index(after: stop)
-                while end < prefix.endIndex && closing.contains(prefix[end]) { end = prefix.index(after: end) }
-                return wrap(String(prefix[..<end]), width: width, limit: limit)
-            }
-            var tail = parts.removeLast().trimmingCharacters(in: .whitespaces)
-            if let pause = tail.lastIndex(where: { pauses.contains($0) }), pause != tail.startIndex {
+            // Only shorten the last visible line. An early full stop must not hide later paragraphs.
+            var tail = parts.removeLast().trimmingCharacters(in: .whitespacesAndNewlines)
+            if let pause = tail.lastIndex(where: { pauses.contains($0) }), pause != tail.startIndex, pause != tail.indices.last {
                 tail = String(tail[..<pause])
             }
             // Remove whole characters, including combining marks and joined emoji.
@@ -144,14 +140,15 @@ final class CalendarPreview: NSView {
             parts.append(tail + "…")
         }
         // When a sentence spills onto a second line, prefer a clause break to a dangling ending.
-        if parts.count == 2, let pause = parts[0].lastIndex(where: { pauses.contains($0) }) {
+        if parts.count == 2, parts[0].last?.isNewline != true,
+           let pause = parts[0].lastIndex(where: { pauses.contains($0) }) {
             let end = parts[0].index(after: pause)
             let rest = String(parts[0][end...]) + parts[1]
             if Draw.text(rest, size: 14, color: Theme.ink, kern: 0.25).size().width <= width {
                 parts = [String(parts[0][..<end]), rest]
             }
         }
-        return parts.map { $0.trimmingCharacters(in: .whitespaces) }
+        return parts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
     }
 
     func place(below grid: NSRect, viewport: CGFloat) {
@@ -162,10 +159,11 @@ final class CalendarPreview: NSView {
         headingY = compact ? 13 : 19
         let gap: CGFloat = single ? 8 : (compact ? 10 : 24)
         let y = grid.maxY + gap
-        let limit = single && viewport - y >= 120 ? 3 : 2
         let spacing: CGFloat = compact ? 22 : (single ? 25 : 23)
         let rowHeight: CGFloat = single ? spacing : (compact ? 32 : 39)
         var top: CGFloat = single ? (compact ? 28 : 33) : (compact ? 30 : 38)
+        // Leave the same bottom margin as SheetView. Keep the grid fixed while hovering.
+        let limit = single ? max(2, Int((viewport - y - top - 10) / spacing)) : 2
         for row in rows {
             row.place(at: top, width: width, lineLimit: limit, spacing: spacing, rowHeight: rowHeight)
             top = row.frame.maxY
@@ -216,7 +214,7 @@ final class CalendarPreview: NSView {
             needsDisplay = true
         }
 
-        override func accessibilityLabel() -> String? { tr("openEntry", day.title, lines.joined()) }
+        override func accessibilityLabel() -> String? { tr("openEntry", day.title, lines.joined(separator: " ")) }
         override func accessibilityPerformPress() -> Bool { action?(); return true }
         override func resetCursorRects() { addCursorRect(bounds, cursor: .pointingHand) }
         override func mouseDown(with event: NSEvent) { action?() }

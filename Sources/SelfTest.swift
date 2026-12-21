@@ -450,9 +450,18 @@ enum SelfTest {
 
         let sentence = "她说：“风小了！”"
         let entry = Entry(date: book.today.iso, body: "<p>  </p><p><strong>\(sentence)</strong>沿河走。</p><p>第二段</p>")
-        check(CalendarPreview.excerpt(entry) == sentence + "沿河走。" &&
-              CalendarPreview.firstSentence(sentence + "沿河走。") == sentence,
-              "excerpts skip empty paragraphs, strip markup and keep the closing quotation mark")
+        check(CalendarPreview.excerpt(entry) == sentence + "沿河走。\n第二段" &&
+              CalendarPreview.excerpt(entry, singleDay: false) == sentence,
+              "days keep subsequent paragraphs, month and year samples still stop after the first sentence")
+        let diary = ["动物井感觉不错", "沿着墙往下走，", "又回到最初的水潭。", "今天就玩到这儿。"]
+        let body = diary.map { "<p>\($0)</p>" }.joined(separator: "<p>  </p>")
+        let excerpt = CalendarPreview.excerpt(Entry(date: book.today.iso, body: body)) ?? ""
+        check(CalendarPreview.wrap(excerpt, width: 348, limit: 7) == diary &&
+              CalendarPreview.wrap(excerpt, width: 348, limit: 2) == [diary[0], diary[1] + "…"],
+              "preserve short paragraphs and mark an omitted ending even at a paragraph boundary")
+        let many = CalendarPreview.wrap("开头。\n" + String(repeating: "还有很多字", count: 50), width: 348, limit: 6)
+        check(many.count == 6 && many.first == "开头。" && many.last?.hasSuffix("…") == true,
+              "a short first sentence leaves room for the rest of a long day")
         check(CalendarPreview.firstSentence("We walked 3.5 km. It rained.") == "We walked 3.5 km.",
               "a decimal point is not a sentence ending")
         check(CalendarPreview.excerpt(Entry(date: book.today.iso, body: "<p><img src=\"a.png\"></p>")) == tr("picture") &&

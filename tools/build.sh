@@ -45,9 +45,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.0</string>
+	<string>1.2.1</string>
 	<key>CFBundleVersion</key>
-	<string>16</string>
+	<string>17</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>LSMinimumSystemVersion</key>
@@ -64,8 +64,9 @@ bash tools/build-icons.sh
 
 widget="$app/Contents/PlugIns/MejournalWidgets.appex"
 mkdir -p "$widget/Contents/MacOS" "$widget/Contents/Resources"
+# Bootstrap the extension before WidgetKit calls the Swift WidgetBundle entry point.
 swiftc -Osize -whole-module-optimization -swift-version 5 -parse-as-library -target arm64-apple-macos12.0 \
-    -application-extension -module-name MejournalWidgets \
+    -application-extension -Xlinker -e -Xlinker _NSExtensionMain -module-name MejournalWidgets \
     Sources/{Dates,Localization,Theme,WidgetData}.swift Widgets/*.swift -o "$widget/Contents/MacOS/MejournalWidgets"
 cp Widgets/Info.plist "$widget/Contents/"
 for key in CFBundleShortVersionString CFBundleVersion LSMinimumSystemVersion; do
