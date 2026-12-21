@@ -122,7 +122,7 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 ### 发布安装包与应用内更新
 
-在 `tools/release-notes/<版本号>.json` 按语言填写[本次改动](tools/release-notes/1.2.2.json)。每种语言按「新功能」「改进」「修复」分组，一条只写一件事，没有内容的分组直接省略。应用优先使用界面语言，缺少对应译文时显示英文。签名脚本会把说明与本次安装包绑定，单独签名后写入版本清单。旧版应用仍能校验原来的安装包签名。
+在 `tools/release-notes/<版本号>.json` 按语言填写[本次改动](tools/release-notes/1.2.3.json)。每种语言按「新功能」「改进」「修复」分组，一条只写一件事，没有内容的分组直接省略。应用优先使用界面语言，缺少对应译文时显示英文。签名脚本会把说明与本次安装包绑定，单独签名后写入版本清单。旧版应用仍能校验原来的安装包签名。
 
 发布者需同时递增 `tools/build.sh` 中的版本号和构建号。官网提供各语言的 DMG。应用内更新统一使用一份 ZIP 和对应的签名清单，所有安装包与更新包都用同一次编译的应用生成。仅制作 DMG 时需要 Python 环境中的 [dmgbuild](https://pypi.org/project/dmgbuild/)（已用 2.0.0 验证）。
 
@@ -138,7 +138,7 @@ tools/sign-update.sh build/Mejournal-macOS.zip
 
 ## 它有多轻
 
-v1.2.2 的每份 DMG 约 8.81–8.85 MB，包含全部 16 种语言。此前测试 v1.2.0 时，在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.16 秒，物理内存占用中位数为 22 MB。
+v1.2.3 的每份 DMG 约 8.82–8.86 MB，包含全部 16 种语言。此前测试 v1.2.0 时，在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记运行 `tools/measure.py`，三次离屏测试中，从启动到绘制日记首页的中位数为 0.16 秒，物理内存占用中位数为 22 MB。
 
 ## 和 MyJournal 的关系
 

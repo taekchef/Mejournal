@@ -1,0 +1,226 @@
+{
+  "zh-Hans": [
+    {
+      "title": "改进",
+      "items": [
+        "浅色着色模式下，另外五款程序坞图标的底色、透光和边缘高光更接近默认的「飞页」。"
+      ]
+    },
+    {
+      "title": "修复",
+      "items": [
+        "修复连续切换应用图标后，程序坞图标发白、字标看不清的问题。"
+      ]
+    }
+  ],
+  "zh-Hant": [
+    {
+      "title": "改進",
+      "items": [
+        "使用淺色著色外觀時，其他五款 Dock 圖像的底色、透光感和邊緣光澤更接近預設的「飛頁」。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "修正連續切換 App 圖像後，Dock 圖像泛白、文字難以辨識的問題。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Improvements",
+      "items": [
+        "With light tinting, the five alternate Dock icons now more closely match the default Page icon’s color, translucency, and edge highlights."
+      ]
+    },
+    {
+      "title": "Fixes",
+      "items": [
+        "Fixed a washed-out Dock icon and hard-to-read lettering after switching icons several times."
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "title": "改善",
+      "items": [
+        "ライトの色合いを適用したとき、ほかの5種類のDockアイコンの地色や透明感、縁の光沢を標準の「飛ぶページ」に近づけました。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "アイコンを何度か切り替えると、Dockアイコンが白っぽくなり文字が読みにくくなる問題を修正しました。"
+      ]
+    }
+  ],
+  "ko": [
+    {
+      "title": "개선 사항",
+      "items": [
+        "밝은 색조 모드에서 다른 다섯 가지 Dock 아이콘의 바탕색과 투명도, 가장자리 빛이 기본 ‘넘기는 페이지’ 아이콘과 더 비슷해졌습니다."
+      ]
+    },
+    {
+      "title": "오류 수정",
+      "items": [
+        "아이콘을 여러 번 바꾸면 Dock 아이콘이 하얗게 떠서 글자가 잘 보이지 않던 문제를 수정했습니다."
+      ]
+    }
+  ],
+  "de": [
+    {
+      "title": "Verbesserungen",
+      "items": [
+        "Bei heller Tönung ähneln die fünf weiteren Dock-Symbole dem Standardsymbol „Blatt“ jetzt stärker in Farbe, Transparenz und Glanz an den Rändern."
+      ]
+    },
+    {
+      "title": "Fehlerbehebungen",
+      "items": [
+        "Nach mehrmaligem Wechsel konnte das Dock-Symbol blass und die Schrift schwer lesbar werden. Das wurde behoben."
+      ]
+    }
+  ],
+  "es": [
+    {
+      "title": "Mejoras",
+      "items": [
+        "Con el tinte claro, los otros cinco iconos del Dock se parecen más al predeterminado en el color de fondo, la transparencia y los reflejos de los bordes."
+      ]
+    },
+    {
+      "title": "Correcciones",
+      "items": [
+        "Se corrigió un problema que dejaba el icono del Dock descolorido y las letras poco legibles tras cambiar de icono varias veces."
+      ]
+    }
+  ],
+  "fr": [
+    {
+      "title": "Améliorations",
+      "items": [
+        "Avec une teinte claire, la couleur de fond, la transparence et les reflets des cinq autres icônes du Dock se rapprochent de ceux de l’icône par défaut."
+      ]
+    },
+    {
+      "title": "Correctifs",
+      "items": [
+        "Après plusieurs changements d’icône, celle du Dock pouvait pâlir et le texte devenir difficile à lire. Ce problème est corrigé."
+      ]
+    }
+  ],
+  "it": [
+    {
+      "title": "Miglioramenti",
+      "items": [
+        "Con la tinta chiara, le altre cinque icone del Dock sono più simili a quella predefinita per colore di fondo, trasparenza e riflessi sui bordi."
+      ]
+    },
+    {
+      "title": "Correzioni",
+      "items": [
+        "Risolto un problema che sbiadiva l’icona del Dock e rendeva il testo poco leggibile dopo vari cambi di icona."
+      ]
+    }
+  ],
+  "nl": [
+    {
+      "title": "Verbeteringen",
+      "items": [
+        "Bij een lichte tint lijken de achtergrondkleur, doorschijnendheid en glans langs de randen van de vijf andere Dock-symbolen nu meer op die van het standaardsymbool."
+      ]
+    },
+    {
+      "title": "Oplossingen",
+      "items": [
+        "Na een paar keer wisselen kon het Dock-symbool flets worden en de tekst moeilijk leesbaar. Dit is verholpen."
+      ]
+    }
+  ],
+  "pt-BR": [
+    {
+      "title": "Melhorias",
+      "items": [
+        "Com a tonalidade clara, os outros cinco ícones do Dock estão mais próximos do padrão na cor de fundo, na transparência e nos reflexos das bordas."
+      ]
+    },
+    {
+      "title": "Correções",
+      "items": [
+        "Corrigido um problema que deixava o ícone do Dock esbranquiçado e as letras difíceis de ler após várias trocas de ícone."
+      ]
+    }
+  ],
+  "ru": [
+    {
+      "title": "Улучшения",
+      "items": [
+        "При светлой тонировке пять других значков в Dock теперь ближе к стандартному по цвету фона, прозрачности и бликам по краям."
+      ]
+    },
+    {
+      "title": "Исправления",
+      "items": [
+        "Исправлена ошибка, из-за которой после нескольких смен значка в Dock он становился бледным, а надпись было трудно прочитать."
+      ]
+    }
+  ],
+  "id": [
+    {
+      "title": "Peningkatan",
+      "items": [
+        "Dalam mode rona terang, warna latar, transparansi, dan kilau tepi kelima ikon Dock lainnya kini lebih menyerupai ikon bawaan."
+      ]
+    },
+    {
+      "title": "Perbaikan",
+      "items": [
+        "Memperbaiki masalah yang membuat ikon Dock tampak pudar dan huruf sulit dibaca setelah beberapa kali berganti ikon."
+      ]
+    }
+  ],
+  "vi": [
+    {
+      "title": "Cải tiến",
+      "items": [
+        "Khi dùng tông màu sáng, năm biểu tượng Dock còn lại có màu nền, độ trong và ánh sáng ở viền gần với biểu tượng mặc định hơn."
+      ]
+    },
+    {
+      "title": "Sửa lỗi",
+      "items": [
+        "Đã sửa lỗi khiến biểu tượng Dock bị nhạt màu và chữ khó đọc sau khi đổi biểu tượng nhiều lần."
+      ]
+    }
+  ],
+  "tr": [
+    {
+      "title": "İyileştirmeler",
+      "items": [
+        "Açık renk tonunda diğer beş Dock simgesinin arka plan rengi, saydamlığı ve kenar parıltısı artık varsayılan simgeye daha yakın."
+      ]
+    },
+    {
+      "title": "Düzeltmeler",
+      "items": [
+        "Simge birkaç kez değiştirildiğinde Dock simgesinin soluk görünmesine ve yazının zor okunmasına yol açan sorun giderildi."
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "title": "Ulepszenia",
+      "items": [
+        "Przy jasnym zabarwieniu kolor tła, przezroczystość i połysk krawędzi pozostałych pięciu ikon w Docku są teraz bliższe ikonie domyślnej."
+      ]
+    },
+    {
+      "title": "Poprawki",
+      "items": [
+        "Usunięto błąd, przez który po kilkukrotnej zmianie ikony w Docku jej kolory blakły, a napis stawał się nieczytelny."
+      ]
+    }
+  ]
+}

@@ -1,17 +1,16 @@
 {
-  "build" : 18,
+  "build" : 19,
   "notes" : {
     "de" : [
       {
         "items" : [
-          "Alle sechs Dock-Symbole haben jetzt den Glaseffekt des Standardsymbols. Kleine Schrift ist besser lesbar.",
-          "Beim Beenden mit ⌘Q oder über das Dock werden Widget-Änderungen im Hintergrund gespeichert."
+          "Bei heller Tönung ähneln die fünf weiteren Dock-Symbole dem Standardsymbol „Blatt“ jetzt stärker in Farbe, Transparenz und Glanz an den Rändern."
         ],
         "title" : "Verbesserungen"
       },
       {
         "items" : [
-          "Ein Absturz beim erneuten Öffnen des geschlossenen Tagebuchfensters über das Dock oder ein Widget wurde behoben."
+          "Nach mehrmaligem Wechsel konnte das Dock-Symbol blass und die Schrift schwer lesbar werden. Das wurde behoben."
         ],
         "title" : "Fehlerbehebungen"
       }
@@ -19,14 +18,13 @@
     "en" : [
       {
         "items" : [
-          "All six Dock icons now share the layered glass look of Page. Lettering is clearer at small sizes.",
-          "Widget changes finish saving in the background when you quit with ⌘Q or from the Dock."
+          "With light tinting, the five alternate Dock icons now more closely match the default Page icon’s color, translucency, and edge highlights."
         ],
         "title" : "Improvements"
       },
       {
         "items" : [
-          "Fixed a crash when reopening a closed journal window from the Dock or a widget."
+          "Fixed a washed-out Dock icon and hard-to-read lettering after switching icons several times."
         ],
         "title" : "Fixes"
       }
@@ -34,14 +32,13 @@
     "es" : [
       {
         "items" : [
-          "Los seis iconos del Dock comparten el efecto de vidrio en capas del icono predeterminado. Las letras se leen mejor en tamaños pequeños.",
-          "Al salir con ⌘Q o desde el Dock, los cambios en los widgets terminan de guardarse en segundo plano."
+          "Con el tinte claro, los otros cinco iconos del Dock se parecen más al predeterminado en el color de fondo, la transparencia y los reflejos de los bordes."
         ],
         "title" : "Mejoras"
       },
       {
         "items" : [
-          "Se corrigió un cierre inesperado al volver a abrir la ventana del diario desde el Dock o un widget."
+          "Se corrigió un problema que dejaba el icono del Dock descolorido y las letras poco legibles tras cambiar de icono varias veces."
         ],
         "title" : "Correcciones"
       }
@@ -49,14 +46,13 @@
     "fr" : [
       {
         "items" : [
-          "Les six icônes du Dock reprennent l’effet de verre de l’icône par défaut. Les lettres sont plus lisibles en petit format.",
-          "Si vous quittez avec ⌘Q ou depuis le Dock, les modifications des widgets finissent de s’enregistrer en arrière-plan."
+          "Avec une teinte claire, la couleur de fond, la transparence et les reflets des cinq autres icônes du Dock se rapprochent de ceux de l’icône par défaut."
         ],
         "title" : "Améliorations"
       },
       {
         "items" : [
-          "Correction d’un plantage à la réouverture de la fenêtre du journal depuis le Dock ou un widget."
+          "Après plusieurs changements d’icône, celle du Dock pouvait pâlir et le texte devenir difficile à lire. Ce problème est corrigé."
         ],
         "title" : "Correctifs"
       }
@@ -64,14 +60,13 @@
     "id" : [
       {
         "items" : [
-          "Keenam ikon Dock kini memakai efek kaca berlapis seperti ikon bawaan. Huruf lebih jelas saat ikon diperkecil.",
-          "Saat Anda keluar lewat ⌘Q atau Dock, perubahan widget selesai disimpan di latar belakang."
+          "Dalam mode rona terang, warna latar, transparansi, dan kilau tepi kelima ikon Dock lainnya kini lebih menyerupai ikon bawaan."
         ],
         "title" : "Peningkatan"
       },
       {
         "items" : [
-          "Memperbaiki masalah yang dapat membuat aplikasi tertutup saat jendela jurnal dibuka kembali dari Dock atau widget."
+          "Memperbaiki masalah yang membuat ikon Dock tampak pudar dan huruf sulit dibaca setelah beberapa kali berganti ikon."
         ],
         "title" : "Perbaikan"
       }
@@ -79,14 +74,13 @@
     "it" : [
       {
         "items" : [
-          "Tutte e sei le icone del Dock hanno lo stesso effetto vetro a strati dell’icona predefinita. Le scritte sono più leggibili in piccolo.",
-          "Quando esci con ⌘Q o dal Dock, il salvataggio delle modifiche ai widget si completa in background."
+          "Con la tinta chiara, le altre cinque icone del Dock sono più simili a quella predefinita per colore di fondo, trasparenza e riflessi sui bordi."
         ],
         "title" : "Miglioramenti"
       },
       {
         "items" : [
-          "Risolto un arresto anomalo che poteva verificarsi riaprendo la finestra del diario dal Dock o da un widget."
+          "Risolto un problema che sbiadiva l’icona del Dock e rendeva il testo poco leggibile dopo vari cambi di icona."
         ],
         "title" : "Correzioni"
       }
@@ -94,14 +88,13 @@
     "ja" : [
       {
         "items" : [
-          "6 種類の Dock アイコンすべてに「飛ぶページ」と同じガラスの質感を取り入れ、小さな文字も読みやすくしました。",
-          "⌘Q または Dock から終了するとき、ウィジェットの変更はバックグラウンドで保存されます。"
+          "ライトの色合いを適用したとき、ほかの5種類のDockアイコンの地色や透明感、縁の光沢を標準の「飛ぶページ」に近づけました。"
         ],
         "title" : "改善"
       },
       {
         "items" : [
-          "ウインドウを閉じた後、Dock やウィジェットから日記を開き直すとクラッシュすることがある問題を修正しました。"
+          "アイコンを何度か切り替えると、Dockアイコンが白っぽくなり文字が読みにくくなる問題を修正しました。"
         ],
         "title" : "修正"
       }
@@ -109,14 +102,13 @@
     "ko" : [
       {
         "items" : [
-          "Dock 아이콘 6종 모두에 ‘넘기는 페이지’와 같은 입체적인 유리 효과를 적용했습니다. 아이콘이 작아도 글자가 더 또렷합니다.",
-          "⌘Q 또는 Dock에서 앱을 종료할 때 위젯 변경 사항을 백그라운드에서 저장합니다."
+          "밝은 색조 모드에서 다른 다섯 가지 Dock 아이콘의 바탕색과 투명도, 가장자리 빛이 기본 ‘넘기는 페이지’ 아이콘과 더 비슷해졌습니다."
         ],
         "title" : "개선 사항"
       },
       {
         "items" : [
-          "창을 닫은 후 Dock이나 위젯에서 일기를 다시 열면 앱이 예기치 않게 종료되던 문제를 수정했습니다."
+          "아이콘을 여러 번 바꾸면 Dock 아이콘이 하얗게 떠서 글자가 잘 보이지 않던 문제를 수정했습니다."
         ],
         "title" : "오류 수정"
       }
@@ -124,14 +116,13 @@
     "nl" : [
       {
         "items" : [
-          "Alle zes de Dock-symbolen hebben nu hetzelfde gelaagde glaseffect als het standaardsymbool. Kleine letters zijn beter leesbaar.",
-          "Als je stopt met ⌘Q of via het Dock, worden widgetwijzigingen op de achtergrond opgeslagen."
+          "Bij een lichte tint lijken de achtergrondkleur, doorschijnendheid en glans langs de randen van de vijf andere Dock-symbolen nu meer op die van het standaardsymbool."
         ],
         "title" : "Verbeteringen"
       },
       {
         "items" : [
-          "Een crash bij het heropenen van het dagboekvenster via het Dock of een widget is verholpen."
+          "Na een paar keer wisselen kon het Dock-symbool flets worden en de tekst moeilijk leesbaar. Dit is verholpen."
         ],
         "title" : "Oplossingen"
       }
@@ -139,14 +130,13 @@
     "pl" : [
       {
         "items" : [
-          "Wszystkie ikony w Docku mają teraz ten sam efekt warstwowego szkła co ikona domyślna. Małe litery są wyraźniejsze.",
-          "Przy zamykaniu aplikacji skrótem ⌘Q lub z Docka zapis zmian w widżetach kończy się w tle."
+          "Przy jasnym zabarwieniu kolor tła, przezroczystość i połysk krawędzi pozostałych pięciu ikon w Docku są teraz bliższe ikonie domyślnej."
         ],
         "title" : "Ulepszenia"
       },
       {
         "items" : [
-          "Usunięto błąd powodujący awarię przy ponownym otwieraniu okna dziennika z Docka lub widżetu."
+          "Usunięto błąd, przez który po kilkukrotnej zmianie ikony w Docku jej kolory blakły, a napis stawał się nieczytelny."
         ],
         "title" : "Poprawki"
       }
@@ -154,14 +144,13 @@
     "pt-BR" : [
       {
         "items" : [
-          "Os seis ícones do Dock agora têm o mesmo efeito de vidro em camadas do ícone padrão. As letras ficam mais nítidas em tamanhos pequenos.",
-          "Ao sair com ⌘Q ou pelo Dock, as alterações nos widgets terminam de ser salvas em segundo plano."
+          "Com a tonalidade clara, os outros cinco ícones do Dock estão mais próximos do padrão na cor de fundo, na transparência e nos reflexos das bordas."
         ],
         "title" : "Melhorias"
       },
       {
         "items" : [
-          "Corrigida uma falha que podia fechar o app ao reabrir a janela do diário pelo Dock ou por um widget."
+          "Corrigido um problema que deixava o ícone do Dock esbranquiçado e as letras difíceis de ler após várias trocas de ícone."
         ],
         "title" : "Correções"
       }
@@ -169,14 +158,13 @@
     "ru" : [
       {
         "items" : [
-          "Все шесть значков в Dock получили тот же эффект многослойного стекла, что и основной значок. Мелкие надписи стали чётче.",
-          "При выходе через ⌘Q или Dock изменения виджетов сохраняются в фоновом режиме."
+          "При светлой тонировке пять других значков в Dock теперь ближе к стандартному по цвету фона, прозрачности и бликам по краям."
         ],
         "title" : "Улучшения"
       },
       {
         "items" : [
-          "Исправлен сбой при повторном открытии окна дневника через Dock или виджет."
+          "Исправлена ошибка, из-за которой после нескольких смен значка в Dock он становился бледным, а надпись было трудно прочитать."
         ],
         "title" : "Исправления"
       }
@@ -184,14 +172,13 @@
     "tr" : [
       {
         "items" : [
-          "Dock’taki altı simge de artık varsayılan simgenin katmanlı cam efektini kullanıyor. Küçük boyutlarda yazılar daha net.",
-          "⌘Q ile veya Dock’tan çıktığınızda araç takımı değişiklikleri arka planda kaydedilir."
+          "Açık renk tonunda diğer beş Dock simgesinin arka plan rengi, saydamlığı ve kenar parıltısı artık varsayılan simgeye daha yakın."
         ],
         "title" : "İyileştirmeler"
       },
       {
         "items" : [
-          "Günlük penceresini kapattıktan sonra Dock’tan veya bir araç takımından yeniden açarken oluşabilen çökme giderildi."
+          "Simge birkaç kez değiştirildiğinde Dock simgesinin soluk görünmesine ve yazının zor okunmasına yol açan sorun giderildi."
         ],
         "title" : "Düzeltmeler"
       }
@@ -199,14 +186,13 @@
     "vi" : [
       {
         "items" : [
-          "Cả sáu biểu tượng trên Dock đều có hiệu ứng kính nhiều lớp như biểu tượng mặc định. Chữ rõ hơn khi thu nhỏ.",
-          "Khi bạn thoát bằng ⌘Q hoặc từ Dock, các thay đổi của tiện ích được lưu xong trong nền."
+          "Khi dùng tông màu sáng, năm biểu tượng Dock còn lại có màu nền, độ trong và ánh sáng ở viền gần với biểu tượng mặc định hơn."
         ],
         "title" : "Cải tiến"
       },
       {
         "items" : [
-          "Đã sửa lỗi khiến ứng dụng có thể thoát đột ngột khi mở lại cửa sổ nhật ký từ Dock hoặc tiện ích."
+          "Đã sửa lỗi khiến biểu tượng Dock bị nhạt màu và chữ khó đọc sau khi đổi biểu tượng nhiều lần."
         ],
         "title" : "Sửa lỗi"
       }
@@ -214,14 +200,13 @@
     "zh-Hans" : [
       {
         "items" : [
-          "另外五款程序坞图标也用上了「飞页」的分层玻璃效果，缩小时字标更清晰。",
-          "按 ⌘Q 或从程序坞退出时，小组件会在后台完成保存。"
+          "浅色着色模式下，另外五款程序坞图标的底色、透光和边缘高光更接近默认的「飞页」。"
         ],
         "title" : "改进"
       },
       {
         "items" : [
-          "修复关闭窗口后，从程序坞或小组件重新打开日记时可能崩溃的问题。"
+          "修复连续切换应用图标后，程序坞图标发白、字标看不清的问题。"
         ],
         "title" : "修复"
       }
@@ -229,22 +214,21 @@
     "zh-Hant" : [
       {
         "items" : [
-          "其餘五款 Dock 圖像也採用「飛頁」的分層玻璃效果，縮小時字樣更清晰。",
-          "按 ⌘Q 或從 Dock 結束程式時，小工具會在背景完成儲存。"
+          "使用淺色著色外觀時，其他五款 Dock 圖像的底色、透光感和邊緣光澤更接近預設的「飛頁」。"
         ],
         "title" : "改進"
       },
       {
         "items" : [
-          "修正關閉視窗後，從 Dock 或小工具重新開啟日記時可能閃退的問題。"
+          "修正連續切換 App 圖像後，Dock 圖像泛白、文字難以辨識的問題。"
         ],
         "title" : "修正"
       }
     ]
   },
-  "notesSignature" : "vZ8nVbO8+DubtFjJ3GEsneo7m7zkmTgTdGJoSw/DUxsmc0/AGdrk8jUwC7BVzJqBAcZMauf7OmzOHtrxyweOCw==",
-  "sha256" : "b687310efc4b9f00cc1653a90a4229ca67c41d5c4822fcfbaa4933186a52ebad",
-  "signature" : "IrTxF9GundiZDtJEvhE20k8cjd7DYTCw3pFohwuQEIAcXLhQfpIA5VkeSeE1u/U6so8/+x8pgbG4I5ou168RDQ==",
-  "size" : 10484690,
-  "version" : "1.2.2"
+  "notesSignature" : "TW0T9HDU9ezcnrZryphGAN4whHgbTP2CbMhuBuvQuJG9R05m67b/bfIUI3vgWs85phsn9XouJdWBIcqIuhR5Dw==",
+  "sha256" : "36438465b5cd27d0141cce657e36aa248ce4085d87a0b0a746ab52700f437706",
+  "signature" : "790OwxEPKU9yGeGfSfWgGep2cdSueeKLrSKj5p3cn4+pi+LcjNbv7wJP+yj6f+nLHyF2ZGz9AIhEEtY1ZNi6Cw==",
+  "size" : 10487185,
+  "version" : "1.2.3"
 }
