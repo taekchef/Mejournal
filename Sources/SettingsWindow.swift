@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 
 final class FeedbackEditor: NSTextView {
     override func draw(_ dirtyRect: NSRect) {
@@ -20,8 +21,12 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
     let icons = NSView(frame: NSRect(x: 0, y: 8, width: 442, height: 278))
     let form = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 286))
     let fields = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 286))
-    let iconTab = PlainButton(tr("icon"), NSRect(x: 98, y: 301, width: 118, height: 36))
-    let feedbackTab = PlainButton(tr("feedback"), NSRect(x: 226, y: 301, width: 118, height: 36))
+    enum Tab { case icons, widgets, feedback }
+    let iconTab = PlainButton(tr("icon"), NSRect(x: 24, y: 301, width: 131, height: 36))
+    let widgetTab = PlainButton(tr("widget.settings"), NSRect(x: 155, y: 301, width: 132, height: 36))
+    let feedbackTab = PlainButton(tr("feedback"), NSRect(x: 287, y: 301, width: 131, height: 36))
+    private let widgetPreferences: WidgetPreferences
+    private var widgets: NSHostingView<WidgetSettings>?
     let send = PlainButton(tr("send"), NSRect(x: 324, y: 22, width: 88, height: 34), size: 14)
     let problem = TopicControl(tr("problem"), kind: .type, frame: NSRect(x: 96, y: 193, width: 74, height: 27))
     let suggestion = TopicControl(tr("idea"), kind: .type, frame: NSRect(x: 171, y: 193, width: 74, height: 27))
@@ -41,10 +46,12 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
     private(set) var failure: FeedbackError?
 
     init(
-        picker: IconPicker, publish: @escaping GitHubIssues.Publisher = GitHubIssues.publish,
+        picker: IconPicker, widgetPreferences: WidgetPreferences = WidgetPreferences(),
+        publish: @escaping GitHubIssues.Publisher = GitHubIssues.publish,
         useToken: Bool = GitHubIssues.cli == nil
     ) {
         self.picker = picker
+        self.widgetPreferences = widgetPreferences
         self.publish = publish
         self.useToken = useToken
         window = NSWindow(
@@ -64,9 +71,10 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         super.init()
         window.delegate = self
         let view = window.contentView!
-        for item in [icons, form, iconTab, feedbackTab] { view.addSubview(item) }
-        iconTab.onTap = { [weak self] in self?.select(false) }
-        feedbackTab.onTap = { [weak self] in self?.select(true) }
+        for item in [icons, form, iconTab, widgetTab, feedbackTab] { view.addSubview(item) }
+        iconTab.onTap = { [weak self] in self?.select(.icons) }
+        widgetTab.onTap = { [weak self] in self?.select(.widgets) }
+        feedbackTab.onTap = { [weak self] in self?.select(.feedback) }
         picker.populate(icons)
         form.addSubview(fields)
         let labelFont = MessageFace.body(14, medium: true)
@@ -158,24 +166,34 @@ final class SettingsWindow: NSObject, NSTextViewDelegate, NSTextFieldDelegate, N
         form.addSubview(send)
         form.addSubview(list)
         updateControls()
-        select(false)
+        select(.icons)
     }
     func present() {
         window.makeKeyAndOrderFront(nil)
-        select(false)
+        select(.icons)
     }
     func windowDidResignKey(_ notification: Notification) { list.hide() }
-    func select(_ feedback: Bool) {
+    func select(_ tab: Tab) {
         list.hide()
-        iconTab.font = MessageFace.body(15, medium: !feedback)
-        feedbackTab.font = MessageFace.body(15, medium: feedback)
-        iconTab.active = !feedback
-        iconTab.underlined = !feedback
-        feedbackTab.active = feedback
-        feedbackTab.underlined = feedback
-        icons.isHidden = feedback
-        form.isHidden = !feedback
-        if feedback && !sending { window.makeFirstResponder(editor) } else { window.makeFirstResponder(nil) }
+        for (button, item) in [(iconTab, Tab.icons), (widgetTab, .widgets), (feedbackTab, .feedback)] {
+            button.active = item == tab
+            button.underlined = item == tab
+            button.font = MessageFace.body(15, medium: item == tab)
+            while let font = button.font, font.pointSize > 11,
+                  (button.title as NSString).size(withAttributes: [.font: font]).width > button.frame.width - 6 {
+                button.font = MessageFace.body(font.pointSize - 1, medium: item == tab)
+            }
+        }
+        icons.isHidden = tab != .icons
+        form.isHidden = tab != .feedback
+        if tab == .widgets, widgets == nil {
+            let host = NSHostingView(rootView: WidgetSettings(preferences: widgetPreferences))
+            host.frame = form.frame
+            window.contentView?.addSubview(host)
+            widgets = host
+        }
+        widgets?.isHidden = tab != .widgets
+        if tab == .feedback && !sending { window.makeFirstResponder(editor) } else { window.makeFirstResponder(nil) }
     }
     func textDidChange(_ notification: Notification) {
         didEdit()

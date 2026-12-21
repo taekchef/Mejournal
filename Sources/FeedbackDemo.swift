@@ -123,7 +123,7 @@ private final class FeedbackDemo {
         var changed = settings == nil
         func crossed(_ start: TimeInterval) -> Bool { previous < start && start <= t }
         if crossed(3.86) {
-            prefs.select(true)
+            prefs.select(.feedback)
             changed = true
         }
         let titleCount = min(heading.count, max(0, Int(floor((t - 4.73) * Double(heading.count))) + 1))

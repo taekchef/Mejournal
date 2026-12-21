@@ -54,7 +54,7 @@ const mejournalLanguages = {
     "adjacent": "前一天 / 后一天",
     "escape": "从摘录打开日记后返回日历。在日历里先清搜索词，再收日历",
     "size": "它有多轻",
-    "small": "用 Swift 和 AppKit 原生开发。所有语言都随应用一起安装，离线就能用。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记，三次离屏启动到首屏绘制的中位数约 0.14 秒。",
+    "small": "用 Swift 和 AppKit 原生开发。所有语言都随应用一起安装，离线就能用。在一台搭载 Apple 芯片的 Mac 上，用 365 篇样例日记，三次离屏启动到首屏绘制的中位数约 0.16 秒。",
     "credit": "Mejournal 改自 linzifeng 的 MyJournal。界面、交互、存储格式和代码都是重新写的。",
     "source": "源码在 [GitHub ↗]，MIT 许可。",
     "thanks": "感谢林圣开源",
@@ -74,8 +74,10 @@ const mejournalLanguages = {
     "path": "系统设置  →  隐私与安全性",
     "action": "向下找到 Mejournal，点击「仍要打开」。",
     "nav": "下载 ↓",
-    "bytes": 2269696,
-    "salute": "感谢[林圣]开源"
+    "bytes": 2442240,
+    "salute": "感谢[林圣]开源",
+    "widgetsH": "小组件",
+    "widgetsInfo": "在 Mac 上添加「今日」「月历」或「日记」，点一下就能打开对应的页面。到「设置 → 小组件」选择四种日记样式，或为每个小组件单独选色。日记摘录只显示正文，批注留在应用里。"
   },
   "zh-Hant": {
     "name": "繁體中文",
@@ -131,7 +133,7 @@ const mejournalLanguages = {
     "adjacent": "前一天 / 後一天",
     "escape": "從摘錄返回日曆。在日曆裡先清除搜尋，再關閉日曆。",
     "size": "輕巧的安裝包",
-    "small": "使用 Swift 與 AppKit 原生開發，所有語言都隨 App 安裝，離線就能用。在 Apple 晶片 Mac 上以 365 篇樣例日記測試三次，離屏啟動到首頁顯示的中位數約 0.14 秒。",
+    "small": "使用 Swift 與 AppKit 原生開發，所有語言都隨 App 安裝，離線就能用。在 Apple 晶片 Mac 上以 365 篇樣例日記測試三次，離屏啟動到首頁顯示的中位數約 0.16 秒。",
     "credit": "Mejournal 改自 linzifeng 的 MyJournal，介面、互動、儲存格式和程式碼均已重寫。",
     "source": "原始碼在 [GitHub ↗]，採用 MIT 授權。",
     "thanks": "感謝林聖開放原始碼",
@@ -151,8 +153,10 @@ const mejournalLanguages = {
     "path": "系統設定  →  隱私權與安全性",
     "action": "向下找到 Mejournal，按一下「強制打開」。",
     "nav": "下載 ↓",
-    "bytes": 2295808,
-    "salute": "感謝[林聖]開源"
+    "bytes": 2467840,
+    "salute": "感謝[林聖]開源",
+    "widgetsH": "小工具",
+    "widgetsInfo": "在 Mac 上加入今日、月曆或日記小工具，按一下即可開啟對應頁面。在設定中可選四種日記樣式，也能分別調整顏色。日記摘錄只顯示內文，註記留在 App 裡。"
   },
   "en": {
     "name": "English",
@@ -208,7 +212,7 @@ const mejournalLanguages = {
     "adjacent": "Previous / next day",
     "escape": "Return from an excerpt. In the calendar, clear the search first, then close the calendar.",
     "size": "A small download",
-    "small": "Built natively with Swift and AppKit. The app includes every language and works offline. With 365 sample entries on an Apple silicon Mac, the median time to first page was 0.14 s across three offscreen launches.",
+    "small": "Built natively with Swift and AppKit. The app includes every language and works offline. With 365 sample entries on an Apple silicon Mac, the median time to first page was 0.16 s across three offscreen launches.",
     "credit": "Mejournal began as a fork of MyJournal by linzifeng. The interface, interactions, file format and code have been rewritten.",
     "source": "Source on [GitHub ↗] under the MIT license.",
     "thanks": "Thanks to 林圣 for making the source available",
@@ -228,8 +232,10 @@ const mejournalLanguages = {
     "path": "System Settings  →  Privacy & Security",
     "action": "Scroll to Mejournal and click Open Anyway.",
     "nav": "Download ↓",
-    "bytes": 2280448,
-    "salute": "Thanks to [林圣]"
+    "bytes": 2452992,
+    "salute": "Thanks to [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Add Today, a monthly calendar or an excerpt to your Mac. Click any widget to open its page. Choose from four excerpt layouts and set each widget’s accent color in Settings. Margin notes stay in the app."
   },
   "ja": {
     "name": "日本語",
@@ -285,7 +291,7 @@ const mejournalLanguages = {
     "adjacent": "前の日 / 次の日",
     "escape": "抜粋からカレンダーに戻る。カレンダーでは検索を消去してから閉じます。",
     "size": "軽いアプリ",
-    "small": "Swift と AppKit で開発。すべての言語が含まれ、オフラインで使えます。 Apple シリコン搭載の Mac で日記365件を使い、画面を表示せずに3回起動したところ、最初の描画までの中央値は約0.14秒でした。",
+    "small": "Swift と AppKit で開発。すべての言語が含まれ、オフラインで使えます。 Apple シリコン搭載の Mac で日記365件を使い、画面を表示せずに3回起動したところ、最初の描画までの中央値は約0.16秒でした。",
     "credit": "linzifeng の MyJournal をもとに、画面、操作、保存形式、コードを作り直しました。",
     "source": "ソースは [GitHub ↗] で公開。MIT ライセンス。",
     "thanks": "オープンソースで公開してくださった林圣さんに感謝します",
@@ -305,8 +311,10 @@ const mejournalLanguages = {
     "path": "システム設定  →  プライバシーとセキュリティ",
     "action": "Mejournal の横にある「このまま開く」をクリックします。",
     "nav": "ダウンロード ↓",
-    "bytes": 2319360,
-    "salute": "[林圣]さんに感謝"
+    "bytes": 2491392,
+    "salute": "[林圣]さんに感謝",
+    "widgetsH": "ウィジェット",
+    "widgetsInfo": "Mac に今日、月間カレンダー、日記のウィジェットを追加できます。クリックすると該当のページが開きます。設定で日記の表示を4種類から選び、色も個別に変更できます。注釈はアプリ内だけに表示されます。"
   },
   "ko": {
     "name": "한국어",
@@ -362,7 +370,7 @@ const mejournalLanguages = {
     "adjacent": "이전 날 / 다음 날",
     "escape": "미리보기에서 달력으로 돌아갑니다. 달력에서는 검색어를 지운 뒤 달력을 닫습니다.",
     "size": "가벼운 앱",
-    "small": "Swift와 AppKit으로 만들었습니다. 모든 언어가 포함되어 오프라인에서 쓸 수 있습니다. Apple Silicon Mac에서 예시 일기 365편으로 세 번 측정한 첫 화면 그리기 시간의 중앙값은 약 0.14초입니다.",
+    "small": "Swift와 AppKit으로 만들었습니다. 모든 언어가 포함되어 오프라인에서 쓸 수 있습니다. Apple Silicon Mac에서 예시 일기 365편으로 세 번 측정한 첫 화면 그리기 시간의 중앙값은 약 0.16초입니다.",
     "credit": "linzifeng의 MyJournal을 바탕으로 화면, 동작, 저장 형식과 코드를 새로 만들었습니다.",
     "source": "[GitHub ↗]에서 MIT 라이선스로 공개합니다.",
     "thanks": "오픈 소스로 공개해 주신 林圣 님께 감사드립니다",
@@ -382,8 +390,10 @@ const mejournalLanguages = {
     "path": "시스템 설정  →  개인정보 보호 및 보안",
     "action": "Mejournal을 찾아 ‘그래도 열기’를 클릭하세요.",
     "nav": "다운로드 ↓",
-    "bytes": 2294272,
-    "salute": "[林圣] 님께 감사드립니다"
+    "bytes": 2466816,
+    "salute": "[林圣] 님께 감사드립니다",
+    "widgetsH": "위젯",
+    "widgetsInfo": "Mac에 오늘 날짜, 월간 달력 또는 일기 위젯을 추가하세요. 클릭하면 해당 페이지가 열립니다. 설정에서 일기 스타일 네 가지 중 하나를 고르고 위젯별로 색상을 바꿀 수 있습니다. 메모는 앱에서만 보입니다."
   },
   "de": {
     "name": "Deutsch",
@@ -439,7 +449,7 @@ const mejournalLanguages = {
     "adjacent": "Voriger / nächster Tag",
     "escape": "Vom Auszug zum Kalender. Im Kalender zuerst die Suche leeren, dann schließen.",
     "size": "Kleiner Download",
-    "small": "Nativ mit Swift und AppKit entwickelt. Alle Sprachen sind offline verfügbar. Auf einem Mac mit Apple-Chip und 365 Testeinträgen dauerte die erste Darstellung bei drei Starts im Hintergrund im Median 0,14 s.",
+    "small": "Nativ mit Swift und AppKit entwickelt. Alle Sprachen sind offline verfügbar. Auf einem Mac mit Apple-Chip und 365 Testeinträgen dauerte die erste Darstellung bei drei Starts im Hintergrund im Median 0,16 s.",
     "credit": "Mejournal basiert auf MyJournal von linzifeng. Oberfläche, Bedienung, Speicherformat und Code wurden neu entwickelt.",
     "source": "Quellcode auf [GitHub ↗] unter der MIT-Lizenz.",
     "thanks": "Danke an 林圣 für den offenen Quellcode",
@@ -459,8 +469,10 @@ const mejournalLanguages = {
     "path": "Systemeinstellungen  →  Datenschutz und Sicherheit",
     "action": "Suche Mejournal und klicke auf „Dennoch öffnen“.",
     "nav": "Laden ↓",
-    "bytes": 2327040,
-    "salute": "Danke an [林圣]"
+    "bytes": 2499584,
+    "salute": "Danke an [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Füge auf dem Mac das heutige Datum, einen Monatskalender oder einen Tagebuchauszug hinzu. Ein Klick öffnet die passende Seite. Wähle in den Einstellungen eines von vier Layouts und für jedes Widget eine eigene Akzentfarbe. Randnotizen bleiben in der App."
   },
   "es": {
     "name": "Español",
@@ -516,7 +528,7 @@ const mejournalLanguages = {
     "adjacent": "Día anterior / siguiente",
     "escape": "Volver al calendario desde un extracto. En el calendario, borrar la búsqueda y después cerrar.",
     "size": "Una app ligera",
-    "small": "Creada con Swift y AppKit. Todos los idiomas funcionan sin conexión. En un Mac con chip de Apple y 365 entradas de prueba, la mediana hasta la primera página en tres arranques en segundo plano fue de 0,14 s.",
+    "small": "Creada con Swift y AppKit. Todos los idiomas funcionan sin conexión. En un Mac con chip de Apple y 365 entradas de prueba, la mediana hasta la primera página en tres arranques en segundo plano fue de 0,16 s.",
     "credit": "Mejournal parte de MyJournal de linzifeng. Se rehicieron la interfaz, la interacción, el formato de almacenamiento y el código.",
     "source": "Código en [GitHub ↗] con licencia MIT.",
     "thanks": "Gracias a 林圣 por compartir el código",
@@ -536,8 +548,10 @@ const mejournalLanguages = {
     "path": "Ajustes del Sistema  →  Privacidad y seguridad",
     "action": "Busca Mejournal y haz clic en «Abrir igualmente».",
     "nav": "Descargar ↓",
-    "bytes": 2305024,
-    "salute": "Gracias a [林圣]"
+    "bytes": 2477056,
+    "salute": "Gracias a [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Añade a tu Mac la fecha de hoy, un calendario mensual o un fragmento del diario. Haz clic para abrir la página. En Ajustes puedes elegir entre cuatro estilos de fragmento y cambiar el color de cada widget. Las notas al margen se quedan en la app."
   },
   "fr": {
     "name": "Français",
@@ -593,7 +607,7 @@ const mejournalLanguages = {
     "adjacent": "Jour précédent / suivant",
     "escape": "Revenir au calendrier depuis un extrait. Dans le calendrier, effacer la recherche puis fermer.",
     "size": "Une app légère",
-    "small": "Développée en Swift avec AppKit. Toutes les langues sont disponibles hors ligne. Sur un Mac à puce Apple avec 365 entrées, le délai médian avant le premier affichage était de 0,14 s sur trois lancements hors écran.",
+    "small": "Développée en Swift avec AppKit. Toutes les langues sont disponibles hors ligne. Sur un Mac à puce Apple avec 365 entrées, le délai médian avant le premier affichage était de 0,16 s sur trois lancements hors écran.",
     "credit": "Mejournal est issu de MyJournal de linzifeng. L’interface, les interactions, le format de stockage et le code ont été réécrits.",
     "source": "Code sur [GitHub ↗] sous licence MIT.",
     "thanks": "Merci à 林圣 pour le partage du code",
@@ -613,8 +627,10 @@ const mejournalLanguages = {
     "path": "Réglages Système  →  Confidentialité et sécurité",
     "action": "Repérez Mejournal et cliquez sur « Ouvrir quand même ».",
     "nav": "Télécharger ↓",
-    "bytes": 2329088,
-    "salute": "Merci à [林圣]"
+    "bytes": 2501632,
+    "salute": "Merci à [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Ajoutez la date du jour, le calendrier du mois ou un extrait du journal sur votre Mac. Un clic ouvre la page correspondante. Dans les réglages, choisissez parmi quatre mises en page et personnalisez la couleur de chaque widget. Les notes en marge restent dans l’app."
   },
   "it": {
     "name": "Italiano",
@@ -670,7 +686,7 @@ const mejournalLanguages = {
     "adjacent": "Giorno precedente / successivo",
     "escape": "Torna al calendario da un estratto. Nel calendario cancella la ricerca, poi chiudi.",
     "size": "Un’app leggera",
-    "small": "Sviluppata in Swift con AppKit. Tutte le lingue funzionano offline. Su un Mac con chip Apple e 365 pagine di prova, il tempo mediano alla prima pagina è stato di 0,14 s su tre avvii in background.",
+    "small": "Sviluppata in Swift con AppKit. Tutte le lingue funzionano offline. Su un Mac con chip Apple e 365 pagine di prova, il tempo mediano alla prima pagina è stato di 0,16 s su tre avvii in background.",
     "credit": "Mejournal nasce da MyJournal di linzifeng. Interfaccia, interazioni, formato dei file e codice sono stati riscritti.",
     "source": "Codice su [GitHub ↗] con licenza MIT.",
     "thanks": "Grazie a 林圣 per aver condiviso il codice",
@@ -690,8 +706,10 @@ const mejournalLanguages = {
     "path": "Impostazioni di Sistema  →  Privacy e sicurezza",
     "action": "Trova Mejournal e fai clic su “Apri comunque”.",
     "nav": "Scarica ↓",
-    "bytes": 2296320,
-    "salute": "Grazie a [林圣]"
+    "bytes": 2468864,
+    "salute": "Grazie a [林圣]",
+    "widgetsH": "Widget",
+    "widgetsInfo": "Aggiungi al Mac la data di oggi, un calendario mensile o un brano del diario. Fai clic per aprire la pagina. Nelle impostazioni puoi scegliere fra quattro stili e cambiare il colore di ciascun widget. Le note a margine restano nell’app."
   },
   "nl": {
     "name": "Nederlands",
@@ -747,7 +765,7 @@ const mejournalLanguages = {
     "adjacent": "Vorige / volgende dag",
     "escape": "Terug naar de agenda vanuit een fragment. Wis eerst de zoekopdracht en sluit daarna de agenda.",
     "size": "Een kleine download",
-    "small": "Gemaakt met Swift en AppKit. Alle talen werken offline. Op een Mac met Apple silicon en 365 voorbeelden verscheen de eerste pagina bij drie achtergrondtests na mediaan 0,14 s.",
+    "small": "Gemaakt met Swift en AppKit. Alle talen werken offline. Op een Mac met Apple silicon en 365 voorbeelden verscheen de eerste pagina bij drie achtergrondtests na mediaan 0,16 s.",
     "credit": "Mejournal is gebaseerd op MyJournal van linzifeng. De interface, bediening, bestandsindeling en code zijn herschreven.",
     "source": "Broncode op [GitHub ↗] onder de MIT-licentie.",
     "thanks": "Met dank aan 林圣 voor de broncode",
@@ -767,8 +785,10 @@ const mejournalLanguages = {
     "path": "Systeeminstellingen  →  Privacy en beveiliging",
     "action": "Zoek Mejournal en klik op ‘Open toch’.",
     "nav": "Download ↓",
-    "bytes": 2281472,
-    "salute": "Met dank aan [林圣]"
+    "bytes": 2453504,
+    "salute": "Met dank aan [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Voeg de datum, een maandkalender of een dagboekfragment toe aan je Mac. Klik om de bijbehorende pagina te openen. Kies in de instellingen uit vier stijlen en geef elke widget een eigen kleur. Kanttekeningen blijven in de app."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -824,7 +844,7 @@ const mejournalLanguages = {
     "adjacent": "Dia anterior / seguinte",
     "escape": "Voltar ao calendário após ler um trecho. No calendário, limpar a busca e depois fechar.",
     "size": "Um app leve",
-    "small": "Feito com Swift e AppKit. Todos os idiomas funcionam offline. Em um Mac com chip da Apple e 365 registros de teste, a mediana até a primeira página foi de 0,14 s em três inicializações em segundo plano.",
+    "small": "Feito com Swift e AppKit. Todos os idiomas funcionam offline. Em um Mac com chip da Apple e 365 registros de teste, a mediana até a primeira página foi de 0,16 s em três inicializações em segundo plano.",
     "credit": "Mejournal nasceu do MyJournal de linzifeng. Interface, interações, formato e código foram reescritos.",
     "source": "Código no [GitHub ↗] sob licença MIT.",
     "thanks": "Agradecemos a 林圣 por abrir o código",
@@ -844,8 +864,10 @@ const mejournalLanguages = {
     "path": "Ajustes do Sistema  →  Privacidade e Segurança",
     "action": "Localize o Mejournal e clique em “Abrir Mesmo Assim”.",
     "nav": "Baixar ↓",
-    "bytes": 2321408,
-    "salute": "Agradecemos a [林圣]"
+    "bytes": 2493952,
+    "salute": "Agradecemos a [林圣]",
+    "widgetsH": "Widgets",
+    "widgetsInfo": "Adicione ao Mac a data de hoje, um calendário mensal ou um trecho do diário. Clique para abrir a página. Nos ajustes, escolha entre quatro estilos e defina a cor de cada widget. As notas à margem ficam no app."
   },
   "ru": {
     "name": "Русский",
@@ -901,7 +923,7 @@ const mejournalLanguages = {
     "adjacent": "Предыдущий / следующий день",
     "escape": "Из отрывка вернуться к календарю. В календаре сначала очистить поиск, затем закрыть календарь.",
     "size": "Компактное приложение",
-    "small": "Создано на Swift и AppKit. Все языки работают без интернета. На Mac с чипом Apple и 365 тестовыми записями медиана от запуска до отрисовки страницы составила 0,14 с за три фоновых запуска.",
+    "small": "Создано на Swift и AppKit. Все языки работают без интернета. На Mac с чипом Apple и 365 тестовыми записями медиана от запуска до отрисовки страницы составила 0,16 с за три фоновых запуска.",
     "credit": "В основе Mejournal лежит MyJournal от linzifeng. Интерфейс, взаимодействие, формат файлов и код переписаны.",
     "source": "Код на [GitHub ↗] под лицензией MIT.",
     "thanks": "Спасибо 林圣 за открытый код",
@@ -921,8 +943,10 @@ const mejournalLanguages = {
     "path": "Системные настройки  →  Конфиденциальность и безопасность",
     "action": "Найдите Mejournal и нажмите «Подтвердить вход».",
     "nav": "Скачать ↓",
-    "bytes": 2343424,
-    "salute": "Спасибо, [林圣]"
+    "bytes": 2515456,
+    "salute": "Спасибо, [林圣]",
+    "widgetsH": "Виджеты",
+    "widgetsInfo": "Добавьте на Mac сегодняшнюю дату, календарь на месяц или отрывок из дневника. Нажмите, чтобы открыть страницу. В настройках можно выбрать один из четырёх стилей записи и задать цвет для каждого виджета. Заметки на полях остаются в приложении."
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -978,7 +1002,7 @@ const mejournalLanguages = {
     "adjacent": "Hari sebelumnya / berikutnya",
     "escape": "Kembali dari cuplikan. Di kalender, hapus pencarian lalu tutup kalender.",
     "size": "Unduhan kecil",
-    "small": "Dibuat dengan Swift dan AppKit. Semua bahasa tersedia tanpa internet. Di Mac dengan Apple silicon dan 365 entri contoh, median waktu hingga halaman pertama tergambar dari tiga uji latar belakang adalah 0,14 detik.",
+    "small": "Dibuat dengan Swift dan AppKit. Semua bahasa tersedia tanpa internet. Di Mac dengan Apple silicon dan 365 entri contoh, median waktu hingga halaman pertama tergambar dari tiga uji latar belakang adalah 0,16 detik.",
     "credit": "Mejournal berasal dari MyJournal karya linzifeng. Antarmuka, interaksi, format data, dan kode ditulis ulang.",
     "source": "Kode sumber di [GitHub ↗] dengan lisensi MIT.",
     "thanks": "Terima kasih kepada 林圣 atas kode sumbernya",
@@ -999,7 +1023,9 @@ const mejournalLanguages = {
     "action": "Cari Mejournal lalu klik “Tetap Buka”.",
     "nav": "Unduh ↓",
     "salute": "Terima kasih, [林圣]",
-    "bytes": 2295808
+    "bytes": 2467840,
+    "widgetsH": "Widget",
+    "widgetsInfo": "Tambahkan tanggal hari ini, kalender bulanan, atau kutipan jurnal ke Mac. Klik untuk membuka halamannya. Di Pengaturan, pilih satu dari empat gaya kutipan dan ubah warna tiap widget. Catatan pinggir hanya tampil di app."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1055,7 +1081,7 @@ const mejournalLanguages = {
     "adjacent": "Ngày trước / sau",
     "escape": "Quay lại lịch từ đoạn trích. Trong lịch, xóa tìm kiếm rồi đóng lịch.",
     "size": "Ứng dụng nhỏ gọn",
-    "small": "Viết bằng Swift và AppKit. Mọi ngôn ngữ đều dùng được ngoại tuyến. Trên máy Mac dùng Apple silicon với 365 bài mẫu, thời gian trung vị để vẽ trang đầu tiên sau ba lần chạy nền là 0,14 giây.",
+    "small": "Viết bằng Swift và AppKit. Mọi ngôn ngữ đều dùng được ngoại tuyến. Trên máy Mac dùng Apple silicon với 365 bài mẫu, thời gian trung vị để vẽ trang đầu tiên sau ba lần chạy nền là 0,16 giây.",
     "credit": "Mejournal dựa trên MyJournal của linzifeng. Giao diện, tương tác, định dạng lưu và mã đều được viết lại.",
     "source": "Mã nguồn trên [GitHub ↗] theo giấy phép MIT.",
     "thanks": "Cảm ơn 林圣 đã chia sẻ mã nguồn",
@@ -1076,7 +1102,9 @@ const mejournalLanguages = {
     "action": "Tìm Mejournal và bấm “Vẫn mở”.",
     "nav": "Tải về ↓",
     "salute": "Cảm ơn [林圣]",
-    "bytes": 2294784
+    "bytes": 2466816,
+    "widgetsH": "Tiện ích",
+    "widgetsInfo": "Thêm ngày hôm nay, lịch tháng hoặc một đoạn nhật ký vào máy Mac. Bấm để mở trang tương ứng. Trong Cài đặt, chọn một trong bốn kiểu trình bày và đặt màu riêng cho từng tiện ích. Ghi chú bên lề chỉ hiện trong ứng dụng."
   },
   "tr": {
     "name": "Türkçe",
@@ -1132,7 +1160,7 @@ const mejournalLanguages = {
     "adjacent": "Önceki / sonraki gün",
     "escape": "Alıntıdan takvime dön. Takvimde önce aramayı temizle, sonra takvimi kapat.",
     "size": "Küçük bir uygulama",
-    "small": "Swift ve AppKit ile geliştirildi. Tüm diller çevrimdışı çalışır. Apple çipli bir Mac’te 365 örnek kayıtla yapılan üç arka plan denemesinde ilk sayfanın çizilmesine kadar geçen ortanca süre 0,14 saniyeydi.",
+    "small": "Swift ve AppKit ile geliştirildi. Tüm diller çevrimdışı çalışır. Apple çipli bir Mac’te 365 örnek kayıtla yapılan üç arka plan denemesinde ilk sayfanın çizilmesine kadar geçen ortanca süre 0,16 saniyeydi.",
     "credit": "Mejournal, linzifeng’in MyJournal uygulamasından yola çıktı. Arayüz, etkileşimler, dosya biçimi ve kod yeniden yazıldı.",
     "source": "Kaynak kodu MIT lisansıyla [GitHub ↗] üzerinde.",
     "thanks": "Açık kaynak için 林圣’a teşekkürler",
@@ -1153,7 +1181,9 @@ const mejournalLanguages = {
     "action": "Mejournal’ı bul ve “Yine de Aç” düğmesini tıkla.",
     "nav": "İndir ↓",
     "salute": "Teşekkürler [林圣]",
-    "bytes": 2288640
+    "bytes": 2461184,
+    "widgetsH": "Araç Takımları",
+    "widgetsInfo": "Mac’inize bugünün tarihini, aylık takvimi veya günlüğünüzden bir alıntıyı ekleyin. Sayfayı açmak için tıklayın. Ayarlar’da dört alıntı stilinden birini seçip her araç takımının rengini ayrı ayrı ayarlayabilirsiniz. Kenar notları uygulamada kalır."
   },
   "pl": {
     "name": "Polski",
@@ -1209,7 +1239,7 @@ const mejournalLanguages = {
     "adjacent": "Poprzedni / następny dzień",
     "escape": "Wróć do kalendarza z fragmentu. W kalendarzu wyczyść wyszukiwanie, a potem zamknij widok.",
     "size": "Lekka aplikacja",
-    "small": "Aplikacja powstała w Swift i AppKit. Wszystkie języki działają offline. Na Macu z czipem Apple i 365 przykładowymi wpisami mediana czasu do narysowania pierwszej strony wyniosła 0,14 s w trzech uruchomieniach w tle.",
+    "small": "Aplikacja powstała w Swift i AppKit. Wszystkie języki działają offline. Na Macu z czipem Apple i 365 przykładowymi wpisami mediana czasu do narysowania pierwszej strony wyniosła 0,16 s w trzech uruchomieniach w tle.",
     "credit": "Mejournal bazuje na MyJournal autorstwa linzifeng. Interfejs, interakcje, format danych i kod powstały od nowa.",
     "source": "Kod na [GitHub ↗] na licencji MIT.",
     "thanks": "Dziękujemy 林圣 za otwarcie kodu",
@@ -1230,6 +1260,8 @@ const mejournalLanguages = {
     "action": "Znajdź Mejournal i kliknij „Otwórz mimo to”.",
     "nav": "Pobierz ↓",
     "salute": "Dziękujemy, [林圣]",
-    "bytes": 2319360
+    "bytes": 2491904,
+    "widgetsH": "Widżety",
+    "widgetsInfo": "Dodaj na Macu dzisiejszą datę, kalendarz miesięczny lub fragment wpisu. Kliknij, aby otworzyć stronę. W ustawieniach wybierz jeden z czterech stylów i nadaj każdemu widżetowi własny kolor. Notatki na marginesie pozostają w aplikacji."
   }
 };

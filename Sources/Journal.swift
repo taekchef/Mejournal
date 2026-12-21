@@ -61,6 +61,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
     var anchorsToRestore: [Int: Note] = [:]
 
     var onError: ((Error) -> Void)?
+    var onWidgetChange: (() -> Void)?
 
     init(store: Store, now: @escaping () -> Date) {
         self.store = store
@@ -305,6 +306,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
                     written.remove(day)
                     index.update(nil, for: day)
                     almanac.written = written
+                    onWidgetChange?()
                 }
                 needsSave = false
                 return
@@ -328,6 +330,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
             index.update(updated, for: day)
             if !wasListed { almanac.written = written }
             updateHeader()
+            onWidgetChange?()
         } catch {
             onError?(error)
         }
@@ -397,6 +400,7 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
             updateHeader()
         }
         armRollover()
+        onWidgetChange?()
     }
 
     // MARK: - Window

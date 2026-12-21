@@ -32,7 +32,10 @@ enum Launch {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var journal: Journal!
     private let icons = IconPicker()
-    private lazy var settings = SettingsWindow(picker: icons)
+    private let widgetPreferences = WidgetPreferences()
+    private var widgets: WidgetPublisher?
+    private var pendingWidget: WidgetRoute?
+    private lazy var settings = SettingsWindow(picker: icons, widgetPreferences: widgetPreferences)
     let updates = Updates()
     private var welcome: LetterWindow?
     private static let didStart = "MejournalDidStartWriting"
@@ -75,6 +78,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         updates.start(journal)
+        // Alternate libraries and offscreen runs never export data to the desktop.
+        if environment["MEJOURNAL_DATA_DIR"] == nil, let url = WidgetSnapshot.location {
+            widgets = WidgetPublisher(journal: journal, preferences: widgetPreferences, location: url)
+            widgets?.refresh()
+        }
+        if let route = pendingWidget {
+            pendingWidget = nil
+            openWidget(route)
+            return
+        }
         // The system brings a normally launched app to the front by itself; one asked to open in
         // the background stays there.
         if UserDefaults.standard.bool(forKey: Self.didStart) {
@@ -82,6 +95,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else {
             openLetter(nil)
         }
+    }
+
+    func applicationDidBecomeActive(_ notification: Notification) {
+        widgets?.refresh()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let route = urls.compactMap(WidgetRoute.init(url:)).first else { return }
+        if journal == nil { pendingWidget = route }
+        else { openWidget(route) }
+    }
+
+    private func openWidget(_ route: WidgetRoute) {
+        guard !updates.restarting else { return }
+        welcome?.window.orderOut(nil)
+        journal.window.makeKeyAndOrderFront(nil)
+        journal.openWidget(route)
+        widgets?.refresh()
     }
 
     @objc func openLetter(_ sender: Any?) {
@@ -118,6 +149,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if updates.restarting { return .terminateCancel }
         journal.flush()
+        widgets?.finish()
         return .terminateNow
     }
 

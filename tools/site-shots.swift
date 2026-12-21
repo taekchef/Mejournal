@@ -63,7 +63,7 @@ enum SiteShots {
             try save(letter.window.contentView!, to: dir.appendingPathComponent(sub + "letter.png"), scale: 2)
             let prefs = SettingsWindow(picker: IconPicker(), publish: { _, _ in throw CancellationError() }, useToken: true)
             prefs.window.appearance = appearance
-            prefs.select(true)
+            prefs.select(.feedback)
             try save(prefs.window.contentView!, to: dir.appendingPathComponent(sub + "feedback.png"), scale: 2)
 
             let states = [("page", "today"), ("days", "hover"), ("notes", "card-hover"), ("format", "format"),

@@ -23,12 +23,101 @@ enum SelfTest {
         storage()
         search()
         calendarExcerpts()
+        widgets()
         updates()
         feedback()
         page()
         if Bundle.main.bundleURL.pathExtension == "app" { appIcons() }
         print(failures == 0 ? "passed \(total) checks" : "FAILED \(failures) of \(total) checks")
         return failures == 0
+    }
+
+    private static func widgets() {
+        print("widgets")
+        let suite = "mejournal-widgets-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let prefs = WidgetPreferences(defaults: defaults)
+        let original = prefs.colors
+        check(prefs.entryStyle == .titlePage, "the diary opens on the title page layout")
+        for style in WidgetEntryStyle.allCases {
+            prefs.entryStyle = style
+            let saved = WidgetPreferences(defaults: defaults)
+            check(saved.entryStyle == style && saved.colors == original,
+                  "\(style.rawValue) persists independently of widget colors")
+        }
+        for dark in [false, true] {
+            let palette = original.palette(for: .today, dark: dark)
+            check(palette.tint == 0x39725E && palette.circle == palette.accent &&
+                  JournalWidget.allCases.allSatisfy { original.palette(for: $0, dark: dark) == palette },
+                  "all three widgets share the same \(dark ? "dark" : "light") paper, ink and pine accent")
+            let tints = WidgetColors.presets.map(\.rgb) + [0, 0xFFFFFF]
+            check(tints.allSatisfy { tint in
+                let style = WidgetPalette(tint: tint, dark: dark)
+                let a = WidgetPalette.luminance(style.accent) + 0.05
+                let b = WidgetPalette.luminance(style.paper) + 0.05
+                return style.paper == palette.paper && max(a, b) / min(a, b) >= 4.5
+            }, "accent changes preserve paper and text contrast")
+        }
+        prefs.set(0xBA5947, for: nil)
+        prefs.set(WidgetColors.defaultAccent, for: nil)
+        check(prefs.colors == original, "choosing pine for all matches the initial palette")
+        prefs.set(0x486996, for: .today)
+        prefs.set(WidgetColors.parse("#fEf4BB"), for: .month)
+        prefs.set(0x865879, for: .entry)
+        let saved = WidgetPreferences(defaults: defaults).colors
+        check(saved[.today] == 0x486996 && saved[.month] == 0xFEF4BB && saved[.entry] == 0x865879,
+              "three independent accents survive a relaunch")
+        check(WidgetColors.parse("12xy00") == nil && WidgetColors.parse("#ABC") == nil &&
+              saved.palette(for: .month, dark: false).numeral == 0, "reject invalid colors and use dark text on a pale circle")
+        prefs.set(nil, for: .month)
+        check(prefs.colors[.month] == WidgetColors.defaultAccent && prefs.colors[.today] == saved[.today] &&
+              prefs.colors[.entry] == saved[.entry], "restoring one accent leaves both others intact")
+        prefs.set(nil, for: nil)
+        check(WidgetPreferences(defaults: defaults).colors == original, "reset all restores the shared palette on relaunch")
+
+        let today = Day(year: 2026, month: 12, day: 21)
+        let past = today.adding(days: -1)
+        let anniversary = Day(year: 2025, month: 12, day: 21)
+        let written: Set<Day> = [past, today, anniversary, today.adding(days: 1)]
+        let metadata = WidgetSnapshot.make(today: today, written: written, colors: saved, entryEnabled: false) { _ in
+            check(false, "no diary read without an installed entry widget")
+            return nil
+        }
+        check(metadata.excerpt == nil && metadata.recorded == [past.iso, today.iso],
+              "only recorded dates through today in this month go to the calendar")
+        let quote = Note(paragraph: 1, text: "好安静。", date: today.iso, start: 2, end: 4)
+        let entry = Entry(date: anniversary.iso, body: "<p>第一段。</p><p>🌊<strong>海边</strong>。</p>", notes: [quote])
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = Store(root: root)
+        try! store.write(entry)
+        let snapshot = WidgetSnapshot.make(today: today, written: written, colors: saved,
+                                           entryStyle: .vertical, entryEnabled: true, read: store.read)
+        check(snapshot.excerpt == .init(date: anniversary.iso, text: "第一段。") && snapshot.entryStyle == .vertical,
+              "the anniversary uses the first paragraph regardless of the annotated passage")
+        let image = "<p><img src=\"2026-12-07/abc.jpg\"></p>"
+        check(WidgetSnapshot.Excerpt(entry: Entry(date: today.iso, body: image, notes: [quote])) == nil &&
+              WidgetSnapshot.Excerpt(entry: Entry(date: today.iso, body: image + "<p>🌊<b>海边</b>。</p>"))?.text == "🌊海边。",
+              "notes and image paths never substitute for a paragraph of prose")
+        check(WidgetSnapshot.excerptDay([past, today], today: today) == past &&
+              WidgetSnapshot.excerptDay([today], today: today) == today, "without an anniversary prefer the last finished page")
+        let file = root.appendingPathComponent("cache/timeline.json")
+        try! snapshot.write(to: file)
+        let cache = try! String(contentsOf: file, encoding: .utf8)
+        check(!cache.contains(quote.text) && !cache.contains("note") && !cache.contains("海边"),
+              "the cache contains no note data or annotated selection")
+        check(WidgetSnapshot.read(from: file) == snapshot, "the sandbox snapshot round-trips")
+        try! metadata.write(to: file)
+        check(WidgetSnapshot.read(from: file) == metadata, "removing the diary widget clears the cached quote")
+        let unreadable = WidgetSnapshot.make(today: today, written: written, colors: saved, entryEnabled: true) { _ in
+            throw CocoaError(.fileReadCorruptFile)
+        }
+        check(unreadable.excerpt == nil && unreadable.recorded == metadata.recorded && unreadable.colors == saved,
+              "an unreadable entry leaves date and color data available")
+        let routes: [WidgetRoute] = [.today, .month, .entry(past), .entry(nil)]
+        check(routes.allSatisfy { WidgetRoute(url: $0.url) == $0 } &&
+              WidgetRoute(url: URL(string: "mejournal://entry/2026-02-30")!) == nil, "widget links preserve only valid dates")
     }
 
     private static func updates() {
@@ -422,6 +511,8 @@ enum SelfTest {
         check(overlaps().isEmpty, "nothing on a blank page lies over anything else  \(overlaps())")
 
         // Writing, then emptying.
+        var updates: [Bool] = []
+        journal.onWidgetChange = { [weak journal] in updates.append(journal?.written.contains(today) == true) }
         type("写了一点")
         check((try? store.read(today))?.body == "<p>写了一点</p>", "words on the page reach the day's file")
         journal.page.layoutNow()
@@ -430,6 +521,13 @@ enum SelfTest {
         editor.delete(nil)
         journal.flush()
         check(store.days() == [december1st, yesterday], "a page emptied again takes its file with it")
+        journal.onWidgetChange = nil
+        check(updates == [true, false], "widgets are notified of a saved page and its removal")
+        check(journal.openWidget(.entry(yesterday)) && journal.day == yesterday &&
+              !journal.openWidget(.entry(missed)) && !journal.openWidget(.entry(today.adding(days: 1))) &&
+              journal.day == yesterday, "a diary link opens the shown page and ignores stale or future dates")
+        check(journal.openWidget(.month) && journal.isCalendarOpen && almanac.month == Month(today) &&
+              journal.openWidget(.today) && !journal.isCalendarOpen && journal.day == today, "month and today links open their destinations")
 
         // A past day with words on it is only for reading.
         journal.show(yesterday)
@@ -940,6 +1038,8 @@ enum SelfTest {
         first.text.setMarkedText("dang", selectedRange: NSRange(location: 4, length: 0), replacementRange: atCaret)
         check(first.text.hint.isHidden && first.frame.size == hintSize, "pinyin replaces the hint without shifting the first line")
         first.text.insertText("当天留给自己的话", replacementRange: atCaret)
+        check(!journal.openWidget(.entry(yesterday)) && journal.composing != nil && journal.day == today,
+              "a widget cannot interrupt an unfinished note")
         journal.page.layoutNow()
         let draftFrame = first.frame, draftBody = first.text.frame
         let commandReturn = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command,
