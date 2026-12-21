@@ -85,7 +85,7 @@ struct IconAppearance: Equatable {
 
 extension AppIcon {
     func image(in appearance: IconAppearance = IconAppearance()) -> NSImage? {
-        if self == .mark {
+        if self == .primary {
             let icon = NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
             return appearance.resolve(icon) ?? icon
         }

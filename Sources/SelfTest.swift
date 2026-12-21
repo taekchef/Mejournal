@@ -187,18 +187,22 @@ enum SelfTest {
         picker.populate(pane)
         let choices = pane.subviews.compactMap { $0 as? NSButton }
         func checked() -> [String] { choices.filter { $0.state == .on }.map(\.title) }
-        check(choices.map(\.title) == AppIcon.allCases.map(\.title) && checked() == [AppIcon.mark.title],
+        check(Bundle.main.object(forInfoDictionaryKey: "CFBundleIconName") as? String == AppIcon.primary.rawValue
+              && NSApp.dockTile.contentView == nil, "the Dock owns the primary icon at launch")
+        check(choices.map(\.title) == AppIcon.allCases.map(\.title) && checked() == [AppIcon.primary.title],
               "the icon picker starts with just the default selected")
         let images = choices.compactMap { $0.image?.tiffRepresentation }
         check(Set(images).count == AppIcon.allCases.count, "all six system icons have distinct artwork")
-        choices.first { $0.title == AppIcon.me.title }?.performClick(nil)
+        let alternate: AppIcon = AppIcon.primary == .me ? .mark : .me
+        choices.first { $0.title == alternate.title }?.performClick(nil)
         let reopened = IconPicker(defaults: defaults)
         reopened.restore()
-        check(checked() == [AppIcon.me.title] && reopened.selected == .me,
+        check(checked() == [alternate.title] && reopened.selected == alternate,
               "the selected icon is checked and restored on launch")
-        choices.first { $0.title == AppIcon.mark.title }?.performClick(nil)
-        check(checked() == [AppIcon.mark.title] && (defaults.persistentDomain(forName: suite) ?? [:]).isEmpty,
+        choices.first { $0.title == AppIcon.primary.title }?.performClick(nil)
+        check(checked() == [AppIcon.primary.title] && (defaults.persistentDomain(forName: suite) ?? [:]).isEmpty,
               "choosing the default clears the saved override")
+        check(NSApp.dockTile.contentView == nil, "reselecting the primary artwork returns rendering to the Dock")
     }
 
     private static func dates() {

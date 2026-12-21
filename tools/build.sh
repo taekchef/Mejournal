@@ -1,8 +1,14 @@
 #!/bin/bash
 # Builds Mejournal.app from source: compiles, draws the icon, writes the bundle, signs it.
-# usage: tools/build.sh
+# usage: tools/build.sh [mark|signature|Me|Mejournal|M|mj]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+
+primary=${1:-mark}
+case "$primary" in
+  mark|signature|Me|Mejournal|M|mj) ;;
+  *) echo "Unknown app icon: $primary" >&2; exit 1 ;;
+esac
 
 app=build/Mejournal.app
 rm -rf "$app" build/icons
@@ -21,10 +27,6 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<string>Mejournal</string>
 	<key>CFBundleExecutable</key>
 	<string>Mejournal</string>
-	<key>CFBundleIconFile</key>
-	<string>mark</string>
-	<key>CFBundleIconName</key>
-	<string>mark</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.changfenhuang.mejournal</string>
 	<key>CFBundleURLTypes</key>
@@ -60,7 +62,7 @@ PLIST
 
 cp -R Resources/*.lproj "$app/Contents/Resources/"
 cp docs/brand/wordmark.svg "$app/Contents/Resources/"
-bash tools/build-icons.sh
+bash tools/build-icons.sh "$primary"
 
 widget="$app/Contents/PlugIns/MejournalWidgets.appex"
 mkdir -p "$widget/Contents/MacOS" "$widget/Contents/Resources"

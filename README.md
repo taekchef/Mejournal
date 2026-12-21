@@ -116,6 +116,8 @@ build/Mejournal.app/Contents/MacOS/Mejournal --selftest
 
 `tools/snap-all.sh` 离屏渲染出每个界面的图，`tools/measure.py` 量启动时间和内存，都不需要打开窗口。
 
+默认构建使用「飞页」作为应用主图标。要在程序坞里对比同一图案的两种渲染效果，可运行 `tools/build.sh signature`，让系统直接绘制「飞页与字标」。也可选 `mark`、`Me`、`Mejournal`、`M` 或 `mj`。每次构建只有一款主图标。在应用内点选其他款式会临时替换程序坞中的图像，选回主图标后由系统恢复分层显示。
+
 官网由 GitHub Pages 从 `docs/` 发布。应用译文在 `Resources/<语言>.lproj/Localizable.strings`，官网译文在 `docs/languages.js`，安装指引在 `tools/guides/<语言>.strings`。
 
 应用编译后，运行 `tools/site-shots.sh` 为所有语言生成官网的浅色、深色和窄窗口截图。也可以用 `tools/site-shots.sh en ja` 只更新英语和日语。截图使用 `tools/samples.json` 中的示例日记，在临时目录独立运行。

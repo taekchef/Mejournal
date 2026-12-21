@@ -3,6 +3,12 @@ import AppKit
 enum AppIcon: String, CaseIterable {
     case mark, signature, me = "Me", wordmark = "Mejournal", initial = "M", initials = "mj"
 
+    /// Leaving the bundle's own icon alone lets the Dock draw its layers.
+    static let primary: AppIcon = {
+        let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleIconName") as? String
+        return name.flatMap(AppIcon.init(rawValue:)) ?? .mark
+    }()
+
     var title: String {
         switch self {
         case .mark: return tr("mark")
@@ -20,7 +26,7 @@ final class IconPicker: NSObject {
     private var artwork: [AppIcon: NSImage] = [:]
     private var appearance: IconAppearance?
     private var buttons: [AppIconButton] = []
-    private(set) var selected: AppIcon = .mark
+    private(set) var selected: AppIcon = .primary
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -49,22 +55,22 @@ final class IconPicker: NSObject {
     }
 
     func restore() {
-        if let name = defaults.string(forKey: key), let icon = AppIcon(rawValue: name), icon != .mark {
+        if let name = defaults.string(forKey: key), let icon = AppIcon(rawValue: name), icon != .primary {
             selected = icon
             refreshAppearance()
         }
     }
 
     @objc private func refreshAppearance() {
-        guard selected != .mark || !buttons.isEmpty else { return }
+        guard selected != .primary || !buttons.isEmpty else { return }
         let current = IconAppearance()
         guard appearance != current else { return }
         appearance = current
         artwork.removeAll()
-        if selected != .mark {
+        if selected != .primary {
             let image = image(for: selected)
             applyDockImage(image)
-            if image == nil { selected = .mark }
+            if image == nil { selected = .primary }
         }
         refreshButtons()
     }
@@ -85,14 +91,14 @@ final class IconPicker: NSObject {
     private func refreshButtons() {
         for button in buttons {
             button.image = image(for: button.icon)
-            button.isEnabled = button.image != nil || button.icon == .mark
+            button.isEnabled = button.image != nil || button.icon == .primary
             button.state = button.icon == selected ? .on : .off
         }
     }
 
     @objc private func choose(_ button: AppIconButton) {
         selected = button.icon
-        if selected == .mark {
+        if selected == .primary {
             defaults.removeObject(forKey: key)
             applyDockImage(nil)
         } else {
