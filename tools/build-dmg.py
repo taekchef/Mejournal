@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Package the existing release build. Only the DMG packaging step uses dmgbuild."""
 
+import plistlib
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
@@ -12,6 +13,7 @@ build = root / "build"
 app = build / "Mejournal.app"
 run(["codesign", "--verify", "--deep", "--strict", app], check=True)
 
+primary = plistlib.loads((app / "Contents/Info.plist").read_bytes())["CFBundleIconName"]
 run(["xcrun", "swiftc", root / "tools/dmg-guide.swift", "-o", build / "dmg-guide"], check=True)
 for folder in sorted((app / "Contents/Resources").glob("*.lproj")):
     strings = root / "tools/guides" / (folder.stem + ".strings")
@@ -26,7 +28,7 @@ for folder in sorted((app / "Contents/Resources").glob("*.lproj")):
         build_dmg(str(image), "Mejournal", settings={
             "files": [str(app)],
             "symlinks": {"Applications": "/Applications"},
-            "icon": str(app / "Contents/Resources/mark.icns"),
+            "icon": str(app / "Contents/Resources" / f"{primary}.icns"),
             "background": str(guide),
             "window_rect": ((195, 124), (600, 378)),
             "icon_locations": {"Mejournal.app": (180, 74), "Applications": (420, 74)},

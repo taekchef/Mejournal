@@ -178,11 +178,9 @@ enum SelfTest {
 
     private static func appIcons() {
         print("app icons")
-        let suite = "mejournal-selftest-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let picker = IconPicker(defaults: defaults)
-        picker.restore()
+        let picker = IconPicker()
+        var requests: [AppIcon] = []
+        picker.request = { requests.append($0) }
         let pane = NSView(frame: NSRect(x: 0, y: 0, width: 442, height: 278))
         picker.populate(pane)
         let choices = pane.subviews.compactMap { $0 as? NSButton }
@@ -195,14 +193,15 @@ enum SelfTest {
         check(Set(images).count == AppIcon.allCases.count, "all six system icons have distinct artwork")
         let alternate: AppIcon = AppIcon.primary == .me ? .mark : .me
         choices.first { $0.title == alternate.title }?.performClick(nil)
-        let reopened = IconPicker(defaults: defaults)
-        reopened.restore()
-        check(checked() == [alternate.title] && reopened.selected == alternate,
-              "the selected icon is checked and restored on launch")
+        check(requests == [alternate] && checked() == [AppIcon.primary.title],
+              "choosing an alternate requests a restart without changing the current icon")
         choices.first { $0.title == AppIcon.primary.title }?.performClick(nil)
-        check(checked() == [AppIcon.primary.title] && (defaults.persistentDomain(forName: suite) ?? [:]).isEmpty,
-              "choosing the default clears the saved override")
-        check(NSApp.dockTile.contentView == nil, "reselecting the primary artwork returns rendering to the Dock")
+        check(requests == [alternate] && NSApp.dockTile.contentView == nil, "the current icon needs no restart or override")
+        picker.preparing = true
+        check(choices.allSatisfy { !$0.isEnabled }, "a second switch cannot start while preparing")
+        picker.preparing = false
+        check(choices.allSatisfy { $0.isEnabled }, "the picker is restored after a cancelled switch")
+
     }
 
     private static func dates() {

@@ -125,7 +125,12 @@
 
 "mark" = "Página (padrão)";
 "signature" = "Página e nome";
-"dockInfo" = "O ícone muda no Dock enquanto o app está aberto. O Finder não muda.";
+"dockInfo" = "Reinicie o Mejournal para ver o novo ícone no Dock e no Finder.";
+"iconConfirm" = "Mudar para “%@”?";
+"iconRestart" = "Reiniciar o Mejournal";
+"iconPreparing" = "Preparando o ícone…";
+"iconFailed" = "Não foi possível mudar o ícone";
+"iconRetry" = "O ícone não mudou. Tente novamente mais tarde.";
 "demoTitle" = "Início da semana";
 "demoText" = "A semana poderia começar no domingo?";
 

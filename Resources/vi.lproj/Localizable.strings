@@ -125,7 +125,12 @@
 
 "mark" = "Trang (mặc định)";
 "signature" = "Trang và tên";
-"dockInfo" = "Biểu tượng thay đổi trên Dock khi ứng dụng mở. Finder giữ nguyên.";
+"dockInfo" = "Khởi động lại Mejournal để hiện biểu tượng mới trong Dock và Finder.";
+"iconConfirm" = "Đổi sang “%@”?";
+"iconRestart" = "Khởi động lại Mejournal";
+"iconPreparing" = "Đang chuẩn bị biểu tượng…";
+"iconFailed" = "Chưa thể đổi biểu tượng";
+"iconRetry" = "Biểu tượng chưa thay đổi. Vui lòng thử lại sau.";
 "demoTitle" = "Ngày đầu tuần";
 "demoText" = "Có thể bắt đầu tuần vào Chủ Nhật không?";
 

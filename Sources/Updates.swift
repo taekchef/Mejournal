@@ -26,6 +26,7 @@ final class Updates: NSObject, NSMenuItemValidation {
     weak var feedback: SettingsWindow?
     private var checking = false
     private var downloading = false
+    private var switchingIcon = false
     private(set) var restarting = false
     private var available: UpdateManifest?
     private var staged: StagedUpdate?
@@ -45,7 +46,7 @@ final class Updates: NSObject, NSMenuItemValidation {
     }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        !restarting && !downloading && (menuItem === automaticItem || !checking)
+        !restarting && !switchingIcon && !downloading && (menuItem === automaticItem || !checking)
     }
 
     func start(_ journal: Journal) {
@@ -66,7 +67,7 @@ final class Updates: NSObject, NSMenuItemValidation {
 
     private func schedule(launching: Bool = false) {
         timer?.invalidate()
-        guard automatic, !checking, !downloading, !restarting, staged == nil else { return }
+        guard automatic, !checking, !downloading, !switchingIcon, !restarting, staged == nil else { return }
         let delay = UpdateSchedule.delay(since: defaults.object(forKey: checkedKey) as? Date,
                                          failed: defaults.bool(forKey: failedKey), launching: launching)
         timer = Timer.scheduledTimer(withTimeInterval: delay, repeats: false) { [weak self] timer in
@@ -94,7 +95,7 @@ final class Updates: NSObject, NSMenuItemValidation {
     @objc private func checkNow() { check(manual: true) }
 
     private func check(manual: Bool) {
-        guard (manual || automatic), !checking, !restarting else { return }
+        guard (manual || automatic), !checking, !switchingIcon, !restarting else { return }
         if downloading || staged != nil {
             if manual { install() }
             return
@@ -110,7 +111,7 @@ final class Updates: NSObject, NSMenuItemValidation {
             }
             do {
                 let result = try await UpdateManifest.latest()
-                guard automatic || manual, !downloading, staged == nil else { return }
+                guard automatic || manual, !switchingIcon, !downloading, staged == nil else { return }
                 defaults.set(Date(), forKey: checkedKey)
                 defaults.removeObject(forKey: failedKey)
                 available = result.isNewer(than: version, build: build) ? result : nil
@@ -163,7 +164,7 @@ final class Updates: NSObject, NSMenuItemValidation {
     }
 
     private func install() {
-        guard let update = available, let journal, !downloading, !restarting else { return }
+        guard let update = available, let journal, !downloading, !switchingIcon, !restarting else { return }
         if let reason = restartBlocker() {
             message(tr("paused"), reason)
             return
@@ -184,21 +185,82 @@ final class Updates: NSObject, NSMenuItemValidation {
                 guard let ready = staged else { return }
                 // Writing may have resumed while the download was in progress.
                 guard NSApp.isActive, journal.editRevision == revision, restartBlocker() == nil else { return }
-                restarting = true
-                let visible = NSApp.windows.filter { $0.isVisible && $0.canBecomeKey }
-                visible.forEach { $0.orderOut(nil) }
-                do {
-                    try await ready.install()
-                } catch {
-                    restarting = false
-                    visible.reversed().forEach { $0.orderFront(nil) }
-                    throw error
-                }
-                restarting = false
-                NSApp.terminate(nil)
+                try await restart(using: ready)
             } catch {
                 staged = nil
                 showError(error)
+            }
+        }
+    }
+
+
+    private func restart(using ready: StagedUpdate) async throws {
+        restarting = true
+        let visible = NSApp.windows.filter { $0.isVisible && $0.canBecomeKey }
+        visible.forEach { $0.orderOut(nil) }
+        do {
+            try await ready.install()
+        } catch {
+            restarting = false
+            visible.reversed().forEach { $0.orderFront(nil) }
+            throw error
+        }
+        restarting = false
+        NSApp.terminate(nil)
+    }
+
+    static func iconPrompt(for icon: AppIcon) -> NSAlert {
+        let alert = NSAlert()
+        alert.messageText = tr("iconConfirm", icon.title)
+        alert.informativeText = tr("dockInfo")
+        alert.icon = icon.preview
+        alert.addButton(withTitle: tr("iconRestart"))
+        alert.addButton(withTitle: tr("cancel")).keyEquivalent = "\u{1b}"
+        return alert
+    }
+
+    func changeIcon(to icon: AppIcon, picker: IconPicker) {
+        guard icon != .primary, !switchingIcon, !restarting, let journal else { return }
+        guard !downloading else { message(tr("iconFailed"), tr("downloading")); return }
+        if let reason = restartBlocker() {
+            message(tr("iconFailed"), reason)
+            return
+        }
+        switchingIcon = true
+        guard Self.iconPrompt(for: icon).runModal() == .alertFirstButtonReturn else {
+            switchingIcon = false
+            schedule()
+            return
+        }
+        picker.preparing = true
+        let revision = journal.editRevision
+        Task {
+            defer {
+                switchingIcon = false
+                picker.preparing = false
+                schedule()
+            }
+            do {
+                guard let encoded = Bundle.main.infoDictionary?["MejournalIconKey"] as? String,
+                      let key = Data(base64Encoded: encoded) else { throw UpdateError.invalid }
+                let ready = try await StagedUpdate.changingIcon(to: icon, installed: Bundle.main.bundleURL, currentKey: key)
+                // Loading an archive must never interrupt a new edit or a draft.
+                guard NSApp.isActive, journal.editRevision == revision else {
+                    message(tr("iconFailed"), tr("iconRetry"))
+                    return
+                }
+                if let reason = restartBlocker() {
+                    message(tr("iconFailed"), reason)
+                    return
+                }
+                try await restart(using: ready)
+            } catch {
+                switch error {
+                case UpdateError.location, UpdateError.recovery(_), UpdateError.offline:
+                    message(tr("iconFailed"), error.localizedDescription)
+                default:
+                    message(tr("iconFailed"), tr("iconRetry"))
+                }
             }
         }
     }

@@ -125,7 +125,12 @@
 
 "mark" = "Kartka";
 "signature" = "Kartka i nazwa";
-"dockInfo" = "Ikona w Docku zmienia się po otwarciu aplikacji. W Finderze jest bez zmian.";
+"dockInfo" = "Uruchom ponownie Mejournal, aby zobaczyć nową ikonę w Docku i Finderze.";
+"iconConfirm" = "Zmienić ikonę na „%@”?";
+"iconRestart" = "Uruchom ponownie Mejournal";
+"iconPreparing" = "Przygotowywanie ikony…";
+"iconFailed" = "Nie udało się zmienić ikony";
+"iconRetry" = "Ikona nie została zmieniona. Spróbuj ponownie później.";
 "demoTitle" = "Początek tygodnia";
 "demoText" = "Czy tydzień może zaczynać się w niedzielę?";
 

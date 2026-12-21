@@ -125,7 +125,12 @@
 
 "mark" = "Blad (standaard)";
 "signature" = "Blad en naam";
-"dockInfo" = "Het symbool verandert in het Dock als de app open is. Finder blijft gelijk.";
+"dockInfo" = "Start Mejournal opnieuw om het nieuwe symbool te zien in het Dock en de Finder.";
+"iconConfirm" = "Overschakelen naar ‘%@’?";
+"iconRestart" = "Herstart Mejournal";
+"iconPreparing" = "Symbool voorbereiden…";
+"iconFailed" = "Kan het symbool niet wijzigen";
+"iconRetry" = "Je symbool is niet gewijzigd. Probeer het later opnieuw.";
 "demoTitle" = "Begin van de week";
 "demoText" = "Kan de week op zondag beginnen?";
 

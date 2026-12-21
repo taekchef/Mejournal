@@ -125,7 +125,12 @@
 
 "mark" = "Sayfa";
 "signature" = "Sayfa ve ad";
-"dockInfo" = "Uygulama açıkken Dock simgesi değişir. Finder aynı kalır.";
+"dockInfo" = "Yeni simgeyi Dock ve Finder’da görmek için Mejournal’ı yeniden başlat.";
+"iconConfirm" = "“%@” seçilsin mi?";
+"iconRestart" = "Mejournal’ı Yeniden Başlat";
+"iconPreparing" = "Simge hazırlanıyor…";
+"iconFailed" = "Simge değiştirilemedi";
+"iconRetry" = "Simgen değişmedi. Daha sonra tekrar dene.";
 "demoTitle" = "Hafta başlangıcı";
 "demoText" = "Hafta pazar günü başlayabilir mi?";
 

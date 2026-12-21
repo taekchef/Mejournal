@@ -125,7 +125,12 @@
 
 "mark" = "飛ぶページ";
 "signature" = "ページとロゴタイプ";
-"dockInfo" = "選んだアイコンは起動中の Dock に表示されます。Finder は変わりません。";
+"dockInfo" = "Mejournal を再起動すると、Dock と Finder に新しいアイコンが表示されます。";
+"iconConfirm" = "「%@」に変更しますか？";
+"iconRestart" = "Mejournal を再起動";
+"iconPreparing" = "アイコンを準備中…";
+"iconFailed" = "アイコンを変更できません";
+"iconRetry" = "アイコンは変更されていません。後でもう一度お試しください。";
 "demoTitle" = "週の始まり";
 "demoText" = "週を日曜日から始められるとうれしいです。";
 

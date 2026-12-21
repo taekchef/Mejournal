@@ -125,7 +125,12 @@
 
 "mark" = "飞页（默认）";
 "signature" = "飞页与字标";
-"dockInfo" = "打开 Mejournal 时，程序坞会显示所选图标。访达保持不变。";
+"dockInfo" = "重启 Mejournal 后，程序坞和访达都会显示新图标。";
+"iconConfirm" = "换成「%@」吗？";
+"iconRestart" = "重启 Mejournal";
+"iconPreparing" = "正在准备新图标…";
+"iconFailed" = "暂时无法切换图标";
+"iconRetry" = "当前图标未变，请稍后重试。";
 "demoTitle" = "日历起始日";
 "demoText" = "希望日历可以从周日开始。";
 

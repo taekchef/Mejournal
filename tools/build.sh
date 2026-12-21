@@ -47,9 +47,9 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.3</string>
+	<string>1.2.4</string>
 	<key>CFBundleVersion</key>
-	<string>19</string>
+	<string>20</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.lifestyle</string>
 	<key>LSMinimumSystemVersion</key>
@@ -62,7 +62,7 @@ PLIST
 
 cp -R Resources/*.lproj "$app/Contents/Resources/"
 cp docs/brand/wordmark.svg "$app/Contents/Resources/"
-bash tools/build-icons.sh "$primary"
+bash tools/build-icons.sh
 
 widget="$app/Contents/PlugIns/MejournalWidgets.appex"
 mkdir -p "$widget/Contents/MacOS" "$widget/Contents/Resources"
@@ -79,6 +79,7 @@ cp -R Resources/*.lproj "$widget/Contents/Resources/"
 cp docs/brand/mark.svg "$widget/Contents/Resources/"
 codesign --force --sign - --timestamp=none --entitlements Widgets/Widgets.entitlements "$widget"
 
+swift tools/package-icons.swift "$primary"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --deep --strict "$app"
 echo "built $app"

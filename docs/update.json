@@ -1,16 +1,16 @@
 {
-  "build" : 19,
+  "build" : 20,
   "notes" : {
     "de" : [
       {
         "items" : [
-          "Bei heller Tönung ähneln die fünf weiteren Dock-Symbole dem Standardsymbol „Blatt“ jetzt stärker in Farbe, Transparenz und Glanz an den Rändern."
+          "Mejournal fragt vor dem Neustart zum Symbolwechsel nach. Das neue Symbol erscheint auch im Finder."
         ],
         "title" : "Verbesserungen"
       },
       {
         "items" : [
-          "Nach mehrmaligem Wechsel konnte das Dock-Symbol blass und die Schrift schwer lesbar werden. Das wurde behoben."
+          "Unscharfe Kanten und blasse Schrift bei alternativen Dock-Symbolen sind behoben. macOS zeichnet alle sechs Symbole."
         ],
         "title" : "Fehlerbehebungen"
       }
@@ -18,13 +18,13 @@
     "en" : [
       {
         "items" : [
-          "With light tinting, the five alternate Dock icons now more closely match the default Page icon’s color, translucency, and edge highlights."
+          "Mejournal now asks before restarting to apply your new icon. Finder shows it too."
         ],
         "title" : "Improvements"
       },
       {
         "items" : [
-          "Fixed a washed-out Dock icon and hard-to-read lettering after switching icons several times."
+          "Fixed soft edges and faint lettering on alternate Dock icons. macOS now draws all six designs."
         ],
         "title" : "Fixes"
       }
@@ -32,13 +32,13 @@
     "es" : [
       {
         "items" : [
-          "Con el tinte claro, los otros cinco iconos del Dock se parecen más al predeterminado en el color de fondo, la transparencia y los reflejos de los bordes."
+          "Mejournal pide confirmación antes de reiniciarse para cambiar el icono. También cambia en el Finder."
         ],
         "title" : "Mejoras"
       },
       {
         "items" : [
-          "Se corrigió un problema que dejaba el icono del Dock descolorido y las letras poco legibles tras cambiar de icono varias veces."
+          "Corregimos los bordes borrosos y las letras tenues en el Dock. macOS dibuja los seis iconos."
         ],
         "title" : "Correcciones"
       }
@@ -46,13 +46,13 @@
     "fr" : [
       {
         "items" : [
-          "Avec une teinte claire, la couleur de fond, la transparence et les reflets des cinq autres icônes du Dock se rapprochent de ceux de l’icône par défaut."
+          "Mejournal demande confirmation avant de redémarrer pour changer l’icône. Le Finder affiche aussi la nouvelle icône."
         ],
         "title" : "Améliorations"
       },
       {
         "items" : [
-          "Après plusieurs changements d’icône, celle du Dock pouvait pâlir et le texte devenir difficile à lire. Ce problème est corrigé."
+          "Les contours flous et le texte pâle dans le Dock ont été corrigés. macOS dessine les six icônes."
         ],
         "title" : "Correctifs"
       }
@@ -60,13 +60,13 @@
     "id" : [
       {
         "items" : [
-          "Dalam mode rona terang, warna latar, transparansi, dan kilau tepi kelima ikon Dock lainnya kini lebih menyerupai ikon bawaan."
+          "Mejournal meminta konfirmasi sebelum memulai ulang untuk mengganti ikon. Ikon di Finder juga berubah."
         ],
         "title" : "Peningkatan"
       },
       {
         "items" : [
-          "Memperbaiki masalah yang membuat ikon Dock tampak pudar dan huruf sulit dibaca setelah beberapa kali berganti ikon."
+          "Tepi buram dan tulisan pudar pada ikon Dock telah diperbaiki. Kini macOS menggambar keenam ikon."
         ],
         "title" : "Perbaikan"
       }
@@ -74,13 +74,13 @@
     "it" : [
       {
         "items" : [
-          "Con la tinta chiara, le altre cinque icone del Dock sono più simili a quella predefinita per colore di fondo, trasparenza e riflessi sui bordi."
+          "Mejournal chiede conferma prima di riavviarsi per cambiare icona. La nuova icona appare anche nel Finder."
         ],
         "title" : "Miglioramenti"
       },
       {
         "items" : [
-          "Risolto un problema che sbiadiva l’icona del Dock e rendeva il testo poco leggibile dopo vari cambi di icona."
+          "Corretti i bordi sfocati e le lettere sbiadite delle icone nel Dock. Ora macOS disegna tutte e sei le icone."
         ],
         "title" : "Correzioni"
       }
@@ -88,13 +88,13 @@
     "ja" : [
       {
         "items" : [
-          "ライトの色合いを適用したとき、ほかの5種類のDockアイコンの地色や透明感、縁の光沢を標準の「飛ぶページ」に近づけました。"
+          "アイコンを変更する前に再起動の確認が表示されます。Finder にも反映されます。"
         ],
         "title" : "改善"
       },
       {
         "items" : [
-          "アイコンを何度か切り替えると、Dockアイコンが白っぽくなり文字が読みにくくなる問題を修正しました。"
+          "Dock でアイコンの輪郭や文字がぼやける問題を修正しました。全6種類を macOS が描画します。"
         ],
         "title" : "修正"
       }
@@ -102,13 +102,13 @@
     "ko" : [
       {
         "items" : [
-          "밝은 색조 모드에서 다른 다섯 가지 Dock 아이콘의 바탕색과 투명도, 가장자리 빛이 기본 ‘넘기는 페이지’ 아이콘과 더 비슷해졌습니다."
+          "아이콘 변경 시 앱을 다시 시작할지 묻습니다. Finder에도 새 아이콘이 표시됩니다."
         ],
         "title" : "개선 사항"
       },
       {
         "items" : [
-          "아이콘을 여러 번 바꾸면 Dock 아이콘이 하얗게 떠서 글자가 잘 보이지 않던 문제를 수정했습니다."
+          "Dock에서 아이콘 테두리와 글자가 흐릿해지는 문제를 수정했습니다. 여섯 가지 모두 macOS가 그립니다."
         ],
         "title" : "오류 수정"
       }
@@ -116,13 +116,13 @@
     "nl" : [
       {
         "items" : [
-          "Bij een lichte tint lijken de achtergrondkleur, doorschijnendheid en glans langs de randen van de vijf andere Dock-symbolen nu meer op die van het standaardsymbool."
+          "Mejournal vraagt om bevestiging voordat de app opnieuw start. Het nieuwe symbool verschijnt ook in de Finder."
         ],
         "title" : "Verbeteringen"
       },
       {
         "items" : [
-          "Na een paar keer wisselen kon het Dock-symbool flets worden en de tekst moeilijk leesbaar. Dit is verholpen."
+          "Vage randen en fletse letters in het Dock zijn verholpen. macOS tekent nu alle zes symbolen."
         ],
         "title" : "Oplossingen"
       }
@@ -130,13 +130,13 @@
     "pl" : [
       {
         "items" : [
-          "Przy jasnym zabarwieniu kolor tła, przezroczystość i połysk krawędzi pozostałych pięciu ikon w Docku są teraz bliższe ikonie domyślnej."
+          "Mejournal prosi o potwierdzenie ponownego uruchomienia przy zmianie ikony. Nowa ikona pojawia się też w Finderze."
         ],
         "title" : "Ulepszenia"
       },
       {
         "items" : [
-          "Usunięto błąd, przez który po kilkukrotnej zmianie ikony w Docku jej kolory blakły, a napis stawał się nieczytelny."
+          "Poprawiono rozmyte krawędzie i blade litery w Docku. Wszystkie sześć ikon rysuje teraz macOS."
         ],
         "title" : "Poprawki"
       }
@@ -144,13 +144,13 @@
     "pt-BR" : [
       {
         "items" : [
-          "Com a tonalidade clara, os outros cinco ícones do Dock estão mais próximos do padrão na cor de fundo, na transparência e nos reflexos das bordas."
+          "O Mejournal pede confirmação antes de reiniciar para mudar o ícone. O Finder também mostra o novo ícone."
         ],
         "title" : "Melhorias"
       },
       {
         "items" : [
-          "Corrigido um problema que deixava o ícone do Dock esbranquiçado e as letras difíceis de ler após várias trocas de ícone."
+          "Corrigimos as bordas desfocadas e as letras apagadas no Dock. O macOS desenha os seis ícones."
         ],
         "title" : "Correções"
       }
@@ -158,13 +158,13 @@
     "ru" : [
       {
         "items" : [
-          "При светлой тонировке пять других значков в Dock теперь ближе к стандартному по цвету фона, прозрачности и бликам по краям."
+          "Mejournal запрашивает подтверждение перед перезапуском для смены значка. Значок меняется и в Finder."
         ],
         "title" : "Улучшения"
       },
       {
         "items" : [
-          "Исправлена ошибка, из-за которой после нескольких смен значка в Dock он становился бледным, а надпись было трудно прочитать."
+          "Исправлены размытые края и бледные буквы значков в Dock. Все шесть значков теперь рисует macOS."
         ],
         "title" : "Исправления"
       }
@@ -172,13 +172,13 @@
     "tr" : [
       {
         "items" : [
-          "Açık renk tonunda diğer beş Dock simgesinin arka plan rengi, saydamlığı ve kenar parıltısı artık varsayılan simgeye daha yakın."
+          "Mejournal, simgeyi değiştirmek için yeniden başlamadan önce onay ister. Yeni simge Finder’da da görünür."
         ],
         "title" : "İyileştirmeler"
       },
       {
         "items" : [
-          "Simge birkaç kez değiştirildiğinde Dock simgesinin soluk görünmesine ve yazının zor okunmasına yol açan sorun giderildi."
+          "Dock simgelerindeki bulanık kenarlar ve soluk harfler düzeltildi. Artık altı simgeyi de macOS çiziyor."
         ],
         "title" : "Düzeltmeler"
       }
@@ -186,13 +186,13 @@
     "vi" : [
       {
         "items" : [
-          "Khi dùng tông màu sáng, năm biểu tượng Dock còn lại có màu nền, độ trong và ánh sáng ở viền gần với biểu tượng mặc định hơn."
+          "Mejournal hỏi trước khi khởi động lại để đổi biểu tượng. Finder cũng hiện biểu tượng mới."
         ],
         "title" : "Cải tiến"
       },
       {
         "items" : [
-          "Đã sửa lỗi khiến biểu tượng Dock bị nhạt màu và chữ khó đọc sau khi đổi biểu tượng nhiều lần."
+          "Đã sửa đường viền mờ và chữ nhạt trên Dock. Giờ đây macOS vẽ cả sáu biểu tượng."
         ],
         "title" : "Sửa lỗi"
       }
@@ -200,13 +200,13 @@
     "zh-Hans" : [
       {
         "items" : [
-          "浅色着色模式下，另外五款程序坞图标的底色、透光和边缘高光更接近默认的「飞页」。"
+          "切换图标前会提示重启 Mejournal。新图标也会显示在访达中。"
         ],
         "title" : "改进"
       },
       {
         "items" : [
-          "修复连续切换应用图标后，程序坞图标发白、字标看不清的问题。"
+          "修复备用图标在程序坞里边缘发虚、字标不清的问题。六款图标现在都由系统绘制。"
         ],
         "title" : "修复"
       }
@@ -214,21 +214,21 @@
     "zh-Hant" : [
       {
         "items" : [
-          "使用淺色著色外觀時，其他五款 Dock 圖像的底色、透光感和邊緣光澤更接近預設的「飛頁」。"
+          "更換圖像前會提示重新開啟 Mejournal。Finder 也會顯示新圖像。"
         ],
         "title" : "改進"
       },
       {
         "items" : [
-          "修正連續切換 App 圖像後，Dock 圖像泛白、文字難以辨識的問題。"
+          "修正其他圖像在 Dock 裡邊緣模糊、文字不清的問題。六款圖像都由系統繪製。"
         ],
         "title" : "修正"
       }
     ]
   },
-  "notesSignature" : "TW0T9HDU9ezcnrZryphGAN4whHgbTP2CbMhuBuvQuJG9R05m67b/bfIUI3vgWs85phsn9XouJdWBIcqIuhR5Dw==",
-  "sha256" : "36438465b5cd27d0141cce657e36aa248ce4085d87a0b0a746ab52700f437706",
-  "signature" : "790OwxEPKU9yGeGfSfWgGep2cdSueeKLrSKj5p3cn4+pi+LcjNbv7wJP+yj6f+nLHyF2ZGz9AIhEEtY1ZNi6Cw==",
-  "size" : 10487185,
-  "version" : "1.2.3"
+  "notesSignature" : "j6L112m3YputNrWlKTjV4cfUINqJCJRnQyIiTkIu8QROT5A+itdvN0uo07vsGFfzdf+r57EPgJCwb5rySBj7DA==",
+  "sha256" : "ed91ec92d649009e74298fdbae1d8c7891f38c15473448aa4ebc8686a5d39dcb",
+  "signature" : "KWE4b0YXPgPqeg43EaGbJ9vV9arJHTkb7Vd08BiKom9Zp0asFG84FQaivuGqxcrDDC+dwEn8b8FqsFvles6JDw==",
+  "size" : 7856878,
+  "version" : "1.2.4"
 }

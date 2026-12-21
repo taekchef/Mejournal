@@ -9,6 +9,12 @@ enum AppIcon: String, CaseIterable {
         return name.flatMap(AppIcon.init(rawValue:)) ?? .mark
     }()
 
+    var preview: NSImage? {
+        guard let url = Bundle.main.url(forResource: rawValue, withExtension: "icns", subdirectory: "AppIcons")
+        else { return nil }
+        return NSImage(contentsOf: url)
+    }
+
     var title: String {
         switch self {
         case .mark: return tr("mark")
@@ -18,113 +24,42 @@ enum AppIcon: String, CaseIterable {
     }
 }
 
-/// The running app owns the Dock image. Leave Finder's copy of the signed bundle intact.
+/// The checkmark always describes the running bundle. Only a successful
+/// restart can select a different icon.
 final class IconPicker: NSObject {
-    private let defaults: UserDefaults
-    private let key = "MejournalAppIcon"
-    private var observation: NSKeyValueObservation?
-    private var artwork: [AppIcon: NSImage] = [:]
-    private var appearance: IconAppearance?
     private var buttons: [AppIconButton] = []
-    private(set) var selected: AppIcon = .primary
-
-    init(defaults: UserDefaults = .standard) {
-        self.defaults = defaults
-        super.init()
-        observation = NSApp.observe(\.effectiveAppearance) { [weak self] _, _ in
-            self?.refreshAppearance()
-        }
-        NotificationCenter.default.addObserver(self, selector: #selector(refreshAppearance),
-                                               name: NSApplication.didBecomeActiveNotification, object: NSApp)
-        NotificationCenter.default.addObserver(self, selector: #selector(refreshAppearance),
-                                               name: NSColor.systemColorsDidChangeNotification, object: nil)
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refreshAppearance),
-            name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
-        for key in IconAppearance.styleKeys {
-            UserDefaults.standard.addObserver(self, forKeyPath: key, options: [], context: nil)
-        }
-    }
-
-    deinit {
-        for key in IconAppearance.styleKeys { UserDefaults.standard.removeObserver(self, forKeyPath: key) }
-    }
-
-    override func observeValue(forKeyPath keyPath: String?, of object: Any?,
-                               change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
-        DispatchQueue.main.async { [weak self] in self?.refreshAppearance() }
-    }
-
-    func restore() {
-        if let name = defaults.string(forKey: key), let icon = AppIcon(rawValue: name), icon != .primary {
-            selected = icon
-            refreshAppearance()
-        }
-    }
-
-    @objc private func refreshAppearance() {
-        guard selected != .primary || !buttons.isEmpty else { return }
-        let current = IconAppearance()
-        guard appearance != current else { return }
-        appearance = current
-        artwork.removeAll()
-        if selected != .primary {
-            let image = image(for: selected)
-            applyDockImage(image)
-            if image == nil { selected = .primary }
-        }
-        refreshButtons()
-    }
-
-    /// Reusing an existing tile view washes out the next icon on a tinted
-    /// Dock. Recreate the view on both selection and appearance changes.
-    private func applyDockImage(_ image: NSImage?) {
-        NSApp.dockTile.contentView = nil
-        NSApp.applicationIconImage = image
-    }
-
-    private func image(for icon: AppIcon) -> NSImage? {
-        if let value = artwork[icon] { return value }
-        artwork[icon] = icon.image(in: appearance ?? IconAppearance())
-        return artwork[icon]
-    }
-
-    private func refreshButtons() {
-        for button in buttons {
-            button.image = image(for: button.icon)
-            button.isEnabled = button.image != nil || button.icon == .primary
-            button.state = button.icon == selected ? .on : .off
+    private let caption = NSTextField(wrappingLabelWithString: tr("dockInfo"))
+    var request: ((AppIcon) -> Void)?
+    var preparing = false {
+        didSet {
+            caption.stringValue = tr(preparing ? "iconPreparing" : "dockInfo")
+            for button in buttons { button.isEnabled = !preparing && button.image != nil }
         }
     }
 
     @objc private func choose(_ button: AppIconButton) {
-        selected = button.icon
-        if selected == .primary {
-            defaults.removeObject(forKey: key)
-            applyDockImage(nil)
-        } else {
-            defaults.set(selected.rawValue, forKey: key)
-            applyDockImage(button.image)
-        }
-        for choice in buttons { choice.state = choice.icon == selected ? .on : .off }
+        for choice in buttons { choice.state = choice.icon == .primary ? .on : .off }
+        guard !preparing, button.icon != .primary else { return }
+        request?(button.icon)
     }
 
     func populate(_ content: NSView) {
         for (index, icon) in AppIcon.allCases.enumerated() {
             let button = AppIconButton(icon)
             button.frame = NSRect(x: 26 + index % 3 * 132, y: 155 - index / 3 * 122, width: 126, height: 116)
+            button.image = icon.preview
+            button.isEnabled = button.image != nil
+            button.state = icon == .primary ? .on : .off
             button.target = self
             button.action = #selector(choose(_:))
             content.addSubview(button)
             buttons.append(button)
         }
-        let caption = NSTextField(wrappingLabelWithString: tr("dockInfo"))
         caption.font = .systemFont(ofSize: 12)
         caption.textColor = Theme.muted
         caption.alignment = .center
         caption.frame = NSRect(x: 16, y: 0, width: 410, height: 30)
         content.addSubview(caption)
-        if appearance == nil { refreshAppearance() }
-        else { refreshButtons() }
     }
 }
 

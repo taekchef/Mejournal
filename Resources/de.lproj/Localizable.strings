@@ -125,7 +125,12 @@
 
 "mark" = "Blatt (Standard)";
 "signature" = "Blatt und Name";
-"dockInfo" = "Das Symbol ändert sich bei geöffneter App im Dock. Der Finder bleibt gleich.";
+"dockInfo" = "Nach dem Neustart von Mejournal erscheint das neue Symbol im Dock und im Finder.";
+"iconConfirm" = "Zu „%@“ wechseln?";
+"iconRestart" = "Mejournal neu starten";
+"iconPreparing" = "Symbol wird vorbereitet…";
+"iconFailed" = "Symbolwechsel nicht möglich";
+"iconRetry" = "Das Symbol bleibt unverändert. Versuche es später erneut.";
 "demoTitle" = "Wochenbeginn";
 "demoText" = "Kann die Woche sonntags beginnen?";
 

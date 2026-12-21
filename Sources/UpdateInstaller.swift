@@ -1,7 +1,7 @@
 import AppKit
 
 /// Anonymous reads only. Only the signed version number determines the release URL.
-private final class UpdateNetwork: NSObject, URLSessionTaskDelegate {
+final class UpdateNetwork: NSObject, URLSessionTaskDelegate {
     static let session: URLSession = {
         let config = URLSessionConfiguration.ephemeral
         config.httpCookieStorage = nil
@@ -48,43 +48,78 @@ extension UpdateManifest {
 final class StagedUpdate {
     private let folder: URL
     private let installed: URL
-    private let candidate: URL
-    private let manifest: UpdateManifest
+    private let original: Data
+    private var candidate: URL
+    private var manifest: UpdateManifest?
     private var preserve = false
 
-    init(manifest: UpdateManifest, archive: URL, installed: URL) throws {
+    private init(installed: URL) throws {
         let files = FileManager.default
         guard installed.pathExtension == "app", !installed.pathComponents.contains("AppTranslocation"),
-              files.isWritableFile(atPath: installed.deletingLastPathComponent().path),
-              let folder = try? files.url(for: .itemReplacementDirectory, in: .userDomainMask,
+              files.isWritableFile(atPath: installed.deletingLastPathComponent().path) else { throw UpdateError.location }
+        original = try Self.info(installed)
+        guard let folder = try? files.url(for: .itemReplacementDirectory, in: .userDomainMask,
                                           appropriateFor: installed, create: true)
         else { throw UpdateError.location }
-
         self.installed = installed
-        self.manifest = manifest
         self.folder = folder
         candidate = folder.appendingPathComponent("Mejournal.app")
-        do {
-            let zip = folder.appendingPathComponent("Mejournal.zip")
-            try files.copyItem(at: archive, to: zip)
-            try manifest.verify(Data(contentsOf: zip, options: .mappedIfSafe))
-            try Self.run("/usr/bin/ditto", ["-x", "-k", zip.path, folder.path])
-            let info = try Self.info(candidate)
-            guard info.version == manifest.version, info.build == manifest.build else { throw UpdateError.invalid }
-            try Self.run("/usr/bin/codesign", ["--verify", "--deep", "--strict", candidate.path])
-            try files.removeItem(at: zip)
-        } catch {
-            try? files.removeItem(at: folder)
-            throw error
+    }
+
+    convenience init(manifest: UpdateManifest, archive: URL, installed: URL) throws {
+        try self.init(installed: installed)
+        self.manifest = manifest
+        let zip = folder.appendingPathComponent("Mejournal.zip")
+        try FileManager.default.copyItem(at: archive, to: zip)
+        try manifest.verify(Data(contentsOf: zip, options: .mappedIfSafe))
+        try Self.run("/usr/bin/ditto", ["-x", "-k", zip.path, folder.path])
+        let info = try Self.info(candidate)
+        let release = try UpdateManifest.appInfo(info)
+        guard release.version == manifest.version, release.build == manifest.build else { throw UpdateError.invalid }
+        try Self.validate(candidate)
+        // Keep the chosen design when installing a later release. Never carry
+        // any executable or signature from the previous build into a new one.
+        if let current = try? NativeIcons(app: installed, info: original), current.primary != .mark {
+            let icons = try NativeIcons(app: candidate, info: info)
+            if current.primary != icons.primary {
+                try select(current.primary, from: icons, pack: icons.embedded())
+            }
         }
+    }
+
+    static func changingIcon(to icon: AppIcon, installed: URL, currentKey: Data) async throws -> StagedUpdate {
+        let stage = try StagedUpdate(installed: installed)
+        let icons = try NativeIcons(app: installed, info: stage.original)
+        guard currentKey == icons.publicKey, icons.primary != icon else { throw UpdateError.invalid }
+        let pack = try await icons.load()
+        try stage.select(icon, from: icons, pack: pack)
+        return stage
+    }
+
+    private func select(_ icon: AppIcon, from icons: NativeIcons, pack: Data) throws {
+        let archive = folder.appendingPathComponent("Icons.tar.xz")
+        try pack.dropFirst(64).write(to: archive)
+        let path = icon.rawValue + "/Mejournal.app"
+        try Self.run("/usr/bin/tar", ["-xf", archive.path, "-C", folder.path, path])
+        let variant = folder.appendingPathComponent(path)
+        let selected = try NativeIcons(app: variant, info: Self.info(variant))
+        guard selected.primary == icon, selected.publicKey == icons.publicKey,
+              selected.version == icons.version, selected.build == icons.build else { throw UpdateError.invalid }
+        try Self.validate(variant)
+        try icons.cacheForNextLaunch(pack)
+        candidate = variant
     }
 
     deinit {
         if !preserve { try? FileManager.default.removeItem(at: folder) }
     }
 
-    private static func info(_ app: URL) throws -> (version: String, build: Int) {
-        try UpdateManifest.appInfo(Data(contentsOf: app.appendingPathComponent("Contents/Info.plist")))
+    private static func info(_ app: URL) throws -> Data {
+        try Data(contentsOf: app.appendingPathComponent("Contents/Info.plist"))
+    }
+
+    private static func validate(_ app: URL) throws {
+        try run("/usr/bin/codesign", ["--verify", "--deep", "--strict", app.path])
     }
 
     private static func run(_ tool: String, _ args: [String]) throws {
@@ -102,9 +137,12 @@ final class StagedUpdate {
 
     @MainActor
     func install() async throws {
-        // Another instance or a manual install may have updated the app during the download.
-        let current = try Self.info(installed)
-        guard manifest.isNewer(than: current.version, build: current.build) else { throw UpdateError.invalid }
+        // Refuse a stale request after another instance switched or updated.
+        guard try Self.info(installed) == original else { throw UpdateError.invalid }
+        if let manifest {
+            let current = try UpdateManifest.appInfo(original)
+            guard manifest.isNewer(than: current.version, build: current.build) else { throw UpdateError.invalid }
+        }
         guard swap() else { throw UpdateError.location }
         preserve = true
         do {

@@ -125,7 +125,12 @@
 
 "mark" = "Lembar awal";
 "signature" = "Lembar dan nama";
-"dockInfo" = "Ikon di Dock berubah saat app terbuka. Ikon di Finder tetap sama.";
+"dockInfo" = "Mulai ulang Mejournal untuk melihat ikon baru di Dock dan Finder.";
+"iconConfirm" = "Ganti ke “%@”?";
+"iconRestart" = "Mulai Ulang Mejournal";
+"iconPreparing" = "Menyiapkan ikon…";
+"iconFailed" = "Ikon belum bisa diganti";
+"iconRetry" = "Ikon tidak berubah. Coba lagi nanti.";
 "demoTitle" = "Awal pekan";
 "demoText" = "Bisakah pekan dimulai pada hari Minggu?";
 

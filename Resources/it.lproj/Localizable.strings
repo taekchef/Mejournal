@@ -125,7 +125,12 @@
 
 "mark" = "Pagina (default)";
 "signature" = "Pagina e nome";
-"dockInfo" = "L’icona cambia nel Dock mentre l’app è aperta. Il Finder resta invariato.";
+"dockInfo" = "Riavvia Mejournal per mostrare la nuova icona nel Dock e nel Finder.";
+"iconConfirm" = "Passare a «%@»?";
+"iconRestart" = "Riavvia Mejournal";
+"iconPreparing" = "Preparazione dell’icona…";
+"iconFailed" = "Impossibile cambiare icona";
+"iconRetry" = "L’icona è rimasta invariata. Riprova più tardi.";
 "demoTitle" = "Inizio settimana";
 "demoText" = "La settimana può iniziare di domenica?";
 

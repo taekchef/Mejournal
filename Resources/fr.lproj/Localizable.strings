@@ -125,7 +125,12 @@
 
 "mark" = "Page (défaut)";
 "signature" = "Page et signature";
-"dockInfo" = "L’icône change dans le Dock à l’ouverture, pas dans le Finder.";
+"dockInfo" = "Redémarrez Mejournal pour afficher la nouvelle icône dans le Dock et le Finder.";
+"iconConfirm" = "Passer à « %@ » ?";
+"iconRestart" = "Redémarrer Mejournal";
+"iconPreparing" = "Préparation de l’icône…";
+"iconFailed" = "Impossible de changer l’icône";
+"iconRetry" = "L’icône reste inchangée. Réessayez plus tard.";
 "demoTitle" = "Début de semaine";
 "demoText" = "Et si la semaine débutait le dimanche ?";
 

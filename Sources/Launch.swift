@@ -52,7 +52,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let journal = Journal(store: store, now: Date.init)
         self.journal = journal
         NSApp.mainMenu = MenuBar.build(for: journal, delegate: self)
-        if !measuring { icons.restore() }
+        icons.request = { [weak self] choice in
+            guard let self, !self.quitting else { return }
+            self.updates.changeIcon(to: choice, picker: self.icons)
+        }
         if !measuring { journal.window.setFrameAutosaveName("Page") }
         if !hadFrame, !measuring { journal.window.center() }
         journal.show(journal.today)
@@ -79,6 +82,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         updates.start(journal)
+        if environment["MEJOURNAL_DATA_DIR"] == nil {
+            DispatchQueue.main.async { [weak self] in self?.offerPreviousIcon() }
+        }
         // Alternate libraries and offscreen runs never export data to the desktop.
         if environment["MEJOURNAL_DATA_DIR"] == nil, let url = WidgetSnapshot.location {
             widgets = WidgetPublisher(journal: journal, preferences: widgetPreferences, location: url)
@@ -101,6 +107,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidBecomeActive(_ notification: Notification) {
         guard !quitting else { return }
         widgets?.refresh()
+        offerPreviousIcon()
+    }
+
+    // Older builds remembered a temporary Dock override. Let the user opt in
+    // once before changing the installed app and its Finder icon.
+    private func offerPreviousIcon() {
+        let key = "MejournalAppIcon"
+        guard journal != nil, NSApp.isActive, !quitting, !updates.restarting,
+              ProcessInfo.processInfo.environment["MEJOURNAL_DATA_DIR"] == nil,
+              ProcessInfo.processInfo.environment["MEJOURNAL_BACKGROUND"] == nil,
+              let name = UserDefaults.standard.string(forKey: key) else { return }
+        UserDefaults.standard.removeObject(forKey: key)
+        if AppIcon.primary == .mark, let icon = AppIcon(rawValue: name), icon != .mark {
+            updates.changeIcon(to: icon, picker: icons)
+        }
     }
 
     func application(_ application: NSApplication, open urls: [URL]) {

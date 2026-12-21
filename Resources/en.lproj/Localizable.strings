@@ -125,7 +125,12 @@
 
 "mark" = "Page (default)";
 "signature" = "Page and name";
-"dockInfo" = "Your choice appears in the Dock while Mejournal is open. Finder stays the same.";
+"dockInfo" = "Restart Mejournal to use the new icon in the Dock and Finder.";
+"iconConfirm" = "Switch to “%@”?";
+"iconRestart" = "Restart Mejournal";
+"iconPreparing" = "Preparing the new icon…";
+"iconFailed" = "Can’t change the icon yet";
+"iconRetry" = "Your icon hasn’t changed. Please try again later.";
 "demoTitle" = "Start of the week";
 "demoText" = "Could the calendar start on Sunday?";
 

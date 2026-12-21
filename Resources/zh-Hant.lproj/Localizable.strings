@@ -125,7 +125,12 @@
 
 "mark" = "飛頁（預設）";
 "signature" = "飛頁與字標";
-"dockInfo" = "開啟 Mejournal 時，Dock 會顯示所選圖像。Finder 保持不變。";
+"dockInfo" = "重新開啟 Mejournal 後，Dock 和 Finder 都會顯示新圖像。";
+"iconConfirm" = "要換成「%@」嗎？";
+"iconRestart" = "重新開啟 Mejournal";
+"iconPreparing" = "正在準備新圖像…";
+"iconFailed" = "暫時無法更換圖像";
+"iconRetry" = "目前的圖像未變更，請稍後再試。";
 "demoTitle" = "日曆起始日";
 "demoText" = "希望日曆可以從星期日開始。";
 

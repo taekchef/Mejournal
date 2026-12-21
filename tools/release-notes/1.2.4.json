@@ -1,0 +1,226 @@
+{
+  "zh-Hans": [
+    {
+      "title": "改进",
+      "items": [
+        "切换图标前会提示重启 Mejournal。新图标也会显示在访达中。"
+      ]
+    },
+    {
+      "title": "修复",
+      "items": [
+        "修复备用图标在程序坞里边缘发虚、字标不清的问题。六款图标现在都由系统绘制。"
+      ]
+    }
+  ],
+  "zh-Hant": [
+    {
+      "title": "改進",
+      "items": [
+        "更換圖像前會提示重新開啟 Mejournal。Finder 也會顯示新圖像。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "修正其他圖像在 Dock 裡邊緣模糊、文字不清的問題。六款圖像都由系統繪製。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Improvements",
+      "items": [
+        "Mejournal now asks before restarting to apply your new icon. Finder shows it too."
+      ]
+    },
+    {
+      "title": "Fixes",
+      "items": [
+        "Fixed soft edges and faint lettering on alternate Dock icons. macOS now draws all six designs."
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "title": "改善",
+      "items": [
+        "アイコンを変更する前に再起動の確認が表示されます。Finder にも反映されます。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "Dock でアイコンの輪郭や文字がぼやける問題を修正しました。全6種類を macOS が描画します。"
+      ]
+    }
+  ],
+  "ko": [
+    {
+      "title": "개선 사항",
+      "items": [
+        "아이콘 변경 시 앱을 다시 시작할지 묻습니다. Finder에도 새 아이콘이 표시됩니다."
+      ]
+    },
+    {
+      "title": "오류 수정",
+      "items": [
+        "Dock에서 아이콘 테두리와 글자가 흐릿해지는 문제를 수정했습니다. 여섯 가지 모두 macOS가 그립니다."
+      ]
+    }
+  ],
+  "de": [
+    {
+      "title": "Verbesserungen",
+      "items": [
+        "Mejournal fragt vor dem Neustart zum Symbolwechsel nach. Das neue Symbol erscheint auch im Finder."
+      ]
+    },
+    {
+      "title": "Fehlerbehebungen",
+      "items": [
+        "Unscharfe Kanten und blasse Schrift bei alternativen Dock-Symbolen sind behoben. macOS zeichnet alle sechs Symbole."
+      ]
+    }
+  ],
+  "es": [
+    {
+      "title": "Mejoras",
+      "items": [
+        "Mejournal pide confirmación antes de reiniciarse para cambiar el icono. También cambia en el Finder."
+      ]
+    },
+    {
+      "title": "Correcciones",
+      "items": [
+        "Corregimos los bordes borrosos y las letras tenues en el Dock. macOS dibuja los seis iconos."
+      ]
+    }
+  ],
+  "fr": [
+    {
+      "title": "Améliorations",
+      "items": [
+        "Mejournal demande confirmation avant de redémarrer pour changer l’icône. Le Finder affiche aussi la nouvelle icône."
+      ]
+    },
+    {
+      "title": "Correctifs",
+      "items": [
+        "Les contours flous et le texte pâle dans le Dock ont été corrigés. macOS dessine les six icônes."
+      ]
+    }
+  ],
+  "it": [
+    {
+      "title": "Miglioramenti",
+      "items": [
+        "Mejournal chiede conferma prima di riavviarsi per cambiare icona. La nuova icona appare anche nel Finder."
+      ]
+    },
+    {
+      "title": "Correzioni",
+      "items": [
+        "Corretti i bordi sfocati e le lettere sbiadite delle icone nel Dock. Ora macOS disegna tutte e sei le icone."
+      ]
+    }
+  ],
+  "nl": [
+    {
+      "title": "Verbeteringen",
+      "items": [
+        "Mejournal vraagt om bevestiging voordat de app opnieuw start. Het nieuwe symbool verschijnt ook in de Finder."
+      ]
+    },
+    {
+      "title": "Oplossingen",
+      "items": [
+        "Vage randen en fletse letters in het Dock zijn verholpen. macOS tekent nu alle zes symbolen."
+      ]
+    }
+  ],
+  "pt-BR": [
+    {
+      "title": "Melhorias",
+      "items": [
+        "O Mejournal pede confirmação antes de reiniciar para mudar o ícone. O Finder também mostra o novo ícone."
+      ]
+    },
+    {
+      "title": "Correções",
+      "items": [
+        "Corrigimos as bordas desfocadas e as letras apagadas no Dock. O macOS desenha os seis ícones."
+      ]
+    }
+  ],
+  "ru": [
+    {
+      "title": "Улучшения",
+      "items": [
+        "Mejournal запрашивает подтверждение перед перезапуском для смены значка. Значок меняется и в Finder."
+      ]
+    },
+    {
+      "title": "Исправления",
+      "items": [
+        "Исправлены размытые края и бледные буквы значков в Dock. Все шесть значков теперь рисует macOS."
+      ]
+    }
+  ],
+  "id": [
+    {
+      "title": "Peningkatan",
+      "items": [
+        "Mejournal meminta konfirmasi sebelum memulai ulang untuk mengganti ikon. Ikon di Finder juga berubah."
+      ]
+    },
+    {
+      "title": "Perbaikan",
+      "items": [
+        "Tepi buram dan tulisan pudar pada ikon Dock telah diperbaiki. Kini macOS menggambar keenam ikon."
+      ]
+    }
+  ],
+  "vi": [
+    {
+      "title": "Cải tiến",
+      "items": [
+        "Mejournal hỏi trước khi khởi động lại để đổi biểu tượng. Finder cũng hiện biểu tượng mới."
+      ]
+    },
+    {
+      "title": "Sửa lỗi",
+      "items": [
+        "Đã sửa đường viền mờ và chữ nhạt trên Dock. Giờ đây macOS vẽ cả sáu biểu tượng."
+      ]
+    }
+  ],
+  "tr": [
+    {
+      "title": "İyileştirmeler",
+      "items": [
+        "Mejournal, simgeyi değiştirmek için yeniden başlamadan önce onay ister. Yeni simge Finder’da da görünür."
+      ]
+    },
+    {
+      "title": "Düzeltmeler",
+      "items": [
+        "Dock simgelerindeki bulanık kenarlar ve soluk harfler düzeltildi. Artık altı simgeyi de macOS çiziyor."
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "title": "Ulepszenia",
+      "items": [
+        "Mejournal prosi o potwierdzenie ponownego uruchomienia przy zmianie ikony. Nowa ikona pojawia się też w Finderze."
+      ]
+    },
+    {
+      "title": "Poprawki",
+      "items": [
+        "Poprawiono rozmyte krawędzie i blade litery w Docku. Wszystkie sześć ikon rysuje teraz macOS."
+      ]
+    }
+  ]
+}
