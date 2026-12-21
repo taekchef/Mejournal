@@ -34,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let icons = IconPicker()
     private let widgetPreferences = WidgetPreferences()
     private var widgets: WidgetPublisher?
+    private var quitting = false
     private var pendingWidget: WidgetRoute?
     private lazy var settings = SettingsWindow(picker: icons, widgetPreferences: widgetPreferences)
     let updates = Updates()
@@ -98,6 +99,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
+        guard !quitting else { return }
         widgets?.refresh()
     }
 
@@ -108,7 +110,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openWidget(_ route: WidgetRoute) {
-        guard !updates.restarting else { return }
+        guard !updates.restarting, !quitting else { return }
         welcome?.window.orderOut(nil)
         journal.window.makeKeyAndOrderFront(nil)
         journal.openWidget(route)
@@ -148,9 +150,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if updates.restarting { return .terminateCancel }
+        if quitting { return .terminateLater }
+        quitting = true
         journal.flush()
-        widgets?.finish()
-        return .terminateNow
+        guard let widgets, widgets.finish(afterWriting: {
+            sender.reply(toApplicationShouldTerminate: true)
+        }) else { return .terminateNow }
+        return .terminateLater
     }
 
     func applicationDidResignActive(_ notification: Notification) {
@@ -159,7 +165,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Clicking the Dock icon brings the page back after its window was closed.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        guard !updates.restarting else { return false }
+        guard !updates.restarting, !quitting else { return false }
         if let letter = welcome, letter.window.isVisible {
             letter.window.makeKeyAndOrderFront(nil)
         } else {

@@ -76,6 +76,8 @@ final class Journal: NSObject, NSTextViewDelegate, NSWindowDelegate {
                           backing: .buffered, defer: false)
         super.init()
 
+        // Journal owns this window and reuses it for Dock and widget opens.
+        window.isReleasedWhenClosed = false
         window.title = "Mejournal"
         window.titleVisibility = .hidden
         window.acceptsMouseMovedEvents = true

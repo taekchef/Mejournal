@@ -44,6 +44,7 @@ final class WidgetPublisher {
     private let preferences: WidgetPreferences
     private let location: URL
     private let queue = DispatchQueue(label: "com.changfenhuang.mejournal.widgets.publish", qos: .utility)
+    private let writes = DispatchGroup()
     private var entryEnabled = false
     private var request = 0
     private var appearanceChange: DispatchWorkItem?
@@ -64,9 +65,19 @@ final class WidgetPublisher {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: change)
     }
 
-    func finish() {
+    /// Return immediately when up to date. Never block AppKit on a publisher
+    /// that may itself need the main run loop while talking to WidgetKit.
+    func finish(afterWriting completion: @escaping @MainActor @Sendable () -> Void) -> Bool {
+        request += 1
         if appearanceChange != nil { publish() }
-        queue.sync {}
+        guard writes.wait(timeout: .now()) == .timedOut else { return false }
+        writes.notify(queue: queue) {
+            // AppKit waits for the termination reply in its modal run loop.
+            RunLoop.main.perform(inModes: [.modalPanel, .default]) {
+                MainActor.assumeIsolated { completion() }
+            }
+        }
+        return true
     }
 
     /// Only put private text into the cache while the user has the diary widget.
@@ -86,7 +97,7 @@ final class WidgetPublisher {
         appearanceChange?.cancel()
         appearanceChange = nil
         // Capture values on the main thread. Read, trim and atomically publish in save order.
-        queue.async { [today = journal.today, written = journal.written, colors = preferences.colors,
+        queue.async(group: writes) { [today = journal.today, written = journal.written, colors = preferences.colors,
                        entryStyle = preferences.entryStyle, entryEnabled, location, root = journal.store.root] in
             let next = WidgetSnapshot.make(today: today, written: written, colors: colors,
                                            entryStyle: entryStyle,

@@ -44,7 +44,9 @@ func lettering(_ text: String, width: CGFloat, centre: CGPoint, spacing: CGFloat
     context.addPath(path)
     context.setFillColor(ink.cgColor)
     context.setStrokeColor(ink.cgColor)
-    context.setLineWidth(max(3, 1.4 / factor))
+    // The wordmark's hairlines need a wider core between the refracting
+    // edges when the whole name is reduced to Dock size.
+    context.setLineWidth(max(3, (text == "Mejournal" ? 3.5 : 2.5) / factor))
     context.setLineJoin(.round)
     context.drawPath(using: .fillStroke)
     context.restoreGState()
@@ -59,17 +61,14 @@ func symbol(at centre: CGPoint, width: CGFloat) {
     context.endTransparencyLayer()
 }
 
-// Preserve thin serifs in the wordmark. A refracting edge on both sides of
-// each hairline would close up the letters at Dock size.
 let template = try Data(contentsOf: URL(fileURLWithPath: "tools/icon.json"))
 var icon = try JSONSerialization.jsonObject(with: template) as! [String: Any]
 var groups = icon["groups"] as! [[String: Any]]
 let inkLayer = (groups[0]["layers"] as! [[String: Any]])[0]
 var layers: [[String: Any]] = []
-func saveLayer(_ name: String, glass: Bool) throws {
+func saveLayer(_ name: String) throws {
     var layer = inkLayer
     layer["name"] = name
-    layer["glass"] = glass
     layer["image-name"] = name + ".png"
     layers.append(layer)
     try NSBitmapImageRep(cgImage: context.makeImage()!).representation(using: .png, properties: [:])!.write(to: assets.appendingPathComponent(name + ".png"))
@@ -84,14 +83,19 @@ case "mj": lettering("mj", width: 475, centre: CGPoint(x: 510, y: 546), spacing:
 case "mark": symbol(at: CGPoint(x: 544, y: 526), width: 540)
 case "signature":
     symbol(at: CGPoint(x: 536, y: 421), width: 486)
-    try saveLayer("Mark", glass: true)
+    try saveLayer("Mark")
     lettering("Mejournal", width: 570, centre: CGPoint(x: 512, y: 640))
 default: fatalError("Unknown icon design: \(design)")
 }
 let fullName = design == "signature" || design == "Mejournal"
-try saveLayer(fullName ? "Wordmark" : "Ink", glass: !fullName)
+try saveLayer(fullName ? "Wordmark" : "Ink")
 NSGraphicsContext.restoreGraphicsState()
 groups[0]["layers"] = layers
+if design != "mark" {
+    // Let light pass through broad strokes. Keep the finer, full-name
+    // lettering more opaque so the counters stay readable.
+    groups[0]["translucency"] = ["enabled": true, "value": fullName ? 0.3 : 0.5]
+}
 icon["groups"] = groups
 try JSONSerialization.data(withJSONObject: icon, options: [.prettyPrinted, .sortedKeys])
     .write(to: document.appendingPathComponent("icon.json"))

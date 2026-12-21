@@ -10,13 +10,6 @@ enum AppIcon: String, CaseIterable {
         default: return rawValue
         }
     }
-
-    func image(in appearance: IconAppearance) -> NSImage? {
-        guard let url = Bundle.main.url(forResource: "\(rawValue)-\(appearance.surface.rawValue)",
-                                        withExtension: "png", subdirectory: "AppIcons"),
-              let image = NSImage(contentsOf: url) else { return nil }
-        return appearance.render(image)
-    }
 }
 
 /// The running app owns the Dock image. Leave Finder's copy of the signed bundle intact.
@@ -24,11 +17,10 @@ final class IconPicker: NSObject {
     private let defaults: UserDefaults
     private let key = "MejournalAppIcon"
     private var observation: NSKeyValueObservation?
-    private static let styleKeys = ["AppleIconAppearanceTheme", "AppleIconAppearanceTintColor"]
+    private var artwork: [AppIcon: NSImage] = [:]
     private var appearance: IconAppearance?
     private var buttons: [AppIconButton] = []
     private(set) var selected: AppIcon = .mark
-
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -42,13 +34,13 @@ final class IconPicker: NSObject {
                                                name: NSColor.systemColorsDidChangeNotification, object: nil)
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(refreshAppearance),
             name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil)
-        for key in Self.styleKeys {
+        for key in IconAppearance.styleKeys {
             UserDefaults.standard.addObserver(self, forKeyPath: key, options: [], context: nil)
         }
     }
 
     deinit {
-        for key in Self.styleKeys { UserDefaults.standard.removeObserver(self, forKeyPath: key) }
+        for key in IconAppearance.styleKeys { UserDefaults.standard.removeObserver(self, forKeyPath: key) }
     }
 
     override func observeValue(forKeyPath keyPath: String?, of object: Any?,
@@ -65,22 +57,27 @@ final class IconPicker: NSObject {
 
     @objc private func refreshAppearance() {
         guard selected != .mark || !buttons.isEmpty else { return }
-        let current = IconAppearance.current()
+        let current = IconAppearance()
         guard appearance != current else { return }
         appearance = current
+        artwork.removeAll()
         if selected != .mark {
-            let image = selected.image(in: current)
+            let image = image(for: selected)
             NSApp.applicationIconImage = image
             if image == nil { selected = .mark }
         }
         refreshButtons()
     }
 
+    private func image(for icon: AppIcon) -> NSImage? {
+        if let value = artwork[icon] { return value }
+        artwork[icon] = icon.image()
+        return artwork[icon]
+    }
+
     private func refreshButtons() {
-        let current = appearance ?? IconAppearance.current()
-        appearance = current
         for button in buttons {
-            button.image = button.icon.image(in: current)
+            button.image = image(for: button.icon)
             button.isEnabled = button.image != nil || button.icon == .mark
             button.state = button.icon == selected ? .on : .off
         }
@@ -113,7 +110,8 @@ final class IconPicker: NSObject {
         caption.alignment = .center
         caption.frame = NSRect(x: 16, y: 0, width: 410, height: 30)
         content.addSubview(caption)
-        refreshButtons()
+        if appearance == nil { refreshAppearance() }
+        else { refreshButtons() }
     }
 }
 

@@ -189,10 +189,8 @@ enum SelfTest {
         func checked() -> [String] { choices.filter { $0.state == .on }.map(\.title) }
         check(choices.map(\.title) == AppIcon.allCases.map(\.title) && checked() == [AppIcon.mark.title],
               "the icon picker starts with just the default selected")
-        for appearance in IconAppearance.Surface.allCases {
-            let images = AppIcon.allCases.compactMap { $0.image(in: IconAppearance(surface: appearance, tint: nil))?.tiffRepresentation }
-            check(Set(images).count == AppIcon.allCases.count, "all icon designs have distinct artwork in \(appearance.rawValue)")
-        }
+        let images = choices.compactMap { $0.image?.tiffRepresentation }
+        check(Set(images).count == AppIcon.allCases.count, "all six system icons have distinct artwork")
         choices.first { $0.title == AppIcon.me.title }?.performClick(nil)
         let reopened = IconPicker(defaults: defaults)
         reopened.restore()
@@ -502,6 +500,7 @@ enum SelfTest {
         let almanac = journal.almanac
         let list = sheet.resultsList
         let window = journal.window
+        check(!window.isReleasedWhenClosed, "closing the page keeps its window alive for Dock and widget opens")
         /// The box as it stands after words were typed into it.
         func query(_ words: String) {
             journal.search.field.stringValue = words
