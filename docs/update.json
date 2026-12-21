@@ -1,23 +1,17 @@
 {
-  "build" : 17,
+  "build" : 18,
   "notes" : {
     "de" : [
       {
         "items" : [
-          "Zeige auf den Update-Button oder suche manuell nach Updates, um die Änderungen nach Kategorie zu lesen."
-        ],
-        "title" : "Neue Funktionen"
-      },
-      {
-        "items" : [
-          "Die Kalendervorschau zeigt je nach Fensterhöhe mehrere Absätze.",
-          "Mejournal sucht beim Start und alle 4 Stunden nach Updates. Bei Fehlern versucht es das nach 15 Minuten erneut."
+          "Alle sechs Dock-Symbole haben jetzt den Glaseffekt des Standardsymbols. Kleine Schrift ist besser lesbar.",
+          "Beim Beenden mit ⌘Q oder über das Dock werden Widget-Änderungen im Hintergrund gespeichert."
         ],
         "title" : "Verbesserungen"
       },
       {
         "items" : [
-          "Ein Absturz beim Start verhinderte, dass Mejournal in der Widget-Galerie erschien."
+          "Ein Absturz beim erneuten Öffnen des geschlossenen Tagebuchfensters über das Dock oder ein Widget wurde behoben."
         ],
         "title" : "Fehlerbehebungen"
       }
@@ -25,20 +19,14 @@
     "en" : [
       {
         "items" : [
-          "Hover over the update button or check for updates to see release notes by category."
-        ],
-        "title" : "New features"
-      },
-      {
-        "items" : [
-          "Calendar previews show more paragraphs when the window is taller.",
-          "Mejournal checks at launch and every 4 hours, and retries after 15 minutes if a check fails."
+          "All six Dock icons now share the layered glass look of Page. Lettering is clearer at small sizes.",
+          "Widget changes finish saving in the background when you quit with ⌘Q or from the Dock."
         ],
         "title" : "Improvements"
       },
       {
         "items" : [
-          "Fixed a crash that kept Mejournal out of the widget gallery."
+          "Fixed a crash when reopening a closed journal window from the Dock or a widget."
         ],
         "title" : "Fixes"
       }
@@ -46,20 +34,14 @@
     "es" : [
       {
         "items" : [
-          "Pasa el puntero por el botón de actualización o busca actualizaciones para ver las notas por categoría."
-        ],
-        "title" : "Novedades"
-      },
-      {
-        "items" : [
-          "La vista previa del calendario muestra más párrafos si la ventana es más alta.",
-          "Se buscan actualizaciones al iniciar y cada 4 horas. Si falla la búsqueda, se repite a los 15 minutos."
+          "Los seis iconos del Dock comparten el efecto de vidrio en capas del icono predeterminado. Las letras se leen mejor en tamaños pequeños.",
+          "Al salir con ⌘Q o desde el Dock, los cambios en los widgets terminan de guardarse en segundo plano."
         ],
         "title" : "Mejoras"
       },
       {
         "items" : [
-          "Se corrigió un fallo al iniciar los widgets que impedía encontrar Mejournal en la galería."
+          "Se corrigió un cierre inesperado al volver a abrir la ventana del diario desde el Dock o un widget."
         ],
         "title" : "Correcciones"
       }
@@ -67,20 +49,14 @@
     "fr" : [
       {
         "items" : [
-          "Survolez le bouton de mise à jour ou recherchez les mises à jour pour lire les nouveautés par catégorie."
-        ],
-        "title" : "Nouveautés"
-      },
-      {
-        "items" : [
-          "L’aperçu du calendrier affiche plus de paragraphes si la fenêtre est plus haute.",
-          "Mejournal recherche les mises à jour au démarrage et toutes les 4 heures. En cas d’échec, il réessaie après 15 minutes."
+          "Les six icônes du Dock reprennent l’effet de verre de l’icône par défaut. Les lettres sont plus lisibles en petit format.",
+          "Si vous quittez avec ⌘Q ou depuis le Dock, les modifications des widgets finissent de s’enregistrer en arrière-plan."
         ],
         "title" : "Améliorations"
       },
       {
         "items" : [
-          "Correction d’un plantage au démarrage des widgets qui empêchait Mejournal d’apparaître dans la galerie."
+          "Correction d’un plantage à la réouverture de la fenêtre du journal depuis le Dock ou un widget."
         ],
         "title" : "Correctifs"
       }
@@ -88,20 +64,14 @@
     "id" : [
       {
         "items" : [
-          "Arahkan penunjuk ke tombol pembaruan atau periksa pembaruan untuk membaca catatan rilis per kategori."
-        ],
-        "title" : "Fitur baru"
-      },
-      {
-        "items" : [
-          "Pratinjau kalender menampilkan lebih banyak paragraf jika jendela lebih tinggi.",
-          "Mejournal memeriksa pembaruan saat dibuka dan setiap 4 jam. Jika gagal, pemeriksaan diulang setelah 15 menit."
+          "Keenam ikon Dock kini memakai efek kaca berlapis seperti ikon bawaan. Huruf lebih jelas saat ikon diperkecil.",
+          "Saat Anda keluar lewat ⌘Q atau Dock, perubahan widget selesai disimpan di latar belakang."
         ],
         "title" : "Peningkatan"
       },
       {
         "items" : [
-          "Memperbaiki masalah saat widget dimulai yang membuat Mejournal tidak muncul di galeri widget."
+          "Memperbaiki masalah yang dapat membuat aplikasi tertutup saat jendela jurnal dibuka kembali dari Dock atau widget."
         ],
         "title" : "Perbaikan"
       }
@@ -109,20 +79,14 @@
     "it" : [
       {
         "items" : [
-          "Passa sul pulsante di aggiornamento o cerca aggiornamenti per leggere le note per categoria."
-        ],
-        "title" : "Novità"
-      },
-      {
-        "items" : [
-          "L’anteprima del calendario mostra più paragrafi se la finestra è più alta.",
-          "Mejournal cerca aggiornamenti all’avvio e ogni 4 ore. Se il controllo fallisce, riprova dopo 15 minuti."
+          "Tutte e sei le icone del Dock hanno lo stesso effetto vetro a strati dell’icona predefinita. Le scritte sono più leggibili in piccolo.",
+          "Quando esci con ⌘Q o dal Dock, il salvataggio delle modifiche ai widget si completa in background."
         ],
         "title" : "Miglioramenti"
       },
       {
         "items" : [
-          "Risolto un arresto anomalo all’avvio dei widget che impediva di trovare Mejournal nella galleria."
+          "Risolto un arresto anomalo che poteva verificarsi riaprendo la finestra del diario dal Dock o da un widget."
         ],
         "title" : "Correzioni"
       }
@@ -130,20 +94,14 @@
     "ja" : [
       {
         "items" : [
-          "更新ボタンにポインタを重ねるか、手動でアップデートを確認すると、項目別の変更内容を読めます。"
-        ],
-        "title" : "新機能"
-      },
-      {
-        "items" : [
-          "カレンダーのプレビューに、ウインドウの高さに合わせて複数の段落を表示します。",
-          "起動時と4時間ごとに更新を確認し、失敗した場合は15分後に再試行します。"
+          "6 種類の Dock アイコンすべてに「飛ぶページ」と同じガラスの質感を取り入れ、小さな文字も読みやすくしました。",
+          "⌘Q または Dock から終了するとき、ウィジェットの変更はバックグラウンドで保存されます。"
         ],
         "title" : "改善"
       },
       {
         "items" : [
-          "ウィジェットが起動時にクラッシュし、一覧にMejournalが表示されない問題を修正しました。"
+          "ウインドウを閉じた後、Dock やウィジェットから日記を開き直すとクラッシュすることがある問題を修正しました。"
         ],
         "title" : "修正"
       }
@@ -151,20 +109,14 @@
     "ko" : [
       {
         "items" : [
-          "업데이트 버튼에 포인터를 올리거나 직접 업데이트를 확인하면 변경 사항이 분류별로 표시됩니다."
-        ],
-        "title" : "새로운 기능"
-      },
-      {
-        "items" : [
-          "달력 미리보기에 창 높이에 맞춰 여러 문단이 표시됩니다.",
-          "시작할 때와 4시간마다 업데이트를 확인하고, 실패하면 15분 후 다시 시도합니다."
+          "Dock 아이콘 6종 모두에 ‘넘기는 페이지’와 같은 입체적인 유리 효과를 적용했습니다. 아이콘이 작아도 글자가 더 또렷합니다.",
+          "⌘Q 또는 Dock에서 앱을 종료할 때 위젯 변경 사항을 백그라운드에서 저장합니다."
         ],
         "title" : "개선 사항"
       },
       {
         "items" : [
-          "시작 시 충돌로 위젯 목록에 Mejournal이 나타나지 않던 문제를 수정했습니다."
+          "창을 닫은 후 Dock이나 위젯에서 일기를 다시 열면 앱이 예기치 않게 종료되던 문제를 수정했습니다."
         ],
         "title" : "오류 수정"
       }
@@ -172,20 +124,14 @@
     "nl" : [
       {
         "items" : [
-          "Beweeg de aanwijzer over de updateknop of zoek naar updates om de wijzigingen per categorie te lezen."
-        ],
-        "title" : "Nieuw"
-      },
-      {
-        "items" : [
-          "In een hoger venster toont de voorvertoning in de kalender meer alinea’s.",
-          "Mejournal zoekt bij het opstarten en elke 4 uur naar updates. Als dit mislukt, probeert het na 15 minuten opnieuw."
+          "Alle zes de Dock-symbolen hebben nu hetzelfde gelaagde glaseffect als het standaardsymbool. Kleine letters zijn beter leesbaar.",
+          "Als je stopt met ⌘Q of via het Dock, worden widgetwijzigingen op de achtergrond opgeslagen."
         ],
         "title" : "Verbeteringen"
       },
       {
         "items" : [
-          "Een crash bij het starten van de widgets waardoor Mejournal ontbrak in de widgetgalerie is verholpen."
+          "Een crash bij het heropenen van het dagboekvenster via het Dock of een widget is verholpen."
         ],
         "title" : "Oplossingen"
       }
@@ -193,20 +139,14 @@
     "pl" : [
       {
         "items" : [
-          "Najedź na przycisk aktualizacji lub sprawdź dostępność uaktualnień, aby zobaczyć zmiany według kategorii."
-        ],
-        "title" : "Nowości"
-      },
-      {
-        "items" : [
-          "W wyższym oknie podgląd w kalendarzu wyświetla więcej akapitów.",
-          "Mejournal sprawdza aktualizacje przy uruchomieniu i co 4 godziny. W razie błędu ponawia próbę po 15 minutach."
+          "Wszystkie ikony w Docku mają teraz ten sam efekt warstwowego szkła co ikona domyślna. Małe litery są wyraźniejsze.",
+          "Przy zamykaniu aplikacji skrótem ⌘Q lub z Docka zapis zmian w widżetach kończy się w tle."
         ],
         "title" : "Ulepszenia"
       },
       {
         "items" : [
-          "Naprawiono awarię przy uruchamianiu widżetów, przez którą Mejournal nie pojawiał się w galerii."
+          "Usunięto błąd powodujący awarię przy ponownym otwieraniu okna dziennika z Docka lub widżetu."
         ],
         "title" : "Poprawki"
       }
@@ -214,20 +154,14 @@
     "pt-BR" : [
       {
         "items" : [
-          "Passe o cursor sobre o botão de atualização ou busque atualizações para ler as notas por categoria."
-        ],
-        "title" : "Novidades"
-      },
-      {
-        "items" : [
-          "A prévia do calendário mostra mais parágrafos em janelas mais altas.",
-          "O Mejournal busca atualizações ao iniciar e a cada 4 horas. Se a busca falhar, tenta de novo após 15 minutos."
+          "Os seis ícones do Dock agora têm o mesmo efeito de vidro em camadas do ícone padrão. As letras ficam mais nítidas em tamanhos pequenos.",
+          "Ao sair com ⌘Q ou pelo Dock, as alterações nos widgets terminam de ser salvas em segundo plano."
         ],
         "title" : "Melhorias"
       },
       {
         "items" : [
-          "Corrigida uma falha ao iniciar os widgets que impedia o Mejournal de aparecer na galeria."
+          "Corrigida uma falha que podia fechar o app ao reabrir a janela do diário pelo Dock ou por um widget."
         ],
         "title" : "Correções"
       }
@@ -235,20 +169,14 @@
     "ru" : [
       {
         "items" : [
-          "Наведите указатель на кнопку обновления или проверьте обновления вручную, чтобы увидеть изменения по категориям."
-        ],
-        "title" : "Новые функции"
-      },
-      {
-        "items" : [
-          "Чем выше окно, тем больше абзацев видно в календаре.",
-          "Проверка обновлений выполняется при запуске и каждые 4 часа. При ошибке повторяется через 15 минут."
+          "Все шесть значков в Dock получили тот же эффект многослойного стекла, что и основной значок. Мелкие надписи стали чётче.",
+          "При выходе через ⌘Q или Dock изменения виджетов сохраняются в фоновом режиме."
         ],
         "title" : "Улучшения"
       },
       {
         "items" : [
-          "Исправлен сбой при запуске виджетов, из-за которого Mejournal не появлялся в галерее."
+          "Исправлен сбой при повторном открытии окна дневника через Dock или виджет."
         ],
         "title" : "Исправления"
       }
@@ -256,20 +184,14 @@
     "tr" : [
       {
         "items" : [
-          "Notları kategoriye göre okumak için imleci güncelleme düğmesinin üzerine getirin veya güncellemeleri denetleyin."
-        ],
-        "title" : "Yenilikler"
-      },
-      {
-        "items" : [
-          "Pencerenin yüksekliği arttıkça takvim önizlemesinde daha fazla paragraf görünür.",
-          "Mejournal açılışta ve 4 saatte bir güncellemeleri denetler. Denetim başarısız olursa 15 dakika sonra yeniden dener."
+          "Dock’taki altı simge de artık varsayılan simgenin katmanlı cam efektini kullanıyor. Küçük boyutlarda yazılar daha net.",
+          "⌘Q ile veya Dock’tan çıktığınızda araç takımı değişiklikleri arka planda kaydedilir."
         ],
         "title" : "İyileştirmeler"
       },
       {
         "items" : [
-          "Mejournal’ın araç takımı galerisinde görünmesini engelleyen başlangıç çökmesi düzeltildi."
+          "Günlük penceresini kapattıktan sonra Dock’tan veya bir araç takımından yeniden açarken oluşabilen çökme giderildi."
         ],
         "title" : "Düzeltmeler"
       }
@@ -277,20 +199,14 @@
     "vi" : [
       {
         "items" : [
-          "Di chuột lên nút cập nhật hoặc kiểm tra cập nhật để xem ghi chú theo nhóm."
-        ],
-        "title" : "Tính năng mới"
-      },
-      {
-        "items" : [
-          "Cửa sổ càng cao, bản xem trước trên lịch càng hiển thị được nhiều đoạn văn.",
-          "Mejournal kiểm tra khi khởi động và mỗi 4 giờ. Nếu thất bại, ứng dụng sẽ thử lại sau 15 phút."
+          "Cả sáu biểu tượng trên Dock đều có hiệu ứng kính nhiều lớp như biểu tượng mặc định. Chữ rõ hơn khi thu nhỏ.",
+          "Khi bạn thoát bằng ⌘Q hoặc từ Dock, các thay đổi của tiện ích được lưu xong trong nền."
         ],
         "title" : "Cải tiến"
       },
       {
         "items" : [
-          "Đã sửa lỗi tiện ích bị thoát khi khởi động khiến Mejournal không xuất hiện trong thư viện tiện ích."
+          "Đã sửa lỗi khiến ứng dụng có thể thoát đột ngột khi mở lại cửa sổ nhật ký từ Dock hoặc tiện ích."
         ],
         "title" : "Sửa lỗi"
       }
@@ -298,20 +214,14 @@
     "zh-Hans" : [
       {
         "items" : [
-          "悬停在更新按钮上，可按分类查看更新说明。"
-        ],
-        "title" : "新功能"
-      },
-      {
-        "items" : [
-          "日历能预览多段正文，短日记可直接读完。",
-          "启动时检查更新，之后每 4 小时一次。失败后 15 分钟重试。"
+          "另外五款程序坞图标也用上了「飞页」的分层玻璃效果，缩小时字标更清晰。",
+          "按 ⌘Q 或从程序坞退出时，小组件会在后台完成保存。"
         ],
         "title" : "改进"
       },
       {
         "items" : [
-          "修复小组件启动时崩溃，导致在列表里搜不到 Mejournal 的问题。"
+          "修复关闭窗口后，从程序坞或小组件重新打开日记时可能崩溃的问题。"
         ],
         "title" : "修复"
       }
@@ -319,28 +229,22 @@
     "zh-Hant" : [
       {
         "items" : [
-          "將指標移到更新按鈕上，可分類查看更新說明。"
-        ],
-        "title" : "新功能"
-      },
-      {
-        "items" : [
-          "日曆可預覽多段內文，短日記能直接讀完。",
-          "啟動時檢查更新，之後每 4 小時一次。失敗後 15 分鐘重試。"
+          "其餘五款 Dock 圖像也採用「飛頁」的分層玻璃效果，縮小時字樣更清晰。",
+          "按 ⌘Q 或從 Dock 結束程式時，小工具會在背景完成儲存。"
         ],
         "title" : "改進"
       },
       {
         "items" : [
-          "修正小工具啟動時當機，導致在列表中找不到 Mejournal 的問題。"
+          "修正關閉視窗後，從 Dock 或小工具重新開啟日記時可能閃退的問題。"
         ],
         "title" : "修正"
       }
     ]
   },
-  "notesSignature" : "rKgvX8QXN7m2reqwt2VNUyQR1QxA6oQLsb3DYeSxaaZNggDyAmYRoA1v4mJVNMh0OupbIXTxIq2Fivm51YTnCQ==",
-  "sha256" : "09ed871b8961bd72bbc8eb464caf6d15d81bb767ea5abbfb6cd4414c248b0da6",
-  "signature" : "ezZUwlVx0NuK8pLWnLzoBU19vnQb0WvP0C3fzcvH9HhBq8ZwPKR5RHR3ys8JTXbM7oSrWdOPNTZIzrrd3YD6Dw==",
-  "size" : 2804942,
-  "version" : "1.2.1"
+  "notesSignature" : "vZ8nVbO8+DubtFjJ3GEsneo7m7zkmTgTdGJoSw/DUxsmc0/AGdrk8jUwC7BVzJqBAcZMauf7OmzOHtrxyweOCw==",
+  "sha256" : "b687310efc4b9f00cc1653a90a4229ca67c41d5c4822fcfbaa4933186a52ebad",
+  "signature" : "IrTxF9GundiZDtJEvhE20k8cjd7DYTCw3pFohwuQEIAcXLhQfpIA5VkeSeE1u/U6so8/+x8pgbG4I5ou168RDQ==",
+  "size" : 10484690,
+  "version" : "1.2.2"
 }

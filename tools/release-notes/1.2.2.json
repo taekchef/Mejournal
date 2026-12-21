@@ -1,0 +1,242 @@
+{
+  "zh-Hans": [
+    {
+      "title": "改进",
+      "items": [
+        "另外五款程序坞图标也用上了「飞页」的分层玻璃效果，缩小时字标更清晰。",
+        "按 ⌘Q 或从程序坞退出时，小组件会在后台完成保存。"
+      ]
+    },
+    {
+      "title": "修复",
+      "items": [
+        "修复关闭窗口后，从程序坞或小组件重新打开日记时可能崩溃的问题。"
+      ]
+    }
+  ],
+  "zh-Hant": [
+    {
+      "title": "改進",
+      "items": [
+        "其餘五款 Dock 圖像也採用「飛頁」的分層玻璃效果，縮小時字樣更清晰。",
+        "按 ⌘Q 或從 Dock 結束程式時，小工具會在背景完成儲存。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "修正關閉視窗後，從 Dock 或小工具重新開啟日記時可能閃退的問題。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Improvements",
+      "items": [
+        "All six Dock icons now share the layered glass look of Page. Lettering is clearer at small sizes.",
+        "Widget changes finish saving in the background when you quit with ⌘Q or from the Dock."
+      ]
+    },
+    {
+      "title": "Fixes",
+      "items": [
+        "Fixed a crash when reopening a closed journal window from the Dock or a widget."
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "title": "改善",
+      "items": [
+        "6 種類の Dock アイコンすべてに「飛ぶページ」と同じガラスの質感を取り入れ、小さな文字も読みやすくしました。",
+        "⌘Q または Dock から終了するとき、ウィジェットの変更はバックグラウンドで保存されます。"
+      ]
+    },
+    {
+      "title": "修正",
+      "items": [
+        "ウインドウを閉じた後、Dock やウィジェットから日記を開き直すとクラッシュすることがある問題を修正しました。"
+      ]
+    }
+  ],
+  "ko": [
+    {
+      "title": "개선 사항",
+      "items": [
+        "Dock 아이콘 6종 모두에 ‘넘기는 페이지’와 같은 입체적인 유리 효과를 적용했습니다. 아이콘이 작아도 글자가 더 또렷합니다.",
+        "⌘Q 또는 Dock에서 앱을 종료할 때 위젯 변경 사항을 백그라운드에서 저장합니다."
+      ]
+    },
+    {
+      "title": "오류 수정",
+      "items": [
+        "창을 닫은 후 Dock이나 위젯에서 일기를 다시 열면 앱이 예기치 않게 종료되던 문제를 수정했습니다."
+      ]
+    }
+  ],
+  "de": [
+    {
+      "title": "Verbesserungen",
+      "items": [
+        "Alle sechs Dock-Symbole haben jetzt den Glaseffekt des Standardsymbols. Kleine Schrift ist besser lesbar.",
+        "Beim Beenden mit ⌘Q oder über das Dock werden Widget-Änderungen im Hintergrund gespeichert."
+      ]
+    },
+    {
+      "title": "Fehlerbehebungen",
+      "items": [
+        "Ein Absturz beim erneuten Öffnen des geschlossenen Tagebuchfensters über das Dock oder ein Widget wurde behoben."
+      ]
+    }
+  ],
+  "es": [
+    {
+      "title": "Mejoras",
+      "items": [
+        "Los seis iconos del Dock comparten el efecto de vidrio en capas del icono predeterminado. Las letras se leen mejor en tamaños pequeños.",
+        "Al salir con ⌘Q o desde el Dock, los cambios en los widgets terminan de guardarse en segundo plano."
+      ]
+    },
+    {
+      "title": "Correcciones",
+      "items": [
+        "Se corrigió un cierre inesperado al volver a abrir la ventana del diario desde el Dock o un widget."
+      ]
+    }
+  ],
+  "fr": [
+    {
+      "title": "Améliorations",
+      "items": [
+        "Les six icônes du Dock reprennent l’effet de verre de l’icône par défaut. Les lettres sont plus lisibles en petit format.",
+        "Si vous quittez avec ⌘Q ou depuis le Dock, les modifications des widgets finissent de s’enregistrer en arrière-plan."
+      ]
+    },
+    {
+      "title": "Correctifs",
+      "items": [
+        "Correction d’un plantage à la réouverture de la fenêtre du journal depuis le Dock ou un widget."
+      ]
+    }
+  ],
+  "it": [
+    {
+      "title": "Miglioramenti",
+      "items": [
+        "Tutte e sei le icone del Dock hanno lo stesso effetto vetro a strati dell’icona predefinita. Le scritte sono più leggibili in piccolo.",
+        "Quando esci con ⌘Q o dal Dock, il salvataggio delle modifiche ai widget si completa in background."
+      ]
+    },
+    {
+      "title": "Correzioni",
+      "items": [
+        "Risolto un arresto anomalo che poteva verificarsi riaprendo la finestra del diario dal Dock o da un widget."
+      ]
+    }
+  ],
+  "nl": [
+    {
+      "title": "Verbeteringen",
+      "items": [
+        "Alle zes de Dock-symbolen hebben nu hetzelfde gelaagde glaseffect als het standaardsymbool. Kleine letters zijn beter leesbaar.",
+        "Als je stopt met ⌘Q of via het Dock, worden widgetwijzigingen op de achtergrond opgeslagen."
+      ]
+    },
+    {
+      "title": "Oplossingen",
+      "items": [
+        "Een crash bij het heropenen van het dagboekvenster via het Dock of een widget is verholpen."
+      ]
+    }
+  ],
+  "pt-BR": [
+    {
+      "title": "Melhorias",
+      "items": [
+        "Os seis ícones do Dock agora têm o mesmo efeito de vidro em camadas do ícone padrão. As letras ficam mais nítidas em tamanhos pequenos.",
+        "Ao sair com ⌘Q ou pelo Dock, as alterações nos widgets terminam de ser salvas em segundo plano."
+      ]
+    },
+    {
+      "title": "Correções",
+      "items": [
+        "Corrigida uma falha que podia fechar o app ao reabrir a janela do diário pelo Dock ou por um widget."
+      ]
+    }
+  ],
+  "ru": [
+    {
+      "title": "Улучшения",
+      "items": [
+        "Все шесть значков в Dock получили тот же эффект многослойного стекла, что и основной значок. Мелкие надписи стали чётче.",
+        "При выходе через ⌘Q или Dock изменения виджетов сохраняются в фоновом режиме."
+      ]
+    },
+    {
+      "title": "Исправления",
+      "items": [
+        "Исправлен сбой при повторном открытии окна дневника через Dock или виджет."
+      ]
+    }
+  ],
+  "id": [
+    {
+      "title": "Peningkatan",
+      "items": [
+        "Keenam ikon Dock kini memakai efek kaca berlapis seperti ikon bawaan. Huruf lebih jelas saat ikon diperkecil.",
+        "Saat Anda keluar lewat ⌘Q atau Dock, perubahan widget selesai disimpan di latar belakang."
+      ]
+    },
+    {
+      "title": "Perbaikan",
+      "items": [
+        "Memperbaiki masalah yang dapat membuat aplikasi tertutup saat jendela jurnal dibuka kembali dari Dock atau widget."
+      ]
+    }
+  ],
+  "vi": [
+    {
+      "title": "Cải tiến",
+      "items": [
+        "Cả sáu biểu tượng trên Dock đều có hiệu ứng kính nhiều lớp như biểu tượng mặc định. Chữ rõ hơn khi thu nhỏ.",
+        "Khi bạn thoát bằng ⌘Q hoặc từ Dock, các thay đổi của tiện ích được lưu xong trong nền."
+      ]
+    },
+    {
+      "title": "Sửa lỗi",
+      "items": [
+        "Đã sửa lỗi khiến ứng dụng có thể thoát đột ngột khi mở lại cửa sổ nhật ký từ Dock hoặc tiện ích."
+      ]
+    }
+  ],
+  "tr": [
+    {
+      "title": "İyileştirmeler",
+      "items": [
+        "Dock’taki altı simge de artık varsayılan simgenin katmanlı cam efektini kullanıyor. Küçük boyutlarda yazılar daha net.",
+        "⌘Q ile veya Dock’tan çıktığınızda araç takımı değişiklikleri arka planda kaydedilir."
+      ]
+    },
+    {
+      "title": "Düzeltmeler",
+      "items": [
+        "Günlük penceresini kapattıktan sonra Dock’tan veya bir araç takımından yeniden açarken oluşabilen çökme giderildi."
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "title": "Ulepszenia",
+      "items": [
+        "Wszystkie ikony w Docku mają teraz ten sam efekt warstwowego szkła co ikona domyślna. Małe litery są wyraźniejsze.",
+        "Przy zamykaniu aplikacji skrótem ⌘Q lub z Docka zapis zmian w widżetach kończy się w tle."
+      ]
+    },
+    {
+      "title": "Poprawki",
+      "items": [
+        "Usunięto błąd powodujący awarię przy ponownym otwieraniu okna dziennika z Docka lub widżetu."
+      ]
+    }
+  ]
+}
