@@ -63,15 +63,22 @@ final class IconPicker: NSObject {
         artwork.removeAll()
         if selected != .mark {
             let image = image(for: selected)
-            NSApp.applicationIconImage = image
+            applyDockImage(image)
             if image == nil { selected = .mark }
         }
         refreshButtons()
     }
 
+    /// Reusing an existing tile view washes out the next icon on a tinted
+    /// Dock. Recreate the view on both selection and appearance changes.
+    private func applyDockImage(_ image: NSImage?) {
+        NSApp.dockTile.contentView = nil
+        NSApp.applicationIconImage = image
+    }
+
     private func image(for icon: AppIcon) -> NSImage? {
         if let value = artwork[icon] { return value }
-        artwork[icon] = icon.image()
+        artwork[icon] = icon.image(in: appearance ?? IconAppearance())
         return artwork[icon]
     }
 
@@ -87,10 +94,10 @@ final class IconPicker: NSObject {
         selected = button.icon
         if selected == .mark {
             defaults.removeObject(forKey: key)
-            NSApp.applicationIconImage = nil
+            applyDockImage(nil)
         } else {
             defaults.set(selected.rawValue, forKey: key)
-            NSApp.applicationIconImage = button.image
+            applyDockImage(button.image)
         }
         for choice in buttons { choice.state = choice.icon == selected ? .on : .off }
     }
