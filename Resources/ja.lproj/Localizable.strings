@@ -185,6 +185,7 @@
 "widget.purple" = "藤色";
 "widget.custom" = "カスタム";
 "widget.recorded" = "記入済み。";
+"widget.unrecorded" = "今日は未記入。";
 "widget.open" = "Mejournalを開いて日記を表示";
 "widget.example" = "思ったより風が強く、浜辺には私しかいなかった。";
 "widget.today.detail" = "今日の日付と記入状況を確認し、今日のページを開きます。";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "手紙";
 "widget.style.vertical" = "縦書き";
 "widget.style.minimal" = "余白";
-"widget.entry.detail" = "デスクトップに日記の一節を表示します。クリックすると元のページが開きます。";
+"widget.entry.detail" = "今日の日記の最初の段落を表示します。クリックして書き始められます。";

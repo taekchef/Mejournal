@@ -185,6 +185,7 @@
 "widget.purple" = "藤紫";
 "widget.custom" = "自訂";
 "widget.recorded" = "今日已記。";
+"widget.unrecorded" = "今日未記。";
 "widget.open" = "打開 Mejournal 查看日記";
 "widget.example" = "風比想像中大，海邊只有我一個人。";
 "widget.today.detail" = "查看今天的日期和記錄狀態，點按打開今天的日記。";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "手札";
 "widget.style.vertical" = "直排";
 "widget.style.minimal" = "留白";
-"widget.entry.detail" = "在桌面顯示一段日記，點一下開啟原文。";
+"widget.entry.detail" = "顯示今日日記的第一段。還沒寫時，按一下就能開始。";

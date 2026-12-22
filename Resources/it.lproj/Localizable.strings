@@ -185,6 +185,7 @@
 "widget.purple" = "Viola";
 "widget.custom" = "Altro";
 "widget.recorded" = "Hai già scritto.";
+"widget.unrecorded" = "Ancora da scrivere.";
 "widget.open" = "Apri Mejournal per leggere la pagina.";
 "widget.example" = "Il vento era più forte del previsto. La spiaggia era tutta per me.";
 "widget.today.detail" = "Controlla se hai scritto oggi e apri la pagina del giorno.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "Lettera";
 "widget.style.vertical" = "Verticale";
 "widget.style.minimal" = "Essenziale";
-"widget.entry.detail" = "Mostra un brano sulla scrivania. Fai clic per aprire la pagina originale.";
+"widget.entry.detail" = "Mostra il primo paragrafo di oggi. Fai clic per iniziare a scrivere.";

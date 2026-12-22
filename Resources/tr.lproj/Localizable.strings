@@ -185,6 +185,7 @@
 "widget.purple" = "Mor";
 "widget.custom" = "Özel";
 "widget.recorded" = "Bugün yazdın.";
+"widget.unrecorded" = "Henüz yazılmadı.";
 "widget.open" = "Günlüğü görmek için Mejournal’ı aç.";
 "widget.example" = "Rüzgâr beklediğimden güçlüydü. Sahilde bir tek ben vardım.";
 "widget.today.detail" = "Bugün yazıp yazmadığını gör ve bugünün sayfasını aç.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "Mektup";
 "widget.style.vertical" = "Dikey";
 "widget.style.minimal" = "Sade";
-"widget.entry.detail" = "Masaüstünde bir alıntı gösterir. Asıl kaydı açmak için tıklayın.";
+"widget.entry.detail" = "Bugünkü yazının ilk paragrafını gösterir. Yazmaya başlamak için tıkla.";

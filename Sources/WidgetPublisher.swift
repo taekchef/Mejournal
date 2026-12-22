@@ -17,22 +17,16 @@ extension WidgetSnapshot.Excerpt {
 }
 
 extension WidgetSnapshot {
-    /// Prefer this day in an earlier year. Otherwise show the last completed page,
-    /// or today if the journal has only just started.
-    static func excerptDay(_ written: Set<Day>, today: Day) -> Day? {
-        let past = written.lazy.filter { $0 < today }
-        return past.filter { $0.month == today.month && $0.day == today.day }.max()
-            ?? past.max() ?? (written.contains(today) ? today : nil)
-    }
-
     static func make(today: Day, written: Set<Day>, colors: WidgetColors, entryStyle: WidgetEntryStyle = .titlePage, entryEnabled: Bool,
                      read: (Day) throws -> Entry?) -> Self {
         let dates = written.filter { $0 <= today && Month(today).contains($0) }.sorted().map(\.iso)
         var snapshot = Self(colors: colors, entryStyle: entryStyle, recorded: dates, entryEnabled: entryEnabled)
-        if entryEnabled, let day = excerptDay(written, today: today) {
-            // A missing or unreadable entry must clear its quote without breaking either date widget.
-            snapshot.excerpt = (try? read(day)).flatMap(Excerpt.init(entry:))
-            if snapshot.excerpt == nil { snapshot.entryEnabled = false }
+        if entryEnabled, written.contains(today) {
+            guard let entry = try? read(today) else {
+                snapshot.entryEnabled = false
+                return snapshot
+            }
+            snapshot.excerpt = Excerpt(entry: entry)
         }
         return snapshot
     }
@@ -111,12 +105,13 @@ final class WidgetPublisher {
             let old = WidgetSnapshot.read(from: location)
             guard old != next else { return }
             try next.write(to: location)
+            let statusChanged = old?.recorded.contains(today.iso) != next.recorded.contains(today.iso)
             for kind in JournalWidget.allCases {
                 let changed: Bool
                 switch kind {
-                case .today: changed = old?.recorded.contains(today.iso) != next.recorded.contains(today.iso)
+                case .today: changed = statusChanged
                 case .month: changed = old?.recorded != next.recorded
-                case .entry: changed = old?.entryStyle != next.entryStyle || old?.excerpt != next.excerpt ||
+                case .entry: changed = statusChanged || old?.entryStyle != next.entryStyle || old?.excerpt != next.excerpt ||
                     old?.entryEnabled != next.entryEnabled
                 }
                 if changed || old?.colors[kind] != next.colors[kind] {
@@ -142,7 +137,7 @@ extension Journal {
         case .today, .month: target = today
         case .entry(let date):
             if let date, date > today || !written.contains(date) { return false }
-            target = date ?? WidgetSnapshot.excerptDay(written, today: today) ?? today
+            target = date ?? today
         }
         closeSearch()
         if day != target { show(target) }

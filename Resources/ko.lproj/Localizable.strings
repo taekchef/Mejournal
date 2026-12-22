@@ -185,6 +185,7 @@
 "widget.purple" = "보라";
 "widget.custom" = "사용자 지정";
 "widget.recorded" = "오늘 기록함.";
+"widget.unrecorded" = "아직 기록 없음.";
 "widget.open" = "Mejournal을 열어 일기를 확인하세요.";
 "widget.example" = "생각보다 바람이 거셌다. 해변엔 나 혼자였다.";
 "widget.today.detail" = "오늘 날짜와 기록 여부를 확인하고 오늘 일기를 엽니다.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "편지";
 "widget.style.vertical" = "세로쓰기";
 "widget.style.minimal" = "여백";
-"widget.entry.detail" = "데스크탑에 일기 일부를 표시합니다. 클릭하면 원문이 열립니다.";
+"widget.entry.detail" = "오늘 일기의 첫 문단을 보여 줍니다. 클릭하면 바로 쓸 수 있습니다.";

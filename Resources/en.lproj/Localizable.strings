@@ -185,6 +185,7 @@
 "widget.purple" = "Violet";
 "widget.custom" = "Custom";
 "widget.recorded" = "Entry written.";
+"widget.unrecorded" = "No entry yet.";
 "widget.open" = "Open Mejournal to see your entry.";
 "widget.example" = "The wind was stronger than I expected. I had the whole beach to myself.";
 "widget.today.detail" = "See whether you’ve written today. Open today’s page.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "Letter";
 "widget.style.vertical" = "Vertical";
 "widget.style.minimal" = "Minimal";
-"widget.entry.detail" = "Show an excerpt on your desktop. Click to open the original entry.";
+"widget.entry.detail" = "See the first paragraph of today’s entry. Click to start writing.";

@@ -119,8 +119,9 @@ struct Month: Hashable, Comparable {
 enum Clock {
     /// A diary day starts at 4 a.m.: anything typed before that still belongs to the evening before.
     static func today(now: Date = Date(), calendar: Calendar = .current) -> Day {
-        let shifted = calendar.date(byAdding: .hour, value: -4, to: now) ?? now
-        return localDate(shifted, calendar: calendar)
+        // Four hours of elapsed time can cross a daylight-saving transition.
+        let day = localDate(now, calendar: calendar)
+        return calendar.component(.hour, from: now) < 4 ? day.adding(days: -1) : day
     }
 
     static func nextRollover(after now: Date, calendar: Calendar = .current) -> Date {

@@ -74,10 +74,10 @@ const mejournalLanguages = {
     "path": "系统设置  →  隐私与安全性",
     "action": "向下找到 Mejournal，点击「仍要打开」。",
     "nav": "下载 ↓",
-    "bytes": 7312384,
+    "bytes": 7313920,
     "salute": "感谢[林圣]开源",
     "widgetsH": "小组件",
-    "widgetsInfo": "在 Mac 上添加「今日」「月历」或「日记」，点一下就能打开对应的页面。到「设置 → 小组件」选择四种日记样式，或为每个小组件单独选色。日记摘录只显示正文，批注留在应用里。"
+    "widgetsInfo": "在 Mac 上添加「今日」「月历」或「日记」，点一下就能打开对应的页面。到「设置 → 小组件」选择四种日记样式，或为每个小组件单独选色。「日记」显示今天的第一段正文，还没写时显示「今日未记」。批注留在应用里。"
   },
   "zh-Hant": {
     "name": "繁體中文",
@@ -153,10 +153,10 @@ const mejournalLanguages = {
     "path": "系統設定  →  隱私權與安全性",
     "action": "向下找到 Mejournal，按一下「強制打開」。",
     "nav": "下載 ↓",
-    "bytes": 7329792,
+    "bytes": 7326720,
     "salute": "感謝[林聖]開源",
     "widgetsH": "小工具",
-    "widgetsInfo": "在 Mac 上加入今日、月曆或日記小工具，按一下即可開啟對應頁面。在設定中可選四種日記樣式，也能分別調整顏色。日記摘錄只顯示內文，註記留在 App 裡。"
+    "widgetsInfo": "在 Mac 上加入今日、月曆或日記小工具，按一下即可開啟對應頁面。在設定中可選四種日記樣式，也能分別調整顏色。「日記」顯示今天的第一段內文，還沒寫時顯示「今日未記」。註記留在 App 裡。"
   },
   "en": {
     "name": "English",
@@ -232,10 +232,10 @@ const mejournalLanguages = {
     "path": "System Settings  →  Privacy & Security",
     "action": "Scroll to Mejournal and click Open Anyway.",
     "nav": "Download ↓",
-    "bytes": 7318016,
+    "bytes": 7320064,
     "salute": "Thanks to [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Add Today, a monthly calendar or an excerpt to your Mac. Click any widget to open its page. Choose from four excerpt layouts and set each widget’s accent color in Settings. Margin notes stay in the app."
+    "widgetsInfo": "Add Today, a monthly calendar or the first paragraph of today’s entry to your Mac. Click any widget to open its page. Choose from four excerpt layouts and set each widget’s accent color in Settings. Margin notes stay in the app."
   },
   "ja": {
     "name": "日本語",
@@ -311,10 +311,10 @@ const mejournalLanguages = {
     "path": "システム設定  →  プライバシーとセキュリティ",
     "action": "Mejournal の横にある「このまま開く」をクリックします。",
     "nav": "ダウンロード ↓",
-    "bytes": 7353856,
+    "bytes": 7336960,
     "salute": "[林圣]さんに感謝",
     "widgetsH": "ウィジェット",
-    "widgetsInfo": "Mac に今日、月間カレンダー、日記のウィジェットを追加できます。クリックすると該当のページが開きます。設定で日記の表示を4種類から選び、色も個別に変更できます。注釈はアプリ内だけに表示されます。"
+    "widgetsInfo": "Mac に今日、月間カレンダー、日記のウィジェットを追加できます。クリックすると該当のページが開きます。日記には今日の最初の段落が表示されます。設定で日記の表示を4種類から選び、色も個別に変更できます。注釈はアプリ内だけに表示されます。"
   },
   "ko": {
     "name": "한국어",
@@ -390,10 +390,10 @@ const mejournalLanguages = {
     "path": "시스템 설정  →  개인정보 보호 및 보안",
     "action": "Mejournal을 찾아 ‘그래도 열기’를 클릭하세요.",
     "nav": "다운로드 ↓",
-    "bytes": 7328256,
+    "bytes": 7325184,
     "salute": "[林圣] 님께 감사드립니다",
     "widgetsH": "위젯",
-    "widgetsInfo": "Mac에 오늘 날짜, 월간 달력 또는 일기 위젯을 추가하세요. 클릭하면 해당 페이지가 열립니다. 설정에서 일기 스타일 네 가지 중 하나를 고르고 위젯별로 색상을 바꿀 수 있습니다. 메모는 앱에서만 보입니다."
+    "widgetsInfo": "Mac에 오늘 날짜, 월간 달력 또는 일기 위젯을 추가하세요. 클릭하면 해당 페이지가 열립니다. 일기 위젯에는 오늘 쓴 첫 문단이 표시됩니다. 설정에서 일기 스타일 네 가지 중 하나를 고르고 위젯별로 색상을 바꿀 수 있습니다. 메모는 앱에서만 보입니다."
   },
   "de": {
     "name": "Deutsch",
@@ -469,10 +469,10 @@ const mejournalLanguages = {
     "path": "Systemeinstellungen  →  Datenschutz und Sicherheit",
     "action": "Suche Mejournal und klicke auf „Dennoch öffnen“.",
     "nav": "Laden ↓",
-    "bytes": 7362560,
+    "bytes": 7341056,
     "salute": "Danke an [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Füge auf dem Mac das heutige Datum, einen Monatskalender oder einen Tagebuchauszug hinzu. Ein Klick öffnet die passende Seite. Wähle in den Einstellungen eines von vier Layouts und für jedes Widget eine eigene Akzentfarbe. Randnotizen bleiben in der App."
+    "widgetsInfo": "Füge auf dem Mac das heutige Datum, einen Monatskalender oder den ersten Absatz des heutigen Eintrags hinzu. Ein Klick öffnet die passende Seite. Wähle in den Einstellungen eines von vier Layouts und für jedes Widget eine eigene Akzentfarbe. Randnotizen bleiben in der App."
   },
   "es": {
     "name": "Español",
@@ -548,10 +548,10 @@ const mejournalLanguages = {
     "path": "Ajustes del Sistema  →  Privacidad y seguridad",
     "action": "Busca Mejournal y haz clic en «Abrir igualmente».",
     "nav": "Descargar ↓",
-    "bytes": 7339008,
+    "bytes": 7331840,
     "salute": "Gracias a [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Añade a tu Mac la fecha de hoy, un calendario mensual o un fragmento del diario. Haz clic para abrir la página. En Ajustes puedes elegir entre cuatro estilos de fragmento y cambiar el color de cada widget. Las notas al margen se quedan en la app."
+    "widgetsInfo": "Añade a tu Mac la fecha de hoy, un calendario mensual o el primer párrafo de la entrada de hoy. Haz clic para abrir la página. En Ajustes puedes elegir entre cuatro estilos de fragmento y cambiar el color de cada widget. Las notas al margen se quedan en la app."
   },
   "fr": {
     "name": "Français",
@@ -627,10 +627,10 @@ const mejournalLanguages = {
     "path": "Réglages Système  →  Confidentialité et sécurité",
     "action": "Repérez Mejournal et cliquez sur « Ouvrir quand même ».",
     "nav": "Télécharger ↓",
-    "bytes": 7364096,
+    "bytes": 7343104,
     "salute": "Merci à [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Ajoutez la date du jour, le calendrier du mois ou un extrait du journal sur votre Mac. Un clic ouvre la page correspondante. Dans les réglages, choisissez parmi quatre mises en page et personnalisez la couleur de chaque widget. Les notes en marge restent dans l’app."
+    "widgetsInfo": "Ajoutez la date du jour, le calendrier du mois ou le premier paragraphe du jour sur votre Mac. Un clic ouvre la page correspondante. Dans les réglages, choisissez parmi quatre mises en page et personnalisez la couleur de chaque widget. Les notes en marge restent dans l’app."
   },
   "it": {
     "name": "Italiano",
@@ -706,10 +706,10 @@ const mejournalLanguages = {
     "path": "Impostazioni di Sistema  →  Privacy e sicurezza",
     "action": "Trova Mejournal e fai clic su “Apri comunque”.",
     "nav": "Scarica ↓",
-    "bytes": 7330304,
+    "bytes": 7327232,
     "salute": "Grazie a [林圣]",
     "widgetsH": "Widget",
-    "widgetsInfo": "Aggiungi al Mac la data di oggi, un calendario mensile o un brano del diario. Fai clic per aprire la pagina. Nelle impostazioni puoi scegliere fra quattro stili e cambiare il colore di ciascun widget. Le note a margine restano nell’app."
+    "widgetsInfo": "Aggiungi al Mac la data di oggi, un calendario mensile o il primo paragrafo del diario di oggi. Fai clic per aprire la pagina. Nelle impostazioni puoi scegliere fra quattro stili e cambiare il colore di ciascun widget. Le note a margine restano nell’app."
   },
   "nl": {
     "name": "Nederlands",
@@ -785,10 +785,10 @@ const mejournalLanguages = {
     "path": "Systeeminstellingen  →  Privacy en beveiliging",
     "action": "Zoek Mejournal en klik op ‘Open toch’.",
     "nav": "Download ↓",
-    "bytes": 7318528,
+    "bytes": 7321088,
     "salute": "Met dank aan [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Voeg de datum, een maandkalender of een dagboekfragment toe aan je Mac. Klik om de bijbehorende pagina te openen. Kies in de instellingen uit vier stijlen en geef elke widget een eigen kleur. Kanttekeningen blijven in de app."
+    "widgetsInfo": "Voeg de datum, een maandkalender of de eerste alinea van vandaag toe aan je Mac. Klik om de bijbehorende pagina te openen. Kies in de instellingen uit vier stijlen en geef elke widget een eigen kleur. Kanttekeningen blijven in de app."
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -864,10 +864,10 @@ const mejournalLanguages = {
     "path": "Ajustes do Sistema  →  Privacidade e Segurança",
     "action": "Localize o Mejournal e clique em “Abrir Mesmo Assim”.",
     "nav": "Baixar ↓",
-    "bytes": 7356416,
+    "bytes": 7339520,
     "salute": "Agradecemos a [林圣]",
     "widgetsH": "Widgets",
-    "widgetsInfo": "Adicione ao Mac a data de hoje, um calendário mensal ou um trecho do diário. Clique para abrir a página. Nos ajustes, escolha entre quatro estilos e defina a cor de cada widget. As notas à margem ficam no app."
+    "widgetsInfo": "Adicione ao Mac a data de hoje, um calendário mensal ou o primeiro parágrafo do registro de hoje. Clique para abrir a página. Nos ajustes, escolha entre quatro estilos e defina a cor de cada widget. As notas à margem ficam no app."
   },
   "ru": {
     "name": "Русский",
@@ -943,10 +943,10 @@ const mejournalLanguages = {
     "path": "Системные настройки  →  Конфиденциальность и безопасность",
     "action": "Найдите Mejournal и нажмите «Подтвердить вход».",
     "nav": "Скачать ↓",
-    "bytes": 7378432,
+    "bytes": 7355392,
     "salute": "Спасибо, [林圣]",
     "widgetsH": "Виджеты",
-    "widgetsInfo": "Добавьте на Mac сегодняшнюю дату, календарь на месяц или отрывок из дневника. Нажмите, чтобы открыть страницу. В настройках можно выбрать один из четырёх стилей записи и задать цвет для каждого виджета. Заметки на полях остаются в приложении."
+    "widgetsInfo": "Добавьте на Mac сегодняшнюю дату, календарь на месяц или первый абзац сегодняшней записи. Нажмите, чтобы открыть страницу. В настройках можно выбрать один из четырёх стилей записи и задать цвет для каждого виджета. Заметки на полях остаются в приложении."
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1023,9 +1023,9 @@ const mejournalLanguages = {
     "action": "Cari Mejournal lalu klik “Tetap Buka”.",
     "nav": "Unduh ↓",
     "salute": "Terima kasih, [林圣]",
-    "bytes": 7329792,
+    "bytes": 7326208,
     "widgetsH": "Widget",
-    "widgetsInfo": "Tambahkan tanggal hari ini, kalender bulanan, atau kutipan jurnal ke Mac. Klik untuk membuka halamannya. Di Pengaturan, pilih satu dari empat gaya kutipan dan ubah warna tiap widget. Catatan pinggir hanya tampil di app."
+    "widgetsInfo": "Tambahkan tanggal hari ini, kalender bulanan, atau paragraf pertama jurnal hari ini ke Mac. Klik untuk membuka halamannya. Di Pengaturan, pilih satu dari empat gaya kutipan dan ubah warna tiap widget. Catatan pinggir hanya tampil di app."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1102,9 +1102,9 @@ const mejournalLanguages = {
     "action": "Tìm Mejournal và bấm “Vẫn mở”.",
     "nav": "Tải về ↓",
     "salute": "Cảm ơn [林圣]",
-    "bytes": 7328768,
+    "bytes": 7325184,
     "widgetsH": "Tiện ích",
-    "widgetsInfo": "Thêm ngày hôm nay, lịch tháng hoặc một đoạn nhật ký vào máy Mac. Bấm để mở trang tương ứng. Trong Cài đặt, chọn một trong bốn kiểu trình bày và đặt màu riêng cho từng tiện ích. Ghi chú bên lề chỉ hiện trong ứng dụng."
+    "widgetsInfo": "Thêm ngày hôm nay, lịch tháng hoặc đoạn đầu của nhật ký hôm nay vào máy Mac. Bấm để mở trang tương ứng. Trong Cài đặt, chọn một trong bốn kiểu trình bày và đặt màu riêng cho từng tiện ích. Ghi chú bên lề chỉ hiện trong ứng dụng."
   },
   "tr": {
     "name": "Türkçe",
@@ -1181,9 +1181,9 @@ const mejournalLanguages = {
     "action": "Mejournal’ı bul ve “Yine de Aç” düğmesini tıkla.",
     "nav": "İndir ↓",
     "salute": "Teşekkürler [林圣]",
-    "bytes": 7323136,
+    "bytes": 7324160,
     "widgetsH": "Araç Takımları",
-    "widgetsInfo": "Mac’inize bugünün tarihini, aylık takvimi veya günlüğünüzden bir alıntıyı ekleyin. Sayfayı açmak için tıklayın. Ayarlar’da dört alıntı stilinden birini seçip her araç takımının rengini ayrı ayrı ayarlayabilirsiniz. Kenar notları uygulamada kalır."
+    "widgetsInfo": "Mac’inize bugünün tarihini, aylık takvimi veya bugünkü günlük yazınızın ilk paragrafını ekleyin. Sayfayı açmak için tıklayın. Ayarlar’da dört alıntı stilinden birini seçip her araç takımının rengini ayrı ayrı ayarlayabilirsiniz. Kenar notları uygulamada kalır."
   },
   "pl": {
     "name": "Polski",
@@ -1260,8 +1260,8 @@ const mejournalLanguages = {
     "action": "Znajdź Mejournal i kliknij „Otwórz mimo to”.",
     "nav": "Pobierz ↓",
     "salute": "Dziękujemy, [林圣]",
-    "bytes": 7354368,
+    "bytes": 7337472,
     "widgetsH": "Widżety",
-    "widgetsInfo": "Dodaj na Macu dzisiejszą datę, kalendarz miesięczny lub fragment wpisu. Kliknij, aby otworzyć stronę. W ustawieniach wybierz jeden z czterech stylów i nadaj każdemu widżetowi własny kolor. Notatki na marginesie pozostają w aplikacji."
+    "widgetsInfo": "Dodaj na Macu dzisiejszą datę, kalendarz miesięczny lub pierwszy akapit dzisiejszego wpisu. Kliknij, aby otworzyć stronę. W ustawieniach wybierz jeden z czterech stylów i nadaj każdemu widżetowi własny kolor. Notatki na marginesie pozostają w aplikacji."
   }
 };

@@ -1,0 +1,130 @@
+{
+  "zh-Hans": [
+    {
+      "title": "修复",
+      "items": [
+        "「日记」小组件会在保存后显示今天的第一段正文。今天还没写或已清空时，显示「今日未记」，点一下就能开始写。"
+      ]
+    }
+  ],
+  "zh-Hant": [
+    {
+      "title": "修正",
+      "items": [
+        "「日記」小工具會在儲存後顯示今天的第一段內文。還沒寫或已清空時，顯示「今日未記」，按一下就能開始寫。"
+      ]
+    }
+  ],
+  "en": [
+    {
+      "title": "Fixes",
+      "items": [
+        "The Journal widget now shows today’s first paragraph as you save. If today’s page is empty, it shows “No entry yet.” Click to start writing."
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "title": "修正",
+      "items": [
+        "「日記」ウィジェットに、保存した今日の日記の最初の段落が表示されます。今日のページが空なら「今日は未記入。」と表示され、クリックして書き始められます。"
+      ]
+    }
+  ],
+  "ko": [
+    {
+      "title": "오류 수정",
+      "items": [
+        "이제 일기를 저장하면 일기 위젯에 오늘 쓴 첫 문단이 표시됩니다. 오늘 페이지가 비어 있으면 “아직 기록 없음.”이 표시됩니다. 클릭하면 바로 쓸 수 있습니다."
+      ]
+    }
+  ],
+  "de": [
+    {
+      "title": "Fehlerbehebungen",
+      "items": [
+        "Das Tagebuch-Widget zeigt nach dem Speichern den ersten Absatz des heutigen Eintrags. Ist die Seite leer, erscheint „Noch kein Eintrag.“ Mit einem Klick kannst du losschreiben."
+      ]
+    }
+  ],
+  "es": [
+    {
+      "title": "Correcciones",
+      "items": [
+        "Al guardar, el widget Diario muestra el primer párrafo de hoy. Si la página está vacía, verás «Aún sin entrada». Haz clic para empezar a escribir."
+      ]
+    }
+  ],
+  "fr": [
+    {
+      "title": "Correctifs",
+      "items": [
+        "Le widget Journal affiche le premier paragraphe du jour dès l’enregistrement. Si la page est vide, il indique « Rien écrit ce jour ». Cliquez pour commencer à écrire."
+      ]
+    }
+  ],
+  "it": [
+    {
+      "title": "Correzioni",
+      "items": [
+        "Il widget Diario mostra il primo paragrafo di oggi al salvataggio. Se la pagina è vuota, appare «Ancora da scrivere». Fai clic per iniziare a scrivere."
+      ]
+    }
+  ],
+  "nl": [
+    {
+      "title": "Oplossingen",
+      "items": [
+        "Na het opslaan toont de dagboekwidget de eerste alinea van vandaag. Is de pagina leeg, dan zie je ‘Nog niets geschreven.’ Klik om te beginnen met schrijven."
+      ]
+    }
+  ],
+  "pt-BR": [
+    {
+      "title": "Correções",
+      "items": [
+        "Ao salvar, o widget Diário mostra o primeiro parágrafo de hoje. Se a página estiver vazia, você verá “Sem registro hoje”. Clique para começar a escrever."
+      ]
+    }
+  ],
+  "ru": [
+    {
+      "title": "Исправления",
+      "items": [
+        "После сохранения виджет «Дневник» показывает первый абзац сегодняшней записи. Если страница пуста, появится надпись «Записи пока нет». Нажмите, чтобы начать писать."
+      ]
+    }
+  ],
+  "id": [
+    {
+      "title": "Perbaikan",
+      "items": [
+        "Setelah disimpan, paragraf pertama hari ini muncul di widget Jurnal. Jika halaman hari ini kosong, widget menampilkan “Belum ditulis”. Klik untuk mulai menulis."
+      ]
+    }
+  ],
+  "vi": [
+    {
+      "title": "Sửa lỗi",
+      "items": [
+        "Khi bạn lưu, tiện ích Nhật ký hiển thị đoạn đầu của bài viết hôm nay. Nếu trang còn trống, tiện ích hiển thị “Chưa ghi hôm nay”. Bấm để bắt đầu viết."
+      ]
+    }
+  ],
+  "tr": [
+    {
+      "title": "Düzeltmeler",
+      "items": [
+        "Günlük araç takımı, kaydettiğinde bugünkü yazının ilk paragrafını gösterir. Sayfa boşsa “Henüz yazılmadı.” yazar. Yazmaya başlamak için tıkla."
+      ]
+    }
+  ],
+  "pl": [
+    {
+      "title": "Poprawki",
+      "items": [
+        "Po zapisaniu widżet Dziennik pokazuje pierwszy akapit dzisiejszego wpisu. Jeśli strona jest pusta, pojawi się komunikat „Brak wpisu”. Kliknij, aby zacząć pisać."
+      ]
+    }
+  ]
+}

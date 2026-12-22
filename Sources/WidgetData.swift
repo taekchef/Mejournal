@@ -96,6 +96,18 @@ struct WidgetSnapshot: Codable, Equatable {
     var excerpt: Excerpt?
     var entryEnabled = false
 
+    func writingStatus(on day: Day) -> String {
+        tr(recorded.contains(day.iso) ? "widget.recorded" : "widget.unrecorded")
+    }
+
+    /// The app may be closed when the next timeline entry takes effect at 4 a.m.
+    func forWidget(_ kind: JournalWidget, on day: Day) -> Self {
+        var data = self
+        if kind != .entry || excerpt?.date != day.iso { data.excerpt = nil }
+        if kind == .entry { data.recorded = recorded.filter { $0 == day.iso } }
+        return data
+    }
+
     // The extension's NSHomeDirectory points inside its sandbox. Its only file grant is
     // for this exact cache file relative to the account home, even in local ad-hoc builds.
     static var location: URL? {

@@ -4,13 +4,19 @@ import WidgetKit
 struct JournalTimeline: TimelineEntry {
     let date: Date
     let snapshot: WidgetSnapshot
-    var today: Day { Clock.today(now: date) }
+    let today: Day
+
+    init(date: Date, kind: JournalWidget, snapshot: WidgetSnapshot) {
+        self.date = date
+        today = Clock.today(now: date)
+        self.snapshot = snapshot.forWidget(kind, on: today)
+    }
 
     func route(_ kind: JournalWidget) -> WidgetRoute {
         switch kind {
         case .today: return .today
         case .month: return .month
-        case .entry: return .entry(snapshot.excerpt.flatMap { Day(iso: $0.date) })
+        case .entry: return .entry(snapshot.excerpt == nil ? nil : today)
         }
     }
 }
@@ -23,20 +29,17 @@ struct JournalProvider: TimelineProvider {
     private func preview() -> JournalTimeline {
         let now = Date()
         let day = Clock.today(now: now)
-        let sample = WidgetSnapshot.Excerpt(date: day.adding(days: -1).iso, text: tr("widget.example"))
-        return JournalTimeline(date: now, snapshot: WidgetSnapshot(excerpt: sample))
+        let sample = WidgetSnapshot.Excerpt(date: day.iso, text: tr("widget.example"))
+        return JournalTimeline(date: now, kind: kind, snapshot: WidgetSnapshot(excerpt: sample, entryEnabled: true))
     }
 
     func getSnapshot(in context: Context, completion: @escaping (JournalTimeline) -> Void) {
         // The gallery never previews a personal journal.
-        completion(context.isPreview ? preview() : JournalTimeline(date: Date(), snapshot: snapshot()))
+        completion(context.isPreview ? preview() : JournalTimeline(date: Date(), kind: kind, snapshot: snapshot()))
     }
 
     private func snapshot() -> WidgetSnapshot {
-        var data = WidgetSnapshot.read(from: WidgetSnapshot.location) ?? WidgetSnapshot()
-        if kind != .entry { data.excerpt = nil }
-        if kind == .entry { data.recorded = [] }
-        return data
+        WidgetSnapshot.read(from: WidgetSnapshot.location) ?? WidgetSnapshot()
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<JournalTimeline>) -> Void) {
@@ -44,7 +47,7 @@ struct JournalProvider: TimelineProvider {
         let now = Date()
         let next = Clock.nextRollover(after: now)
         // Carry tomorrow's date in the timeline even if the system delays the reload.
-        let entries = [now, next].map { JournalTimeline(date: $0, snapshot: data) }
+        let entries = [now, next].map { JournalTimeline(date: $0, kind: kind, snapshot: data) }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 }

@@ -1,16 +1,10 @@
 {
-  "build" : 20,
+  "build" : 21,
   "notes" : {
     "de" : [
       {
         "items" : [
-          "Mejournal fragt vor dem Neustart zum Symbolwechsel nach. Das neue Symbol erscheint auch im Finder."
-        ],
-        "title" : "Verbesserungen"
-      },
-      {
-        "items" : [
-          "Unscharfe Kanten und blasse Schrift bei alternativen Dock-Symbolen sind behoben. macOS zeichnet alle sechs Symbole."
+          "Das Tagebuch-Widget zeigt nach dem Speichern den ersten Absatz des heutigen Eintrags. Ist die Seite leer, erscheint „Noch kein Eintrag.“ Mit einem Klick kannst du losschreiben."
         ],
         "title" : "Fehlerbehebungen"
       }
@@ -18,13 +12,7 @@
     "en" : [
       {
         "items" : [
-          "Mejournal now asks before restarting to apply your new icon. Finder shows it too."
-        ],
-        "title" : "Improvements"
-      },
-      {
-        "items" : [
-          "Fixed soft edges and faint lettering on alternate Dock icons. macOS now draws all six designs."
+          "The Journal widget now shows today’s first paragraph as you save. If today’s page is empty, it shows “No entry yet.” Click to start writing."
         ],
         "title" : "Fixes"
       }
@@ -32,13 +20,7 @@
     "es" : [
       {
         "items" : [
-          "Mejournal pide confirmación antes de reiniciarse para cambiar el icono. También cambia en el Finder."
-        ],
-        "title" : "Mejoras"
-      },
-      {
-        "items" : [
-          "Corregimos los bordes borrosos y las letras tenues en el Dock. macOS dibuja los seis iconos."
+          "Al guardar, el widget Diario muestra el primer párrafo de hoy. Si la página está vacía, verás «Aún sin entrada». Haz clic para empezar a escribir."
         ],
         "title" : "Correcciones"
       }
@@ -46,13 +28,7 @@
     "fr" : [
       {
         "items" : [
-          "Mejournal demande confirmation avant de redémarrer pour changer l’icône. Le Finder affiche aussi la nouvelle icône."
-        ],
-        "title" : "Améliorations"
-      },
-      {
-        "items" : [
-          "Les contours flous et le texte pâle dans le Dock ont été corrigés. macOS dessine les six icônes."
+          "Le widget Journal affiche le premier paragraphe du jour dès l’enregistrement. Si la page est vide, il indique « Rien écrit ce jour ». Cliquez pour commencer à écrire."
         ],
         "title" : "Correctifs"
       }
@@ -60,13 +36,7 @@
     "id" : [
       {
         "items" : [
-          "Mejournal meminta konfirmasi sebelum memulai ulang untuk mengganti ikon. Ikon di Finder juga berubah."
-        ],
-        "title" : "Peningkatan"
-      },
-      {
-        "items" : [
-          "Tepi buram dan tulisan pudar pada ikon Dock telah diperbaiki. Kini macOS menggambar keenam ikon."
+          "Setelah disimpan, paragraf pertama hari ini muncul di widget Jurnal. Jika halaman hari ini kosong, widget menampilkan “Belum ditulis”. Klik untuk mulai menulis."
         ],
         "title" : "Perbaikan"
       }
@@ -74,13 +44,7 @@
     "it" : [
       {
         "items" : [
-          "Mejournal chiede conferma prima di riavviarsi per cambiare icona. La nuova icona appare anche nel Finder."
-        ],
-        "title" : "Miglioramenti"
-      },
-      {
-        "items" : [
-          "Corretti i bordi sfocati e le lettere sbiadite delle icone nel Dock. Ora macOS disegna tutte e sei le icone."
+          "Il widget Diario mostra il primo paragrafo di oggi al salvataggio. Se la pagina è vuota, appare «Ancora da scrivere». Fai clic per iniziare a scrivere."
         ],
         "title" : "Correzioni"
       }
@@ -88,13 +52,7 @@
     "ja" : [
       {
         "items" : [
-          "アイコンを変更する前に再起動の確認が表示されます。Finder にも反映されます。"
-        ],
-        "title" : "改善"
-      },
-      {
-        "items" : [
-          "Dock でアイコンの輪郭や文字がぼやける問題を修正しました。全6種類を macOS が描画します。"
+          "「日記」ウィジェットに、保存した今日の日記の最初の段落が表示されます。今日のページが空なら「今日は未記入。」と表示され、クリックして書き始められます。"
         ],
         "title" : "修正"
       }
@@ -102,13 +60,7 @@
     "ko" : [
       {
         "items" : [
-          "아이콘 변경 시 앱을 다시 시작할지 묻습니다. Finder에도 새 아이콘이 표시됩니다."
-        ],
-        "title" : "개선 사항"
-      },
-      {
-        "items" : [
-          "Dock에서 아이콘 테두리와 글자가 흐릿해지는 문제를 수정했습니다. 여섯 가지 모두 macOS가 그립니다."
+          "이제 일기를 저장하면 일기 위젯에 오늘 쓴 첫 문단이 표시됩니다. 오늘 페이지가 비어 있으면 “아직 기록 없음.”이 표시됩니다. 클릭하면 바로 쓸 수 있습니다."
         ],
         "title" : "오류 수정"
       }
@@ -116,13 +68,7 @@
     "nl" : [
       {
         "items" : [
-          "Mejournal vraagt om bevestiging voordat de app opnieuw start. Het nieuwe symbool verschijnt ook in de Finder."
-        ],
-        "title" : "Verbeteringen"
-      },
-      {
-        "items" : [
-          "Vage randen en fletse letters in het Dock zijn verholpen. macOS tekent nu alle zes symbolen."
+          "Na het opslaan toont de dagboekwidget de eerste alinea van vandaag. Is de pagina leeg, dan zie je ‘Nog niets geschreven.’ Klik om te beginnen met schrijven."
         ],
         "title" : "Oplossingen"
       }
@@ -130,13 +76,7 @@
     "pl" : [
       {
         "items" : [
-          "Mejournal prosi o potwierdzenie ponownego uruchomienia przy zmianie ikony. Nowa ikona pojawia się też w Finderze."
-        ],
-        "title" : "Ulepszenia"
-      },
-      {
-        "items" : [
-          "Poprawiono rozmyte krawędzie i blade litery w Docku. Wszystkie sześć ikon rysuje teraz macOS."
+          "Po zapisaniu widżet Dziennik pokazuje pierwszy akapit dzisiejszego wpisu. Jeśli strona jest pusta, pojawi się komunikat „Brak wpisu”. Kliknij, aby zacząć pisać."
         ],
         "title" : "Poprawki"
       }
@@ -144,13 +84,7 @@
     "pt-BR" : [
       {
         "items" : [
-          "O Mejournal pede confirmação antes de reiniciar para mudar o ícone. O Finder também mostra o novo ícone."
-        ],
-        "title" : "Melhorias"
-      },
-      {
-        "items" : [
-          "Corrigimos as bordas desfocadas e as letras apagadas no Dock. O macOS desenha os seis ícones."
+          "Ao salvar, o widget Diário mostra o primeiro parágrafo de hoje. Se a página estiver vazia, você verá “Sem registro hoje”. Clique para começar a escrever."
         ],
         "title" : "Correções"
       }
@@ -158,13 +92,7 @@
     "ru" : [
       {
         "items" : [
-          "Mejournal запрашивает подтверждение перед перезапуском для смены значка. Значок меняется и в Finder."
-        ],
-        "title" : "Улучшения"
-      },
-      {
-        "items" : [
-          "Исправлены размытые края и бледные буквы значков в Dock. Все шесть значков теперь рисует macOS."
+          "После сохранения виджет «Дневник» показывает первый абзац сегодняшней записи. Если страница пуста, появится надпись «Записи пока нет». Нажмите, чтобы начать писать."
         ],
         "title" : "Исправления"
       }
@@ -172,13 +100,7 @@
     "tr" : [
       {
         "items" : [
-          "Mejournal, simgeyi değiştirmek için yeniden başlamadan önce onay ister. Yeni simge Finder’da da görünür."
-        ],
-        "title" : "İyileştirmeler"
-      },
-      {
-        "items" : [
-          "Dock simgelerindeki bulanık kenarlar ve soluk harfler düzeltildi. Artık altı simgeyi de macOS çiziyor."
+          "Günlük araç takımı, kaydettiğinde bugünkü yazının ilk paragrafını gösterir. Sayfa boşsa “Henüz yazılmadı.” yazar. Yazmaya başlamak için tıkla."
         ],
         "title" : "Düzeltmeler"
       }
@@ -186,13 +108,7 @@
     "vi" : [
       {
         "items" : [
-          "Mejournal hỏi trước khi khởi động lại để đổi biểu tượng. Finder cũng hiện biểu tượng mới."
-        ],
-        "title" : "Cải tiến"
-      },
-      {
-        "items" : [
-          "Đã sửa đường viền mờ và chữ nhạt trên Dock. Giờ đây macOS vẽ cả sáu biểu tượng."
+          "Khi bạn lưu, tiện ích Nhật ký hiển thị đoạn đầu của bài viết hôm nay. Nếu trang còn trống, tiện ích hiển thị “Chưa ghi hôm nay”. Bấm để bắt đầu viết."
         ],
         "title" : "Sửa lỗi"
       }
@@ -200,13 +116,7 @@
     "zh-Hans" : [
       {
         "items" : [
-          "切换图标前会提示重启 Mejournal。新图标也会显示在访达中。"
-        ],
-        "title" : "改进"
-      },
-      {
-        "items" : [
-          "修复备用图标在程序坞里边缘发虚、字标不清的问题。六款图标现在都由系统绘制。"
+          "「日记」小组件会在保存后显示今天的第一段正文。今天还没写或已清空时，显示「今日未记」，点一下就能开始写。"
         ],
         "title" : "修复"
       }
@@ -214,21 +124,15 @@
     "zh-Hant" : [
       {
         "items" : [
-          "更換圖像前會提示重新開啟 Mejournal。Finder 也會顯示新圖像。"
-        ],
-        "title" : "改進"
-      },
-      {
-        "items" : [
-          "修正其他圖像在 Dock 裡邊緣模糊、文字不清的問題。六款圖像都由系統繪製。"
+          "「日記」小工具會在儲存後顯示今天的第一段內文。還沒寫或已清空時，顯示「今日未記」，按一下就能開始寫。"
         ],
         "title" : "修正"
       }
     ]
   },
-  "notesSignature" : "j6L112m3YputNrWlKTjV4cfUINqJCJRnQyIiTkIu8QROT5A+itdvN0uo07vsGFfzdf+r57EPgJCwb5rySBj7DA==",
-  "sha256" : "ed91ec92d649009e74298fdbae1d8c7891f38c15473448aa4ebc8686a5d39dcb",
-  "signature" : "KWE4b0YXPgPqeg43EaGbJ9vV9arJHTkb7Vd08BiKom9Zp0asFG84FQaivuGqxcrDDC+dwEn8b8FqsFvles6JDw==",
-  "size" : 7856878,
-  "version" : "1.2.4"
+  "notesSignature" : "lo7AazWTejHjeBQWxW6NgbJsfXx4mhDZewNBP+iTMfr+w0QhvvQwEZYASmU3hsjf946OAgJXwIzAPFWvxGBtCQ==",
+  "sha256" : "cc5167e9b6fb1cd27df1d1b2bf14101e2aef27cbe8fa69f7a539b3a79fdb8a2f",
+  "signature" : "1NBXmpgEFKuGpdSZuvjSeRwBXQvkG5aWh/DzNVL6fVQP/mnWCgb/Dvt8cDczLE5n763ZLiM1+KX90U361HODCQ==",
+  "size" : 7856994,
+  "version" : "1.2.5"
 }

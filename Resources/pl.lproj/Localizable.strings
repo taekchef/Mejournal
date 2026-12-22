@@ -185,6 +185,7 @@
 "widget.purple" = "Fiolet";
 "widget.custom" = "Własny";
 "widget.recorded" = "Wpis gotowy.";
+"widget.unrecorded" = "Brak wpisu.";
 "widget.open" = "Otwórz Mejournal, by przeczytać wpis.";
 "widget.example" = "Wiatr był silniejszy niż zwykle. Cała plaża była tylko dla mnie.";
 "widget.today.detail" = "Sprawdź, czy jest już wpis na dziś, i otwórz dzisiejszą stronę.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "List";
 "widget.style.vertical" = "Pionowy";
 "widget.style.minimal" = "Minimalistyczny";
-"widget.entry.detail" = "Pokazuje fragment na biurku. Kliknij, aby otworzyć cały wpis.";
+"widget.entry.detail" = "Wyświetla pierwszy akapit dzisiejszego wpisu. Kliknij, aby zacząć pisać.";

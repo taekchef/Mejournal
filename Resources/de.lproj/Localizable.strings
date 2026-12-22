@@ -185,6 +185,7 @@
 "widget.purple" = "Violett";
 "widget.custom" = "Eigene";
 "widget.recorded" = "Heute geschrieben.";
+"widget.unrecorded" = "Noch kein Eintrag.";
 "widget.open" = "Mejournal öffnen, um den Eintrag zu lesen.";
 "widget.example" = "Der Wind war stärker als erwartet. Ich hatte den Strand für mich allein.";
 "widget.today.detail" = "Zeigt, ob du heute geschrieben hast. Öffnet die heutige Seite.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "Brief";
 "widget.style.vertical" = "Vertikal";
 "widget.style.minimal" = "Minimal";
-"widget.entry.detail" = "Zeigt einen Auszug auf dem Schreibtisch. Klicke darauf, um den Eintrag zu öffnen.";
+"widget.entry.detail" = "Zeigt den ersten Absatz des heutigen Eintrags. Zum Schreiben klicken.";

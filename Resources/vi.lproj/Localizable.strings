@@ -185,6 +185,7 @@
 "widget.purple" = "Tím";
 "widget.custom" = "Tùy chọn";
 "widget.recorded" = "Đã ghi hôm nay.";
+"widget.unrecorded" = "Chưa ghi hôm nay.";
 "widget.open" = "Mở Mejournal để xem nhật ký.";
 "widget.example" = "Gió mạnh hơn tôi tưởng. Chỉ có mình tôi trên bãi biển.";
 "widget.today.detail" = "Xem hôm nay đã viết chưa và mở trang hôm nay.";
@@ -194,4 +195,4 @@
 "widget.style.letter" = "Thư tay";
 "widget.style.vertical" = "Chữ dọc";
 "widget.style.minimal" = "Tối giản";
-"widget.entry.detail" = "Hiển thị đoạn trích trên màn hình nền. Bấm để mở bài viết gốc.";
+"widget.entry.detail" = "Hiển thị đoạn đầu của nhật ký hôm nay. Bấm để bắt đầu viết.";

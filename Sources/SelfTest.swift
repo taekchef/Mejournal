@@ -87,21 +87,37 @@ enum SelfTest {
         check(metadata.excerpt == nil && metadata.recorded == [past.iso, today.iso],
               "only recorded dates through today in this month go to the calendar")
         let quote = Note(paragraph: 1, text: "好安静。", date: today.iso, start: 2, end: 4)
-        let entry = Entry(date: anniversary.iso, body: "<p>第一段。</p><p>🌊<strong>海边</strong>。</p>", notes: [quote])
+        let entry = Entry(date: today.iso, body: "<p>第一段。</p><p>🌊<strong>海边</strong>。</p>", notes: [quote])
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(suite)
         defer { try? FileManager.default.removeItem(at: root) }
         let store = Store(root: root)
         try! store.write(entry)
         let snapshot = WidgetSnapshot.make(today: today, written: written, colors: saved,
                                            entryStyle: .vertical, entryEnabled: true, read: store.read)
-        check(snapshot.excerpt == .init(date: anniversary.iso, text: "第一段。") && snapshot.entryStyle == .vertical,
-              "the anniversary uses the first paragraph regardless of the annotated passage")
+        check(snapshot.excerpt == .init(date: today.iso, text: "第一段。") && snapshot.entryStyle == .vertical,
+              "today's first paragraph takes precedence over past entries and anniversaries")
         let image = "<p><img src=\"2026-12-07/abc.jpg\"></p>"
         check(WidgetSnapshot.Excerpt(entry: Entry(date: today.iso, body: image, notes: [quote])) == nil &&
               WidgetSnapshot.Excerpt(entry: Entry(date: today.iso, body: image + "<p>🌊<b>海边</b>。</p>"))?.text == "🌊海边。",
               "notes and image paths never substitute for a paragraph of prose")
-        check(WidgetSnapshot.excerptDay([past, today], today: today) == past &&
-              WidgetSnapshot.excerptDay([today], today: today) == today, "without an anniversary prefer the last finished page")
+        let blank = WidgetSnapshot.make(today: today, written: written.subtracting([today]), colors: saved,
+                                        entryEnabled: true) { _ in
+            check(false, "an empty day never reads a different page")
+            return nil
+        }
+        check(blank.entryEnabled && blank.excerpt == nil && blank.writingStatus(on: today) == tr("widget.unrecorded"),
+              "an empty day shows the unwritten status even with yesterday and an anniversary")
+        let tomorrow = today.adding(days: 1)
+        let next = snapshot.forWidget(.entry, on: tomorrow)
+        check(next.excerpt == nil && next.writingStatus(on: tomorrow) == tr("widget.unrecorded") &&
+              snapshot.forWidget(.entry, on: today).excerpt == snapshot.excerpt &&
+              snapshot.forWidget(.month, on: today).excerpt == nil,
+              "the next timeline entry drops yesterday's prose even when the app is closed")
+        let photo = WidgetSnapshot.make(today: today, written: written, colors: saved, entryEnabled: true) { _ in
+            Entry(date: today.iso, body: image, notes: [quote])
+        }
+        check(photo.entryEnabled && photo.excerpt == nil && photo.writingStatus(on: today) == tr("widget.recorded"),
+              "an image or note counts as recorded without exposing it")
         let file = root.appendingPathComponent("cache/timeline.json")
         try! snapshot.write(to: file)
         let cache = try! String(contentsOf: file, encoding: .utf8)
@@ -242,6 +258,13 @@ enum SelfTest {
               "entry keys stay Gregorian in the local time zone, including when the system uses the Buddhist calendar")
         let next = Clock.nextRollover(after: at(15, 0), calendar: calendar)
         check(calendar.dateComponents([.hour, .minute, .day], from: next) == DateComponents(day: 8, hour: 4, minute: 0), "next rollover is tomorrow at 4:00")
+        calendar.timeZone = TimeZone(identifier: "America/New_York")!
+        for day in [Day(year: 2026, month: 3, day: 8), Day(year: 2026, month: 11, day: 1)] {
+            let four = calendar.date(from: DateComponents(year: day.year, month: day.month, day: day.day, hour: 4))!
+            check(Clock.today(now: four.addingTimeInterval(-1), calendar: calendar) == day.adding(days: -1) &&
+                  Clock.today(now: four, calendar: calendar) == day,
+                  "the diary and widgets turn at local 4:00 on \(day) despite the clock change")
+        }
     }
 
     private static func richText() {
@@ -542,21 +565,30 @@ enum SelfTest {
         check(overlaps().isEmpty, "nothing on a blank page lies over anything else  \(overlaps())")
 
         // Writing, then emptying.
-        var updates: [Bool] = []
-        journal.onWidgetChange = { [weak journal] in updates.append(journal?.written.contains(today) == true) }
+        var updates: [WidgetSnapshot.Excerpt?] = []
+        journal.onWidgetChange = { [weak journal] in
+            guard let journal else { return }
+            updates.append(WidgetSnapshot.make(today: journal.today, written: journal.written,
+                                               colors: WidgetColors(), entryEnabled: true, read: store.read).excerpt)
+        }
         type("写了一点")
         check((try? store.read(today))?.body == "<p>写了一点</p>", "words on the page reach the day's file")
         journal.page.layoutNow()
         check(sheet.placeholder.isHidden, "the idle words step aside once something is written")
+        type("，又写了一点")
         editor.selectAll(nil)
         editor.delete(nil)
         journal.flush()
         check(store.days() == [december1st, yesterday], "a page emptied again takes its file with it")
         journal.onWidgetChange = nil
-        check(updates == [true, false], "widgets are notified of a saved page and its removal")
+        check(updates == [.init(date: today.iso, text: "写了一点"),
+                          .init(date: today.iso, text: "写了一点，又写了一点"),
+                          nil], "the widget follows autosaves and drops the excerpt when the page is emptied")
         check(journal.openWidget(.entry(yesterday)) && journal.day == yesterday &&
               !journal.openWidget(.entry(missed)) && !journal.openWidget(.entry(today.adding(days: 1))) &&
               journal.day == yesterday, "a diary link opens the shown page and ignores stale or future dates")
+        check(journal.openWidget(.entry(nil)) && journal.day == today && editor.isEditable,
+              "an unwritten widget opens today's blank page for writing")
         check(journal.openWidget(.month) && journal.isCalendarOpen && almanac.month == Month(today) &&
               journal.openWidget(.today) && !journal.isCalendarOpen && journal.day == today, "month and today links open their destinations")
 

@@ -40,7 +40,7 @@ struct WidgetFace: View {
     private func dateCard(_ size: CGSize) -> some View {
         let side = min(size.width, size.height)
         let middle = size.width / 2
-        let recorded = snapshot.recorded.contains(today.iso)
+        let status = snapshot.writingStatus(on: today)
         let digits = String(today.day)
         let italic = Font.custom("BodoniSvtyTwoITCTT-BookIta", fixedSize: side * 0.55)
         // These two swashes dip below the line into the writing status.
@@ -61,7 +61,7 @@ struct WidgetFace: View {
             .fixedSize()
             .foregroundColor(Color(ink: colors.ink))
             .position(x: middle - side * 0.018, y: side * 0.44)
-            Text(verbatim: tr(recorded ? "widget.recorded" : "quietToday"))
+            Text(verbatim: status)
                 .font(book(side * 0.083)).tracking(side * 0.005)
                 .foregroundColor(Color(ink: colors.secondary))
                 .lineLimit(1).minimumScaleFactor(0.65).frame(width: side * 0.87)
@@ -70,7 +70,7 @@ struct WidgetFace: View {
                 .position(x: middle, y: side * 0.90)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: today.title + " " + tr(recorded ? "widget.recorded" : "quietToday")))
+        .accessibilityLabel(Text(verbatim: today.title + " " + status))
     }
 
     private func monthCard(_ size: CGSize) -> some View {
@@ -170,9 +170,9 @@ struct WidgetFace: View {
 
     @ViewBuilder private func page(_ size: CGSize) -> some View {
         let scale = min(size.width / 338, size.height / 158)
-        if let excerpt = snapshot.excerpt, let day = Day(iso: excerpt.date) {
-            let date = day.year == today.year ? monthDay(day) : day.shortTitle(relativeTo: today)
-            let text = excerpt.text
+        if snapshot.entryEnabled {
+            let date = monthDay(today)
+            let text = snapshot.excerpt?.text ?? snapshot.writingStatus(on: today)
             let accent = Color(ink: colors.accent)
             Group {
                 switch snapshot.entryStyle {
@@ -201,7 +201,7 @@ struct WidgetFace: View {
                         }
                     }.padding(.horizontal, 25 * scale).offset(y: 5 * scale)
                 case .vertical:
-                    verticalPage(text, day: day, size: size, scale: scale)
+                    verticalPage(text, size: size, scale: scale)
                 case .minimal:
                     VStack(spacing: 0) {
                         Spacer(minLength: 0)
@@ -214,9 +214,9 @@ struct WidgetFace: View {
             }
             .frame(width: size.width, height: size.height)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: day.title + " " + text))
+            .accessibilityLabel(Text(verbatim: today.title + " " + text))
         } else {
-            Text(verbatim: tr(snapshot.entryEnabled ? "writeToday" : "widget.open"))
+            Text(verbatim: tr("widget.open"))
                 .font(book(15 * scale)).foregroundColor(Color(ink: colors.accent))
                 .padding(.horizontal, 18 * scale).frame(width: size.width, height: size.height, alignment: .leading)
         }
@@ -229,23 +229,16 @@ struct WidgetFace: View {
             .multilineTextAlignment(snapshot.entryStyle == .letter ? .leading : .center)
     }
 
-    @ViewBuilder private func verticalPage(_ text: String, day: Day, size: CGSize, scale: CGFloat) -> some View {
+    @ViewBuilder private func verticalPage(_ text: String, size: CGSize, scale: CGFloat) -> some View {
         let ink = Color(ink: colors.ink)
         let accent = Color(ink: colors.accent)
         let height = size.height - 30 * scale
         HStack(alignment: .center, spacing: 36 * scale) {
             VStack(spacing: 9 * scale) {
                 if LocalizedDate.chinese {
-                    HStack(alignment: .top, spacing: 3 * scale) {
-                        upright(monthDay(day), size: 11.4 * scale, advance: 14.9 * scale, color: accent)
-                        if today.year != day.year {
-                            let digits = Array("〇一二三四五六七八九")
-                            let year = String(String(day.year).compactMap(\.wholeNumberValue).map { digits[$0] })
-                            upright(year + "年", size: 11.4 * scale, advance: 14.9 * scale, color: accent)
-                        }
-                    }
+                    upright(monthDay(today), size: 11.4 * scale, advance: 14.9 * scale, color: accent)
                 } else {
-                    Text(verbatim: day.shortTitle(relativeTo: today)).font(book(11.4 * scale))
+                    Text(verbatim: today.shortTitle()).font(book(11.4 * scale))
                         .foregroundColor(accent).lineLimit(1).minimumScaleFactor(0.7)
                         .frame(width: height - 20 * scale).rotationEffect(.degrees(90))
                         .frame(width: 16 * scale, height: height - 20 * scale)
