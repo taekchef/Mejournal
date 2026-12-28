@@ -4,7 +4,7 @@
 
 改自 linzifeng 的 MyJournal。
 
-[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg) · [更新说明](https://github.com/taekchef/Mejournal/releases/latest)
+[官网](https://taekchef.github.io/Mejournal/) · [下载 Mac 版](https://github.com/taekchef/Mejournal/releases/latest/download/Mejournal-macOS.dmg) · [更新说明](https://github.com/taekchef/Mejournal/releases/latest) · [LINUX DO 社区](https://linux.do/)
 
 ![页面](Screenshots/page.png)
 
